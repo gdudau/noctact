@@ -1,0 +1,11 @@
+.played { display:inline-grid; place-items:center; flex:none; width:17px; height:17px; border-radius:50%; color:var(--on-accent); background:var(--mint) }
+.trackRow:has(.played) .song strong { color:var(--dim) }
+.sideItem .played { flex:none }
+.historyTools { display:flex; gap:5px; margin-bottom:6px }
+.historyTools button { height:27px; padding:0 8px; gap:6px }
+.history details { border-top:1px solid var(--line) }
+.history summary strong,.history summary small { display:inline }
+.history summary small { margin-left:7px }
+.history time { flex:none; width:42px; color:var(--dim); font:11px var(--digits) }
+.historySure { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+.historySure .danger { background:var(--danger); border-color:var(--danger); color:white }

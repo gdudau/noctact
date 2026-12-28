@@ -1,0 +1,11 @@
+.shelf section { padding:0 0 10px; margin:0 0 10px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; box-shadow:none }
+.shelf section h4 { margin:0 0 7px; font-size:13px; color:var(--mint) }
+.shelf [role=alert] { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px }
+.shelf .extButtons { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 }
+.shelf .extButtons button { white-space:normal; text-align:left }
+.shelf .extText { white-space:pre-wrap; color:var(--ink) }
+.shelf .extAnswer>div:first-child { display:flex; align-items:center; justify-content:space-between; color:var(--dim) }
+.shelf .extAnswer>div:first-child button { padding:4px; height:26px; min-width:26px }
+.shelf .sideItem strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.shelf .sideItem small { flex:none }
+.shelf kbd { padding:0 4px; border:1px solid var(--edge); border-radius:3px; font:11px var(--digits); color:var(--dim) }

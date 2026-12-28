@@ -1,0 +1,31 @@
+.connection { max-width:540px }
+.connectState,.remoteActions,.connectActions { display:flex; gap:9px; align-items:center }
+.connectState { padding:12px 14px; background:var(--screen); border:1px solid var(--line); border-radius:6px; margin-bottom:12px }
+.connectState span { min-width:0; overflow-wrap:anywhere; color:var(--dim) }
+.connectState b { white-space:nowrap }
+.connectState b[data-on=true],.remoteActions strong { color:var(--mint) }
+.connection label { display:grid; gap:6px; margin:15px 0 6px; font-weight:600 }
+.connection input:not([type=checkbox]) {
+  width:100%;
+  padding:9px;
+  border:1px solid var(--edge);
+  background:var(--screen);
+  color:var(--ink);
+  border-radius:5px;
+}
+.connection .choice { display:flex }
+.connection [type=checkbox] { width:18px; height:18px; accent-color:var(--mint) }
+.connection small { display:block; font-size:13px }
+.connectActions { margin:16px 0; flex-wrap:wrap }
+.connection form { border-bottom:1px solid var(--line) }
+.connectActions [type=submit],.connectActions .primary { background:var(--mint); color:var(--screen); border-color:var(--mint) }
+.remoteActions { gap:5px }
+.remoteActions strong { max-width:165px; margin-right:6px }
+.remoteActions small { font-family:var(--digits) }
+.remoteActions button { padding:5px 7px }
+.explorer .serverLink { margin-bottom:5px }
+.connection .account { padding:0 0 4px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; margin-bottom:16px }
+.account form { border:0 }
+.account h4 { margin:0 0 8px; overflow-wrap:anywhere }
+.connectChoices { display:grid; gap:7px; margin:10px 0 }
+.connectChoices button { display:grid; gap:3px; justify-content:start; justify-items:start; text-align:left; padding:10px 12px }

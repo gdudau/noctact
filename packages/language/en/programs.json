@@ -1,0 +1,40 @@
+{
+  "Alege colecția exportată din Rekordbox": "Choose the collection exported from Rekordbox",
+  "Dacă fișierele sunt în alt director, de exemplu copiate de pe alt calculator, alege directorul lor. Subdirectoarele sunt incluse.": "If the files are in another folder, for example copied from another computer, choose their folder. Subfolders are included.",
+  "Alege directorul…": "Choose the folder…",
+  "Continuă fără ele": "Continue without them",
+  "Alege directorul cu muzică": "Choose the music folder",
+  "{count} de playlisturi noi.": {
+    "one": "One new playlist.",
+    "other": "{count} new playlists."
+  },
+  "Nu pot reda {amount}: format neacceptat sau piesă din streaming.": "Cannot play {amount}: unsupported format or streaming track.",
+  "Exportă „{name}” pentru Rekordbox": "Export “{name}” for Rekordbox",
+  "Exportă toată biblioteca pentru Rekordbox": "Export the whole library for Rekordbox",
+  "Muzica pe acest calculator": "The music on this computer",
+  "Aceeași muzică pe calculatorul cu Rekordbox": "The same music on the computer with Rekordbox",
+  "Lasă al doilea câmp gol dacă Rekordbox citește fișierele din același loc.": "Leave the second field empty if Rekordbox reads the files from the same place.",
+  "Scrie calea completă, de exemplu D:\\Music sau /Users/nume/Music.": "Write the whole path, for example D:\\Music or /Users/name/Music.",
+  "Alege fișierul…": "Choose the file…",
+  "Exportă pentru Rekordbox": "Export for Rekordbox",
+  "Exportă pentru Rekordbox…": "Export for Rekordbox…",
+  "{count} de playlisturi.": {
+    "one": "One playlist.",
+    "other": "{count} playlists."
+  },
+  "Rekordbox nu poate reda {amount}, din cauza formatului.": "Rekordbox cannot play {amount}, because of the format.",
+  "Au rămas pe dinafară piesele de pe servere: {count}.": "Left out, tracks from servers: {count}.",
+  "{count} de piese din {all} nu sunt la locul știut de {program}.": {
+    "one": "One track of {all} is not where {program} knew it.",
+    "other": "{count} tracks of {all} are not where {program} knew them."
+  },
+  "{program}: {amount}.": "{program}: {amount}.",
+  "Nu am putut citi colecția.": "Could not read the collection.",
+  "Importă din alt program…": "Import from another program…",
+  "Program necunoscut": "Unknown program",
+  "Alege fișierul collection.nml din Traktor": "Choose the collection.nml file of Traktor",
+  "Alege directorul _Serato_": "Choose the _Serato_ folder",
+  "În Rekordbox, alege File -> Export Collection in xml format, apoi fișierul salvat.": "In Rekordbox, choose File -> Export Collection in xml format, then the saved file.",
+  "Alege directorul _Serato_, aflat în directorul Music sau pe discul cu piesele.": "Choose the _Serato_ folder, found in the Music folder or on the disk with the tracks.",
+  "Alege collection.nml, din Documents/Native Instruments/Traktor.": "Choose collection.nml, from Documents/Native Instruments/Traktor."
+}

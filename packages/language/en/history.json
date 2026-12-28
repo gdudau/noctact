@@ -1,0 +1,22 @@
+{
+  "Redată în setul curent, la {time}": "Played in this set, at {time}",
+  "Nu am putut actualiza istoricul.": "The history could not be updated.",
+  "Închide setul curent. Marcajele „deja redată” dispar, iar istoricul rămâne.": "Closes this set. The “already played” marks go away and the history stays.",
+  "Începe un set nou": "Start a new set",
+  "Șterge istoricul": "Delete the history",
+  "Ștergi tot istoricul?": "Delete the whole history?",
+  "O piesă intră în istoric după 30 de secunde auzite în mix. Ascultarea doar în căști nu se pune.": "A track enters the history after 30 seconds heard in the mix. Listening only in the headphones does not count.",
+  "Setul curent": "This set",
+  "Set {date}": "Set {date}",
+  "Salvează ca playlist": "Save as playlist",
+  "Șterge setul din istoric": "Delete the set from the history",
+  "Ștergi acest set din istoric?": "Delete this set from the history?",
+  "Mai multe seturi": "More sets",
+  "Redată": "Played",
+  "de {count} de ori": {
+    "one": "{count} time",
+    "other": "{count} times"
+  },
+  "ultima: {date}": "last: {date}",
+  "Istoric": "History"
+}
