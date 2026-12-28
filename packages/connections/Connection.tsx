@@ -1,4 +1,4 @@
-import { LogOut, RefreshCw, ChevronLeft, ChevronRight, Plus, Settings2 } from 'lucide-react'
+import { LogOut, RefreshCw, Plus, Settings2 } from 'lucide-react'
 import { connections } from './connections'
 import { Login } from './Login'
 import type { Session } from './store'
@@ -46,14 +46,17 @@ export function ConnectionSettings({accounts,analyze,setAnalyze}:{
   </div>
 }
 
+// The rest of the list usually comes by itself. The button is for a failed page and for lists that hide tracks.
+export function More({source:s}:{source:Source}) {
+  if (s.done || !s.tracks.length) return null
+  return <button disabled={s.busy} onClick={s.more}>
+    {s.busy ? tr('Se încarcă…') : s.error ? tr('Încearcă din nou') : tr('Încarcă mai multe piese')}</button>
+}
+
 export function Navigation({source:s,configure}:{source:Source,configure:()=>void}) {
   return <div className="remoteActions">
     <strong title={s.session?.server}>{s.session?.name} · {s.session?.user}</strong>
-    <button disabled={s.busy || !s.offset} title={tr('Pagina anterioară')}
-      onClick={()=>s.page(s.offset-100)}><ChevronLeft size={15}/></button>
-    <small>{s.tracks.length?s.offset+1:0}–{s.offset+s.tracks.length} / {s.total}</small>
-    <button disabled={s.busy || s.offset+100>=s.total} title={tr('Pagina următoare')}
-      onClick={()=>s.page(s.offset+100)}><ChevronRight size={15}/></button>
+    <small title={tr('Piese încărcate din totalul de pe server')}>{s.tracks.length} / {s.total}</small>
     <button disabled={s.busy} title={tr('Reîncarcă lista')} onClick={s.refresh}><RefreshCw size={15}/></button>
     <button title={tr('Setările conexiunii {name}',{name:s.session?.name})} aria-label={tr('Setările conexiunii {name}',{name:s.session?.name})}
       onClick={configure}><Settings2 size={15}/></button>

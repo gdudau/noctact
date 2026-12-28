@@ -24,6 +24,21 @@
 .ticker { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; white-space:nowrap }
 .ticker>* { display:inline-block; overflow:visible; vertical-align:top }
 .deckTitle[data-playing=true] .trackInfo small { color:var(--accent) }
+.deckTitle[data-coming=true] .trackInfo { position:relative }
+.deckTitle[data-coming=true] .trackInfo small { color:var(--accent) }
+.deckTitle[data-coming=true] .trackInfo::after {
+  content:'';
+  position:absolute;
+  bottom:-3px;
+  left:0;
+  width:30%;
+  height:2px;
+  border-radius:1px;
+  background:var(--accent);
+  animation:coming 1.2s ease-in-out infinite alternate;
+}
+@keyframes coming { to { left:70% } }
+@media(prefers-reduced-motion:reduce) { .deckTitle[data-coming=true] .trackInfo::after { width:100%; animation:none } }
 .bpm { font:700 22px var(--digits); display:flex; align-items:baseline; gap:4px }
 .bpm small { font:700 11px var(--text); letter-spacing:.5px }
 .readout {

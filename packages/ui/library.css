@@ -116,14 +116,15 @@
 .size { color:var(--dim) }
 .song { min-width:0; gap:10px }
 .song strong { font-weight:550 }
-.song img,.noArt {
+.noArt {
+  position:relative;
+  overflow:hidden;
   display:grid;
   place-items:center;
   flex:none;
   width:26px;
   height:26px;
   border-radius:3px;
-  object-fit:cover;
   color:var(--soft);
   background:var(--field);
 }
@@ -148,7 +149,9 @@
 .trackRow.headings .assign { white-space:pre }
 main[data-compact=true] { --row:28px }
 main[data-compact=true] .assign>button { height:24px }
-main[data-compact=true] :is(.song img,.noArt) { width:22px; height:22px }
+.noArt img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+main[data-compact=true] .noArt { width:22px; height:22px }
 /* The narrow rules still hide a column together with its heading. */
 :where([role=columnheader]:not(.assign)) { display:contents }
 .catalog .headings [role=columnheader] { font:inherit }
+.further { display:grid; place-items:center; min-height:44px }

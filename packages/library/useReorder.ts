@@ -40,7 +40,8 @@ export function useReorder({list,free,moving,change,say}:Options) {
     const row = (e.target as Element).closest<HTMLElement>('.trackRow')
     if (!free || !rows.length) return
     if (!row) return point(rows[rows.length-1],'after')
-    if (!row.dataset.id) return point(rows[0],'before')
+    // Over the headings. Only the first track of the list may receive something above it.
+    if (!row.dataset.id) return point(rows[0].ariaRowIndex==='2' ? rows[0] : undefined,'before')
     const {top,height} = row.getBoundingClientRect()
     point(row,e.clientY<top+height/2 ? 'before' : 'after')
   }

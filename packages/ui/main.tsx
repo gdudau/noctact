@@ -173,7 +173,7 @@ function App() {
       {deck(1)}
     </div>
     <Splitter value={options.split} change={split=>preferences.change({split})}/>
-    <Library {...{automix,panel,choices,ratings}} pool={smart.source} say={say} files={files} dismiss={dismiss} upkeep={upkeep} master={engine.mix} configure={open} snapshot={snapshot} glide={engine.glide} analyze={options.analyze} found={found} sounding={sounding}
+    <Library {...{automix,panel,choices,ratings}} pool={smart.source} say={say} files={files} dismiss={dismiss} upkeep={upkeep} master={engine.mix} configure={open} snapshot={snapshot} glide={engine.glide} analyze={options.analyze} covers={options.covers && !!window.deckforge} found={found} sounding={sounding}
       blocked={blocked}
       active={active} select={select} loaded={loaded} busy={busy} status={status} lists={smart.lists} change={change} tracks={tracks} load={load} add={add}/>
     <UndoCue/>

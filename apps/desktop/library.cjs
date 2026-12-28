@@ -1,5 +1,8 @@
-const {ipcMain,protocol,dialog} = require('electron')
+const {app,ipcMain,protocol,dialog} = require('electron')
+const {join} = require('node:path')
 const {respond} = require('./media.cjs')
+const {createArtwork} = require('./artwork.cjs')
+const {show} = require('../../packages/connections/pictures.cjs')
 const {probe} = require('./metadata.cjs')
 const {createIndexing} = require('./indexing.cjs')
 const {missing,locate} = require('./locate.cjs')
@@ -9,8 +12,12 @@ const {formats} = require('./upkeep.cjs')
 const { tr } = require('../../packages/language/translate.mjs')
 
 function registerLibrary(window,trusted,sources,db) {
-  protocol.handle('deckmedia',request=>new URL(request.url).host==='local' ?
-    respond(db,request) : sources.respond(request))
+  const artwork = createArtwork(join(app.getPath('userData'),'covers'))
+  protocol.handle('deckmedia',request=>{
+    const {host,searchParams} = new URL(request.url)
+    if (host==='web') return show(artwork(Object.fromEntries(searchParams)))
+    return host==='local' ? respond(db,request) : sources.respond(request)
+  })
   let closed = false
   const controller = new AbortController()
   function send(channel,data) {

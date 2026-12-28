@@ -17,7 +17,9 @@ export type Track = {
   // One bit for each label.
   tags?:number|null,
   resume?:import('../session/session').Place,
-  artist?:string|null, album?:string|null, duration?:number|null, cover?:number
+  artist?:string|null, album?:string|null, duration?:number|null, cover?:number,
+  // The address of the picture that a connection offers.
+  art?:string
 }
 export const droppedPaths = new WeakMap<File,string>()
 export function supported(file:File) {

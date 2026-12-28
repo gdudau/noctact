@@ -91,7 +91,7 @@ Light and dark themes are included and switch while the music plays. A theme of 
 - Extensions in a separate process, with permissions you approve. Install extensions, themes and languages straight from a ZIP, or start your own from a template. See the [SDK](packages/extension-sdk/README.md).
 - English and Romanian interface. More languages install as [packs](docs/limbi.md).
 
-NOCTACT has no account and no tracking. It goes online only for servers and extensions you set up.
+NOCTACT has no account and no tracking. It goes online only for servers and extensions you set up, and for missing covers if you turn that on.
 
 ## Known limits
 
@@ -106,7 +106,6 @@ NOCTACT has no account and no tracking. It goes online only for servers and exte
 **First**
 - Checks with real sets, controllers, servers and collections
 - The track list with a real screen reader
-- The interface on its own address instead of `file://`
 
 **Then**
 - An Android version for tablets, starting with an APK

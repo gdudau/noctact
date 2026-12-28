@@ -4,7 +4,6 @@
   "Piese compatibile după tonalitate": "Tracks that fit by key",
   "Arată doar piesele compatibile cu deck {deck} · {key}": "Show only the tracks that fit deck {deck} · {key}",
   "Deck {deck} nu are o tonalitate cunoscută": "The key of deck {deck} is not known",
-  "Filtrul de tonalitate vede doar piesele analizate din pagina curentă": "The key filter sees only the analysed tracks of the current page",
   "Piesa nu mai există pe {name}": "The track no longer exists on {name}",
   "{name} nu este conectat": "{name} is not connected",
   "Caut piesa pe {name}…": "Looking for the track on {name}…",

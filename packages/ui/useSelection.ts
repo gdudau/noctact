@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useKeys } from '../keyboard/useKeys'
 import { shortcut } from '../keyboard/layout'
 import type { Track } from '../sources/local'
+import { reveal } from '../library/rows'
 import { absence } from '../library/absence'
 import { askCheck } from './useUpkeep'
 import { refusals } from './refusals'
@@ -21,7 +22,7 @@ export function assignSelection(side:number,track:Track|undefined,
   return ''
 }
 
-export function useSelection(visible:Track[],more:(n:number)=>void,limit:number,
+export function useSelection(visible:Track[],
   load:(index:number,t:Track)=>void,blocked:(index:number)=>boolean) {
   const [id,pick] = useState('')
   const [notice,notify] = useState('')
@@ -40,8 +41,8 @@ export function useSelection(visible:Track[],more:(n:number)=>void,limit:number,
   useLayoutEffect(()=>{
     if (!autoScroll.current) return
     autoScroll.current = false
-    listRef.current?.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})
-  },[id,limit])
+    if (listRef.current && index>=0) reveal(listRef.current,index)
+  },[id])
   function place(side:number,track?:Track) {
     // The drive may be back. Then the next attempt works.
     if (track?.missing) askCheck()
@@ -57,7 +58,6 @@ export function useSelection(visible:Track[],more:(n:number)=>void,limit:number,
   const layout = useKeys('L',action=>{
     if (!visible.length) return false
     const next = index<0 ? 0 : Math.max(0,Math.min(visible.length-1,index+(action==='next'?1:-1)))
-    if (next>=limit) more(next+100)
     autoScroll.current = true
     select(visible[next].id)
     return true

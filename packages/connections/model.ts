@@ -8,7 +8,7 @@ export type Descriptor = {id:string,provider:string,title:string,orders:string[]
 export type Step = {message:string,page:boolean,options?:{value:number,title:string,detail:string}[]}
 // auto means that the address was found by the connection, not typed.
 export type Account = {server?:string,user?:string,label?:string,scope?:string,auto?:boolean,connected:boolean,saved:boolean,error:string,step?:Step}
-export type Item = {id:string,noteKey:string,name:string,artist:string,album:string,duration:number|null,size:number}
+export type Item = {id:string,noteKey:string,name:string,artist:string,album:string,duration:number|null,size:number,art?:boolean}
 export type Page = {tracks:Item[],total:number}
 export type Bridge = {
   list():Promise<(Descriptor&Account)[]>
@@ -29,8 +29,9 @@ export function catalog(api:Bridge,id:string) {
   }
 }
 
-export function asTrack(source:string,{id,size,...fields}:Item,analyze:boolean):Track {
+export function asTrack(source:string,{id,size,art,...fields}:Item,analyze:boolean):Track {
   return {...fields,id:source+':'+id,url:'deckmedia://'+source+'/'+id,source,analyze,
+    ...(art && {art:'deckmedia://'+source+'/cover/'+id}),
     file:{size,async arrayBuffer(){throw Error(tr('Disponibil doar pentru fișiere locale.'))}}}
 }
 

@@ -33,6 +33,7 @@
 .sidePanel strong,.sidePanel small { display:block }
 .sidePanel small { font-size:11px; color:var(--dim) }
 .sidePanel h4 { margin:10px 0 6px }
+.bigArt { display:block; width:144px; height:144px; object-fit:cover; border-radius:6px; margin:4px 0 10px }
 .sidePanel dl { margin:8px 0 }
 .sidePanel dl div { display:grid; grid-template-columns:74px 1fr; margin-top:4px }
 .sidePanel dt { color:var(--dim) }

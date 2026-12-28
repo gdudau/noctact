@@ -127,5 +127,7 @@
   "Toate setările audio…": "All audio settings…",
   "SYNC are nevoie de BPM pe ambele deck-uri. Lipsește pe: {decks}.": "SYNC needs the BPM of both decks. Missing on: {decks}.",
   "CUE înapoi la {time}": "CUE back to {time}",
-  "Înapoi la {time}": "Back to {time}"
+  "Înapoi la {time}": "Back to {time}",
+  "Se descarcă…": "Downloading…",
+  "Deck {id}: se descarcă {name}.": "Deck {id}: downloading {name}."
 }

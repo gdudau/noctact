@@ -167,7 +167,7 @@ export function Deck({quantize, coloured, reference, wave, tuning, scale, listen
     e.preventDefault()
     add(e.dataTransfer)
   }}>
-    <DeckTitle {...{id,track,playing,add,eject,hint}} bpm={bpm ? bpm*rate : undefined} ending={near}/>
+    <DeckTitle {...{id,track,playing,add,eject,hint}} ready={duration>0 || !!error} bpm={bpm ? bpm*rate : undefined} ending={near}/>
     <div className="readout">
       <time>{clock(time)}</time>
       <Overview coloured={coloured} points={pads.points} range={pads.range} {...{wave, media, id, duration, time, cue}} leave={playing ? leave : undefined}/>

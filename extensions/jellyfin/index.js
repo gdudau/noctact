@@ -4,19 +4,26 @@ const headers = ({device,version},token)=>({Authorization:'MediaBrowser Client="
 const valid = id=>/^[a-f0-9-]{32,36}$/i.test(id)
 const page = 100
 
+// The picture of the track or of its album. The tag changes together with the picture.
+function cover(input,item) {
+  const own = item.ImageTags?.Primary
+  const [id,tag] = own ? [item.Id,own] : [item.AlbumId,item.AlbumPrimaryImageTag]
+  if (valid(id) && /^[\w-]{1,80}$/.test(tag??''))
+    return {path:'/Items/'+id+'/Images/Primary?maxWidth=240&quality=85&tag='+tag,headers:headers(input,input.account.token)}
+}
 function track(input,item) {
   const media = item.MediaSources?.[0]
   return {
     id:item.Id,name:item.Name,artist:item.Artists?.join(' · '),album:item.Album,
     duration:Number(item.RunTimeTicks)/1e7,size:media?.Size,format:media?.Container,bitrate:Number(media?.Bitrate),
-    year:Number(item.ProductionYear),genres:item.Genres?.slice(0,10).join(', '),
+    year:Number(item.ProductionYear),genres:item.Genres?.slice(0,10).join(', '),cover:cover(input,item),
     audio:{path:'/Audio/'+item.Id+'/stream?Static=true',headers:headers(input,input.account.token)}
   }
 }
 function* items(input,query) {
   const {account} = input
   const data = yield {path:'/Items',headers:headers(input,account.token),query:{UserId:account.userId,
-    EnableImages:'false',EnableUserData:'false',Fields:'MediaSources,Genres',...query}}
+    EnableImageTypes:'Primary',ImageTypeLimit:'1',EnableUserData:'false',Fields:'MediaSources,Genres',...query}}
   if (!Array.isArray(data?.Items)) return {items:null}
   return {total:data.TotalRecordCount,
     items:data.Items.filter(item=>valid(item?.Id) && item.Type==='Audio').map(item=>track(input,item))}

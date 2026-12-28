@@ -11,6 +11,7 @@ function registerConnections(window,trusted,packages) {
   const at = name=>join(app.getPath('userData'),name)
   const index = at('connections.json')
   const sources = hub({
+    folder:at('remote'),
     // Jellyfin keeps the file it had before other accounts existed.
     store:id=>accounts(at(id==='jellyfin' ? 'jellyfin.json' : 'connection.'+id+'.json'),vault),
     read() {

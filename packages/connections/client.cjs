@@ -4,6 +4,7 @@ const {rows,ownIds,lists,scope,valid} = require('./tracks.cjs')
 const {secrets} = require('./secrets.cjs')
 const {steps} = require('./steps.cjs')
 const {transport} = require('./transport.cjs')
+const {createPictures} = require('./pictures.cjs')
 const {version} = require('../../package.json')
 const { tr } = require('../language/translate.mjs')
 
@@ -41,7 +42,9 @@ function client({guest,source,name,fetch=globalThis.fetch,device=randomUUID(),op
       ...(!home && {away:true}),...(refresh && {refresh}),...(valid(identity) && {identity}),
       ...(typeof label==='string' && label && {label:label.slice(0,80)}),
       ...((saved.auto || base!==state.typed) && {auto:true})}
-    session = {controller:state.controller,base,secrets:own,account,known:new Map(),id:randomUUID(),scope:scope(account),
+    const pictures = createPictures(place=>wire.send(session,place,
+      AbortSignal.any([session.controller.signal,AbortSignal.timeout(15000)]),{headers:{Accept:'image/*'}}))
+    session = {pictures,controller:state.controller,base,secrets:own,account,known:new Map(),id:randomUUID(),scope:scope(account),
       marks:{server:base,user:account.user,userId,identity:account.identity,label:account.label,
         token:own.hide(key,home),...(refresh && {refresh:own.hide(refresh,false)})}}
     return {server:base,user:account.user}
@@ -110,6 +113,11 @@ function client({guest,source,name,fetch=globalThis.fetch,device=randomUUID(),op
     if (response.status===401 && state===session) session = undefined
     return response
   }
+  // The picture of a track, if the server has one.
+  const cover = async id=>{
+    const place = session?.known.get(id)?.cover
+    return place && session.pictures(place)
+  }
   // Closes local streams. The token stays valid on the server for the next start.
   function detach() {
     pending?.controller.abort()
@@ -134,7 +142,7 @@ function client({guest,source,name,fetch=globalThis.fetch,device=randomUUID(),op
     const task = scan = new AbortController()
     return lists(state,await run(state,'playlists',{account:state.marks,id:id.split('/')[1]},task.signal))
   }
-  return {login,resume,detach,list,recall,audio,logout,step:step.view,answer:step.answer,
+  return {login,resume,detach,list,recall,audio,cover,logout,step:step.view,answer:step.answer,
     cancel:()=>pending?.controller.abort(),
     // For the main process only. The renderer never receives the tokens.
     credentials:()=>session?.account,

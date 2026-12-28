@@ -49,6 +49,10 @@ export function Preferences({options,change,failed}:ReturnType<typeof useOptions
       <span>{tr('Rânduri compacte')}<small>{tr('Afișează mai multe piese în aceeași fereastră.')}</small></span>
       <input type="checkbox" checked={options.compact} onChange={e=>change({compact:e.target.checked})}/>
     </label>
+    {globalThis.window?.deckforge && <label>
+      <span>{tr('Caută pe internet copertele lipsă')}<small>{tr('Trimite către Deezer artistul, albumul și titlul pieselor fără copertă care apar pe ecran. Copertele găsite se păstrează pe acest calculator.')}</small></span>
+      <input type="checkbox" checked={options.covers} onChange={e=>change({covers:e.target.checked})}/>
+    </label>}
     {failed ? <p role="alert">{tr('Opțiunile se aplică doar în această sesiune. Salvarea locală a eșuat.')}</p> :
       <p>{tr('Modificările se salvează automat pe acest dispozitiv.')}</p>}
   </div>

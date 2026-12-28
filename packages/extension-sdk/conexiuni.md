@@ -66,6 +66,7 @@ Fiecare operație este o funcție generator. `yield` trimite o cerere și prime�
 | logout | account | true dacă serverul a închis sesiunea |
 
 - O piesă are id, name și audio, plus opțional artist, album, duration în secunde, size în octeți, format, bitrate, year și genres.
+- cover este opțional: `{path,headers}` pentru coperta piesei sau a albumului, de pe serverul contului. NOCTACT acceptă JPEG, PNG, WebP, GIF și AVIF, cel mult 2 MiB. Cere o variantă mică, de circa 240 px.
 - `{error:'text'}` arată un mesaj. Cu `expired:true`, utilizatorul trebuie să se conecteze din nou.
 - identity este un id stabil al serverului. Fără el, notele depind de adresa serverului.
 - refresh este un token al contului, primit de la un domeniu din hosts, cu care resume poate cere alt token.

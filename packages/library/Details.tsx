@@ -2,6 +2,7 @@ import {useContext,useEffect,useMemo,useState} from 'react'
 import type {Track} from '../sources/local'
 import type {Playlist} from '../sources/desktop'
 import {connections} from '../connections/connections'
+import {BigArt} from './Art'
 import {Note} from './Notes'
 import {memberId} from './members'
 import {KeyPicker} from './KeyPicker'
@@ -54,6 +55,7 @@ export function Details({track:t,lists,visit,chooseKey,rate}:Pick<Upkeep,'choose
     [tr('Sursă'),connections.name(t.source)],[tr('Director'),t.folder],[tr('Fișier'),t.filename]
   ]
   return <>
+    <BigArt track={t}/>
     <b>{t.name}</b>
     <dl>{fields.filter(([,v])=>v).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     <h4>{tr('Rating')}</h4>

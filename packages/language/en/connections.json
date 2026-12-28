@@ -14,8 +14,6 @@
   "Adaugă alt server": "Add another server",
   "Analizează forma de undă și BPM": "Analyze the waveform and BPM",
   "Folosește FFmpeg și un flux suplimentar pentru fiecare piesă încărcată. Fără analiză, SYNC nu este disponibil.": "Uses FFmpeg and an extra stream for each loaded track. Without analysis, SYNC is not available.",
-  "Pagina anterioară": "Previous page",
-  "Pagina următoare": "Next page",
   "Reîncarcă lista": "Reload the list",
   "Setările conexiunii {name}": "Settings of the {name} connection",
   "Deschide din nou pagina": "Open the page again",
@@ -42,5 +40,11 @@
   "„{name}” pe {side}": "“{name}” on {side}",
   "Nu am putut reîncărca {names}. Fișierul lipsește sau piesa a fost eliminată.": "Could not reload {names}. The file is missing or the track was removed.",
   "și": "and",
-  "Fișier indisponibil": "File unavailable"
+  "Fișier indisponibil": "File unavailable",
+  "Piese încărcate din totalul de pe server": "Tracks loaded out of all those on the server",
+  "Se încarcă…": "Loading…",
+  "Încearcă din nou": "Try again",
+  "Încarcă mai multe piese": "Load more tracks",
+  "Filtrul de tonalitate vede doar piesele analizate dintre cele încărcate": "The key filter sees only the analysed tracks among those loaded",
+  "Sortare doar între piesele încărcate": "Sorted only among the loaded tracks"
 }

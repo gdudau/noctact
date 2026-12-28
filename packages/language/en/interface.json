@@ -1,7 +1,6 @@
 {
   "Adaugă piese": "Add tracks",
   "Caut în {name}…": "Searching {name}…",
-  "Sortare doar în pagina curentă": "Sorting only within the current page",
   "Caută în bibliotecă": "Search the library",
   "Caută în {name}": "Search {name}",
   "Titlu, artist, album, BPM, key": "Title, artist, album, BPM, key",
@@ -13,7 +12,6 @@
   "Nicio piesă găsită": "No tracks found",
   "Selectează piese din „Toate piesele” sau de pe un server conectat și trage-le peste playlist, în Explorer.": "Select tracks in “All tracks” or on a connected server and drag them onto the playlist, in Explorer.",
   "Piese": "Tracks",
-  "Mai multe piese": "More tracks",
   "MASTER": "MASTER",
   "Se aprinde când limitatorul reduce vârfurile. Coboară volumul sau EQ-ul.": "Lights up when the limiter reduces peaks. Lower the volume or the EQ.",
   "LIMIT": "LIMIT",
@@ -117,5 +115,7 @@
   "Nu am putut schimba locația fișierului.": "Could not change the location of the file.",
   "Analiză…": "Analyzing…",
   "Fără analiză": "No analysis",
-  "Aduce înapoi deck-urile, Sidelist și volumele. Samplerele revin mereu. Piesele rămân în pauză.": "Brings back the decks, the Sidelist and the volumes. The samplers always return. The tracks stay paused."
+  "Aduce înapoi deck-urile, Sidelist și volumele. Samplerele revin mereu. Piesele rămân în pauză.": "Brings back the decks, the Sidelist and the volumes. The samplers always return. The tracks stay paused.",
+  "Caută pe internet copertele lipsă": "Find missing covers online",
+  "Trimite către Deezer artistul, albumul și titlul pieselor fără copertă care apar pe ecran. Copertele găsite se păstrează pe acest calculator.": "Sends Deezer the artist, album and title of the tracks without a cover that appear on screen. The covers found stay on this computer."
 }

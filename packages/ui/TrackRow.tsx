@@ -3,6 +3,7 @@ import type { Track } from '../sources/local'
 import type { Lists } from './Playlists'
 import type { Upkeep } from './useUpkeep'
 import type { Press } from '../library/useMulti'
+import { Art } from '../library/Art'
 import { dragged } from '../library/dragged'
 import { RowMenu } from '../library/RowMenu'
 import { memberId } from '../library/members'
@@ -39,9 +40,7 @@ export function TrackRow({upkeep,enqueue,selected,picked,pick,drag,track:t,lists
   }}>
     <div role="gridcell" className="ordinal">{sides ? <><AudioLines size={14}/>{sides}</> : number}</div>
     <div role="gridcell" className="song">
-      {t.cover && !t.missing ? <img loading="lazy" alt="" width="28" height="28"
-        src={'deckmedia://local/art/'+t.id+'?v='+t.modified}/> :
-        <div className="noArt">{t.away==='offline' || t.away==='busy' ? <CloudOff size={15}/> : t.missing ? <FileX2 size={15}/> : <Music2 size={15}/>}</div>}
+      <Art track={t}>{t.away==='offline' || t.away==='busy' ? <CloudOff size={15}/> : t.missing ? <FileX2 size={15}/> : <Music2 size={15}/>}</Art>
       <strong title={(t.missing?absence(t)+' · ':'')+(t.filename??t.name)}>{t.name}</strong><Dots track={t}/><Mark track={t}/>
     </div>
     <div role="gridcell" className="artist" title={t.artist??''}>{t.artist || '—'}</div>

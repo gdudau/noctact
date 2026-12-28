@@ -29,7 +29,7 @@
 }
 @container (max-width:650px) {
   .catalog .trackRow { grid-template-columns:30px minmax(0,1fr) 45px 40px 54px 152px }
-  .catalog .artist,.catalog .song img,.catalog .noArt { display:none }
+  .catalog .artist,.catalog .noArt { display:none }
   .catalog .assign { gap:3px }
 }
 @container (max-width:510px) {

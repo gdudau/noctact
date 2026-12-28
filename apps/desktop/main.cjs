@@ -5,6 +5,8 @@ const {startLanguage} = require('./language.cjs')
 const {background} = require('./theme.cjs')
 const {startLibrary} = require('./startup.cjs')
 const {returns, watchCrash} = require('./recover.cjs')
+const {scheme, home, page} = require('./page.cjs')
+const {settle} = require('./settle.cjs')
 const { tr } = require('../../packages/language/translate.mjs')
 
 // NOCTACT was called DeckForge until 0.35. The library and the key of the saved sessions belong to the old name,
@@ -29,6 +31,8 @@ require('./routing.cjs').pinStreams()
 protocol.registerSchemesAsPrivileged([{
   scheme:'deckmedia',
   privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true,corsEnabled:true}
+},{
+  scheme,privileges:{standard:true,secure:true,supportFetchAPI:true}
 }])
 
 function openConsole(db) {
@@ -52,10 +56,10 @@ function openConsole(db) {
     ask:() => askCrash(window)
   })
   window.webContents.on('render-process-gone',(_event,{reason}) => void crashed(reason))
-  window.loadFile(path.join(__dirname, '../../dist/index.html'))
+  window.loadURL(home)
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   if (!first) return
   app.setName('NOCTACT')
   startLanguage()
@@ -65,9 +69,12 @@ app.whenReady().then(() => {
   // Chromium delays frequent settings writes by minutes. A crash must not lose a controller mapping.
   setInterval(() => session.defaultSession.flushStorageData(), 10000).unref()
   installMenu()
+  protocol.handle(scheme,page(path.join(__dirname,'../../dist')))
   const db = startLibrary()
-  if (db) openConsole(db)
-  else app.quit()
+  if (!db) return app.quit()
+  const settled = await settle(BrowserWindow,app.getPath('userData'))
+  openConsole(db)
+  settled()
 }).catch(error => {
   console.error(error)
   dialog.showErrorBox(tr('NOCTACT nu a putut porni'),

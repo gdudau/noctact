@@ -1,12 +1,14 @@
 const { registry } = require('./registry.cjs')
+const { erase:clean } = require('./copies.cjs')
 const { slots } = require('./slots.cjs')
 const { client } = require('./client.cjs')
 const { guest } = require('./guest.cjs')
 const { tr } = require('../language/translate.mjs')
 
 // Turns the active connection packages into accounts. One process serves all accounts of a service.
-function hub({read,write,store,open,changed=()=>{},fetch=globalThis.fetch,start=guest}) {
-  const accounts = registry()
+function hub({read,write,store,open,changed=()=>{},fetch=globalThis.fetch,start=guest,folder}) {
+  if (folder) clean(folder)
+  const accounts = registry([],folder)
   const places = slots(read,write)
   const services = new Map()
   function attach(service,id) {
@@ -65,6 +67,7 @@ function hub({read,write,store,open,changed=()=>{},fetch=globalThis.fetch,start=
   async function stop() {
     await accounts.leave()
     services.forEach(service=>service.guest.stop())
+    if (folder) clean(folder)
   }
   return {...accounts,sync,add,remove,erase,stop}
 }

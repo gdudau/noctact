@@ -17,9 +17,10 @@ function rows(state,items) {
   for (const item of items.slice(0,100)) {
     if (!valid(item?.id) || typeof item.audio?.path!=='string') continue
     const id = state.id+'/'+item.id
-    state.known.set(id,{path:item.audio.path,headers:item.audio.headers})
+    const cover = typeof item.cover?.path==='string' ? {path:item.cover.path,headers:item.cover.headers} : undefined
+    state.known.set(id,{path:item.audio.path,headers:item.audio.headers,cover})
     const size = item.size
-    tracks.push({id,format:text(item.format,40),genres:text(item.genres),year:positive(item.year),
+    tracks.push({id,...(cover && {art:true}),format:text(item.format,40),genres:text(item.genres),year:positive(item.year),
       bitrate:positive(item.bitrate),noteKey:state.scope+separator+item.id,
       name:text(item.name)||tr('Fără titlu'),artist:text(item.artist),album:text(item.album),
       duration:positive(item.duration),size:Number.isSafeInteger(size) && size>0 ? size : 0})

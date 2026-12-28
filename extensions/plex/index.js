@@ -55,13 +55,19 @@ function* window(input,section,offset,limit) {
   return (yield* container(input,path,full,true)) ??
     (yield* container(input,path,[['type','10'],...(query ? [['title',query]] : []),['sort','titleSort'],...range]))
 }
+// The server makes the picture smaller. The token stays in the headers.
+function cover(input,item) {
+  const thumb = [item.thumb,item.parentThumb,item.grandparentThumb].find(path=>/^\/library\/[\w/.-]+$/.test(path??''))
+  if (thumb) return {path:'/photo/:/transcode?width=240&height=240&minSize=1&upscale=0&url='+encodeURIComponent(thumb),
+    headers:headers(input,input.account.token)}
+}
 function track(input,item) {
   const media = item.Media?.[0], part = media?.Part?.[0]
   if (item.type!=='track' || !String(part?.key).startsWith('/library/parts/')) return []
   return [{
     id:String(item.ratingKey),name:item.title,artist:item.originalTitle||item.grandparentTitle,album:item.parentTitle,
     duration:item.duration/1000,size:Number(part.size),format:media.container||part.container,bitrate:media.bitrate*1000,
-    year:Number(item.parentYear||item.year),audio:{path:part.key,headers:headers(input,input.account.token)}
+    year:Number(item.parentYear||item.year),cover:cover(input,item),audio:{path:part.key,headers:headers(input,input.account.token)}
   }]
 }
 const tracks = (input,items=[])=>items.flatMap(item=>track(input,item))
