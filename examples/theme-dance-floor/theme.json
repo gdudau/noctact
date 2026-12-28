@@ -1,0 +1,13 @@
+{
+  "base": "light",
+  "colors": {
+    "screen": "#ffd84d",
+    "ink": "#2b1145",
+    "dim": "#5b4372",
+    "bar": "#ffe9a3",
+    "side": "#fff8df",
+    "well": "#fff0bd",
+    "line": "#ecca5a",
+    "seam": "#e0b93c"
+  }
+}

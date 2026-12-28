@@ -1,0 +1,19 @@
+{
+  "apiVersion": 1,
+  "id": "dga.beat-clock",
+  "name": "Beat Clock",
+  "version": "1.0.0",
+  "description": "Calculează durata unei bătăi și a unei fraze de 32 de bătăi pentru fiecare deck.",
+  "main": "index.js",
+  "permissions": ["decks:read"],
+  "commands": [{"id":"duration","title":"Calculează duratele"}],
+  "translations": {
+    "en": {
+      "Calculează durata unei bătăi și a unei fraze de 32 de bătăi pentru fiecare deck.": "Works out the length of one beat and of a 32-beat phrase for each deck.",
+      "Calculează duratele": "Work out the lengths",
+      "Lipsește permisiunea pentru deck-uri.": "The permission for the decks is missing.",
+      "BPM indisponibil": "BPM unavailable",
+      "{ms} ms / bătaie · {seconds} s / 32 bătăi": "{ms} ms / beat · {seconds} s / 32 beats"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "apiVersion": 2,
+  "id": "dga.match",
+  "name": "Potriviri",
+  "version": "1.1.0",
+  "description": "Propune piese locale apropiate ca tempo și compatibile ca tonalitate cu piesa de pe deck.",
+  "main": "index.js",
+  "permissions": ["decks:read", "decks:track", "library:read", "tracks:offer"],
+  "settings": [
+    {"id":"reach","type":"number","title":"Interval de tempo (±%)","min":1,"max":12,"step":1,"value":6},
+    {"id":"count","type":"number","title":"Număr maxim de piese","min":5,"max":50,"step":5,"value":15},
+    {"id":"unknown","type":"toggle","title":"Arată și piesele fără tonalitate cunoscută","value":true}
+  ],
+  "commands": [
+    {"id":"a","title":"Potriviri pentru A"},
+    {"id":"b","title":"Potriviri pentru B"}
+  ],
+  "translations": {
+    "en": {
+      "Potriviri": "Matches",
+      "Propune piese locale apropiate ca tempo și compatibile ca tonalitate cu piesa de pe deck.": "Suggests local tracks with a similar tempo and a compatible key for the track on the deck.",
+      "Interval de tempo (±%)": "Tempo range (±%)",
+      "Număr maxim de piese": "Maximum number of tracks",
+      "Arată și piesele fără tonalitate cunoscută": "Also show tracks with no known key",
+      "Potriviri pentru A": "Matches for A",
+      "Potriviri pentru B": "Matches for B",
+      "Încarcă o piesă pe deck-ul {deck}.": "Load a track on deck {deck}.",
+      "BPM-ul piesei nu este cunoscut încă. Așteaptă analiza și încearcă din nou.": "The BPM of the track is not known yet. Wait for the analysis and try again.",
+      "Pentru „{title}”": "For “{title}”",
+      "Nicio potrivire în ±{reach}%.": "No match within ±{reach}%.",
+      "fără tonalitate": "no key",
+      "Primele {count} din {total}.": "First {count} of {total}."
+    }
+  }
+}

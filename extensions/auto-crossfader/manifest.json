@@ -1,0 +1,40 @@
+{
+  "apiVersion": 2,
+  "id": "dga.auto-crossfader",
+  "name": "Auto-Crossfader",
+  "version": "1.0.0",
+  "description": "Mută crossfaderul lin spre A sau B, în timpul ales de tine. Fiecare tranziție poate avea tasta sau butonul ei MIDI.",
+  "main": "index.js",
+  "background": true,
+  "permissions": ["decks:read", "mixer:control"],
+  "settings": [
+    {"id":"fast","type":"number","title":"Rapid (milisecunde)","min":50,"max":10000,"step":50,"value":500},
+    {"id":"slow","type":"number","title":"Lent (milisecunde)","min":500,"max":120000,"step":500,"value":8000},
+    {"id":"beats","type":"number","title":"Pe ritm (bătăi)","min":1,"max":64,"step":1,"value":16}
+  ],
+  "commands": [
+    {"id":"fast-a","title":"Rapid spre A"},
+    {"id":"fast-b","title":"Rapid spre B"},
+    {"id":"slow-a","title":"Lent spre A"},
+    {"id":"slow-b","title":"Lent spre B"},
+    {"id":"beats-a","title":"Pe ritm spre A"},
+    {"id":"beats-b","title":"Pe ritm spre B"},
+    {"id":"stop","title":"Oprește aici"}
+  ],
+  "translations": {
+    "en": {
+      "Mută crossfaderul lin spre A sau B, în timpul ales de tine. Fiecare tranziție poate avea tasta sau butonul ei MIDI.": "Moves the crossfader smoothly to A or B, in the time you choose. Each transition can have its own key or MIDI button.",
+      "Rapid (milisecunde)": "Fast (milliseconds)",
+      "Lent (milisecunde)": "Slow (milliseconds)",
+      "Pe ritm (bătăi)": "On the beat (beats)",
+      "Rapid spre A": "Fast to A",
+      "Rapid spre B": "Fast to B",
+      "Lent spre A": "Slow to A",
+      "Lent spre B": "Slow to B",
+      "Pe ritm spre A": "On the beat to A",
+      "Pe ritm spre B": "On the beat to B",
+      "Oprește aici": "Stop here",
+      "Niciun BPM cunoscut încă. Încarcă o piesă sau folosește Rapid ori Lent.": "No BPM known yet. Load a track, or use Fast or Slow."
+    }
+  }
+}

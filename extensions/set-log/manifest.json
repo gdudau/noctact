@@ -1,0 +1,31 @@
+{
+  "apiVersion": 2,
+  "id": "dga.set-log",
+  "name": "Jurnal de set",
+  "version": "1.1.0",
+  "description": "Notează piesele redate suficient de mult, în ordine, cu ora de pornire, și le salvează ca text sau CSV. Jurnalul se golește la închiderea aplicației.",
+  "main": "index.js",
+  "permissions": ["decks:track", "file:save"],
+  "events": ["deck.load", "deck.play", "deck.pause"],
+  "settings": [
+    {"id":"seconds","type":"number","title":"Notează după atâtea secunde de redare","min":10,"max":120,"step":5,"value":30}
+  ],
+  "commands": [
+    {"id":"list","title":"Actualizează"},
+    {"id":"clear","title":"Golește jurnalul"}
+  ],
+  "translations": {
+    "en": {
+      "Jurnal de set": "Set log",
+      "Notează piesele redate suficient de mult, în ordine, cu ora de pornire, și le salvează ca text sau CSV. Jurnalul se golește la închiderea aplicației.": "Writes down the tracks that played long enough, in order and with their start time, and saves them as text or CSV. The log is cleared when the application closes.",
+      "Notează după atâtea secunde de redare": "Write down after this many seconds of playback",
+      "Actualizează": "Refresh",
+      "Golește jurnalul": "Clear the log",
+      "Salvează ca text": "Save as text",
+      "Salvează CSV": "Save CSV",
+      "Nr,Data,Ora,Piesa": "No,Date,Time,Track",
+      "Nicio piesă redată încă {count} de secunde.": "No track has played for {count} seconds yet.",
+      "Ultimele 40 din {count} piese": "Last 40 of {count} tracks"
+    }
+  }
+}

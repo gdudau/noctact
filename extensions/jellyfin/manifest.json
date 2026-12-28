@@ -1,0 +1,19 @@
+{
+  "apiVersion": 2,
+  "kind": "source",
+  "id": "dga.jellyfin",
+  "name": "Jellyfin",
+  "version": "1.0.0",
+  "description": "Redă muzica de pe unul sau mai multe servere Jellyfin.",
+  "main": "index.js",
+  "source": {
+    "orders": ["name", "artist", "album", "duration"],
+    "features": ["related", "playlists"],
+    "login": {"server": "required", "user": true, "password": true}
+  },
+  "translations": {
+    "en": {
+      "Redă muzica de pe unul sau mai multe servere Jellyfin.": "Plays music from one or more Jellyfin servers."
+    }
+  }
+}

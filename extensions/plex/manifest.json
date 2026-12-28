@@ -1,0 +1,34 @@
+{
+  "apiVersion": 2,
+  "kind": "source",
+  "id": "dga.plex",
+  "name": "Plex",
+  "version": "1.0.0",
+  "description": "Redă muzica de pe unul sau mai multe servere Plex. Autentificarea se face în browser, pe pagina Plex.",
+  "main": "index.js",
+  "source": {
+    "orders": ["name", "artist", "album", "duration"],
+    "features": ["related", "playlists"],
+    "hosts": ["plex.tv", "*.plex.direct"],
+    "open": ["app.plex.tv"],
+    "login": {"server": "optional", "user": false, "password": false}
+  },
+  "translations": {
+    "en": {
+      "Redă muzica de pe unul sau mai multe servere Plex. Autentificarea se face în browser, pe pagina Plex.": "Plays music from one or more Plex servers. You sign in on the Plex page, in your browser.",
+      "Conectează-te în pagina Plex deschisă în browser, apoi revino aici.": "Sign in on the Plex page opened in your browser, then come back here.",
+      "La adresa scrisă nu răspunde un server Plex.": "No Plex server answers at this address.",
+      "Autentificarea Plex a expirat. Încearcă din nou.": "The Plex sign-in expired. Try again.",
+      "Contul Plex nu are acces la serverul de la adresa scrisă.": "The Plex account has no access to the server at this address.",
+      "Contul Plex nu are niciun server.": "The Plex account has no server.",
+      "Alege serverul. Pe celelalte le poți adăuga apoi separat.": "Choose the server. You can add the others separately afterwards.",
+      "Serverul tău": "Your server",
+      "Partajat cu tine": "Shared with you",
+      "Serverul {name} nu răspunde. Dacă rețeaua blochează adresele plex.direct, scrie adresa lui.": "The server {name} does not answer. If your network blocks plex.direct addresses, type its address.",
+      "Sesiunea Plex a expirat.": "The Plex session expired.",
+      "Serverul Plex și plex.tv nu răspund.": "The Plex server and plex.tv do not answer.",
+      "Contul Plex nu mai are acces la acest server.": "The Plex account no longer has access to this server.",
+      "Serverul {name} nu răspunde.": "The server {name} does not answer."
+    }
+  }
+}

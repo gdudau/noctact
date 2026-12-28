@@ -1,0 +1,28 @@
+{
+  "apiVersion": 1,
+  "id": "dga.set-check",
+  "name": "Set Check",
+  "version": "1.0.0",
+  "description": "Compară tempoul deck-urilor și verifică starea bibliotecii înainte de mix.",
+  "main": "index.js",
+  "permissions": ["decks:read", "library:stats"],
+  "commands": [
+    {"id":"tempo","title":"Compară tempo"},
+    {"id":"library","title":"Rezumat bibliotecă"}
+  ],
+  "translations": {
+    "en": {
+      "Compară tempoul deck-urilor și verifică starea bibliotecii înainte de mix.": "Compares the tempo of the decks and checks the library before a mix.",
+      "Compară tempo": "Compare tempo",
+      "Rezumat bibliotecă": "Library summary",
+      "Lipsește accesul la tempo.": "Access to the tempo is missing.",
+      "Încarcă două piese cu BPM detectat, apoi repetă comparația.": "Load two tracks with a detected BPM, then compare again.",
+      "Potrivirea depășește intervalul de ±16% al deck-ului B.": "The match is outside the ±16% range of deck B.",
+      "Reglează TEMPO pe B la {tempo}% pentru a potrivi viteza.": "Set TEMPO on B to {tempo}% to match the speed.",
+      "Tempourile coincid.": "The tempos match.",
+      "Lipsește accesul la statistici.": "Access to the statistics is missing.",
+      "Piese · {tracks}    Playlisturi · {playlists}    Hot Cue · {cues}": "Tracks · {tracks}    Playlists · {playlists}    Hot Cue · {cues}",
+      "Durată totală ({timed}/{tracks}) · {hours} h {minutes} min": "Total length ({timed}/{tracks}) · {hours} h {minutes} min"
+    }
+  }
+}

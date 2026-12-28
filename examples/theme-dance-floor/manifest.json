@@ -1,0 +1,8 @@
+{
+  "apiVersion": 2,
+  "kind": "theme",
+  "id": "dga.dance-floor",
+  "name": "Dance Floor",
+  "version": "1.0.0",
+  "description": "A light theme with a yellow floor. An example with only a few colours."
+}
