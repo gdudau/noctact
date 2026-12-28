@@ -1,0 +1,103 @@
+{
+  "appId": "ro.dga.deckforge",
+  "productName": "NOCTACT",
+  "electronVersion": "45.8.2",
+  "directories": {
+    "output": "release",
+    "buildResources": "tools/package"
+  },
+  "asar": false,
+  "npmRebuild": false,
+  "publish": null,
+  "toolsets": {
+    "appimage": "1.0.3"
+  },
+  "electronLanguages": [
+    "en-US",
+    "ro"
+  ],
+  "extraMetadata": {
+    "author": "dGa",
+    "homepage": "https://github.com/gdudau/noctact",
+    "desktopName": "noctact.desktop"
+  },
+  "files": [
+    "package.json",
+    "LICENSE",
+    "dist/**",
+    "apps/desktop/**",
+    "extensions/**",
+    "packages/**/*.{cjs,mjs,json}",
+    "!node_modules/**",
+    "!**/README.md"
+  ],
+  "extraResources": [
+    {
+      "from": "packages/extension-sdk/index.d.ts",
+      "to": "app/packages/extension-sdk/index.d.ts"
+    }
+  ],
+  "linux": {
+    "target": [
+      "AppImage",
+      "deb",
+      "rpm"
+    ],
+    "icon": "tools/package/icons",
+    "executableName": "noctact",
+    "artifactName": "NOCTACT-${version}-linux-${arch}.${ext}",
+    "category": "AudioVideo",
+    "synopsis": "DJ console",
+    "maintainer": "dGa <noctact@noctact.invalid>",
+    "desktop": {
+      "entry": {
+        "Name": "NOCTACT"
+      }
+    },
+    "syncDesktopName": true
+  },
+  "deb": {
+    "fpm": [
+      "--replaces",
+      "dga-deckforge",
+      "--conflicts",
+      "dga-deckforge"
+    ],
+    "recommends": [
+      "ffmpeg"
+    ]
+  },
+  "rpm": {
+    "fpm": [
+      "--replaces",
+      "dga-deckforge",
+      "--rpm-tag",
+      "Recommends: /usr/bin/ffmpeg"
+    ]
+  },
+  "win": {
+    "icon": "tools/package/icon.ico",
+    "target": [
+      "nsis"
+    ],
+    "artifactName": "NOCTACT-${version}-windows-${arch}.${ext}",
+    "extraResources": [
+      {
+        "from": "node_modules/.cache/deckforge/ffmpeg",
+        "to": "ffmpeg"
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": false,
+    "installerLanguages": [
+      "en_US",
+      "ro_RO"
+    ],
+    "shortcutName": "NOCTACT",
+    "warningsAsErrors": false
+  }
+}

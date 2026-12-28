@@ -1,0 +1,40 @@
+{
+  "name": "noctact",
+  "private": true,
+  "version": "0.40.0",
+  "type": "module",
+  "main": "apps/desktop/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "audit:size": "node tools/size.mjs",
+    "test": "node --experimental-strip-types --test",
+    "check": "npm run audit:size && npm test && tsc --noEmit",
+    "build": "npm run check && vite build --base=./ && node tools/portable.mjs",
+    "start": "vite build --base=./ && node tools/portable.mjs && electron .",
+    "github": "node tools/github.mjs",
+    "site": "vite build --base=./ && node tools/site.mjs",
+    "desktop:setup": "npm install --save-dev electron@latest",
+    "pack:linux": "npm run build && electron-builder --config tools/package/config.json --linux",
+    "pack:windows": "npm run build && node tools/package/ffmpeg.mjs && electron-builder --config tools/package/config.json --win"
+  },
+  "dependencies": {
+    "lucide-react": "0.546.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "5.9.3",
+    "vite": "^7.3.8"
+  },
+  "overrides": {
+    "esbuild": "0.27.2"
+  },
+  "description": "DJ console for desktop",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://gdudau.github.io/noctact/",
+  "repository": "github:gdudau/noctact"
+}
