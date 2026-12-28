@@ -1,0 +1,16 @@
+.tagDots { display:inline-flex; flex:none; gap:3px }
+.tagDots i,.tagNames i { width:9px; height:9px; border-radius:50%; background:var(--tag); flex:none }
+.tagPicker,.rowMenu .tagPicker { display:flex; justify-content:flex-start; gap:5px; padding:2px 8px 8px }
+.sidePanel .tagPicker { padding-inline:0 }
+.tagPicker button {
+  width:21px;
+  height:21px;
+  min-width:0;
+  padding:0;
+  border-radius:50%;
+  border:2px solid var(--tag);
+  background:transparent;
+}
+.tagPicker button[aria-pressed=true] { background:var(--tag); box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--tag) }
+.tagNames label { display:flex; align-items:center; gap:8px; margin:5px 0 }
+.sidePanel .tagNames input { flex:1; min-width:0; width:auto }

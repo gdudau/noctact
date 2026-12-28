@@ -1,0 +1,5 @@
+.record { flex:none; margin-left:auto }
+.record svg { color:var(--fault) }
+.record[aria-pressed=true] { background:var(--alert); border-color:var(--fault); color:var(--on-alert); font-variant-numeric:tabular-nums }
+.record+.master { margin-left:0 }
+.recordings { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0; border-bottom:1px solid var(--line); font-weight:600 }

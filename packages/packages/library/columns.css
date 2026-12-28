@@ -1,0 +1,55 @@
+.catalog .list { container-type:inline-size }
+.catalog .assign>button { width:27px }
+.catalog .trackRow.headings button {
+  background:transparent;
+  border:0;
+  color:var(--dim);
+  padding:0;
+  font:inherit;
+  height:100%;
+  justify-content:flex-start;
+  gap:0;
+}
+.catalog .headings button:is(.tempoCell,.keyCell,.length,.size) { justify-content:flex-end }
+.catalog .headings button.ordinal { justify-content:center }
+.catalog .headings button:is(:hover,[aria-pressed=true]) { color:var(--mint) }
+.catalog .headings button:focus-visible { outline-offset:-2px }
+.catalog .trackRow { grid-template-columns:37px minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr) 62px 52px 44px 57px 70px 160px }
+@container (max-width:970px) {
+  .catalog .trackRow { grid-template-columns:35px minmax(0,1.5fr) minmax(0,1fr) 62px 48px 44px 57px 70px 160px }
+  .catalog .album { display:none }
+}
+@container (max-width:800px) {
+  .catalog .trackRow { grid-template-columns:32px minmax(0,1.4fr) minmax(0,1fr) 62px 48px 44px 56px 160px; gap:5px; padding:0 6px }
+  .catalog .size { display:none }
+}
+@container (max-width:710px) {
+  .catalog .trackRow { grid-template-columns:32px minmax(0,1.4fr) minmax(0,1fr) 48px 44px 56px 160px }
+  .catalog .rateCell { display:none }
+}
+@container (max-width:650px) {
+  .catalog .trackRow { grid-template-columns:30px minmax(0,1fr) 45px 40px 54px 152px }
+  .catalog .artist,.catalog .song img,.catalog .noArt { display:none }
+  .catalog .assign { gap:3px }
+}
+@container (max-width:510px) {
+  .catalog .trackRow { grid-template-columns:28px minmax(0,1fr) 45px 36px auto }
+  .catalog .length { display:none }
+}
+@container (max-width:370px) {
+  .catalog .trackRow { grid-template-columns:25px minmax(0,1fr) auto }
+  .catalog .keyCell,.catalog .tempoCell { display:none }
+}
+
+.library .sortMenu { width:95px; padding-inline:4px }
+@media(max-width:1370px) {
+  .library .bar { gap:5px; padding-inline:7px }
+  .library .bar input[type=search] { width:145px }
+  .library .bar>small { margin:0 }
+  .library .bar .playlists>svg { display:none }
+}
+@media(max-width:1150px) {
+  .library .bar input[type=search] { width:115px }
+  .library .bar .playlists select { max-width:110px }
+  .library .bar .sortMenu { width:75px }
+}

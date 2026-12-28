@@ -1,0 +1,29 @@
+.samplePads { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-bottom:10px }
+.sidePanel .samplePad {
+  display:grid;
+  align-content:space-between;
+  justify-items:stretch;
+  height:58px;
+  padding:6px 7px;
+  gap:2px;
+  text-align:left;
+  background:linear-gradient(#ffffff0c,#0001),var(--chosen);
+  border-color:var(--chosen-line);
+}
+.samplePad b { display:flex; justify-content:space-between; align-items:baseline; font:700 14px var(--digits); color:var(--mint) }
+.samplePad b small { color:var(--dim); font-size:11px }
+.samplePad span { overflow:hidden; text-overflow:ellipsis; font-weight:500 }
+.sidePanel .samplePad[data-empty=true] { background:var(--side); border-color:var(--line); color:var(--dim) }
+.samplePad[data-empty=true] b { color:var(--dim) }
+.samplePad[data-away=true] { opacity:.55 }
+.sidePanel .samplePad[data-failed=true] { border-color:var(--fault) }
+.sidePanel .samplePad[data-chosen=true] { box-shadow:0 0 0 1px var(--ink) }
+.sidePanel .samplePad[aria-pressed=true] { background:var(--mint); border-color:var(--mint); color:var(--on-accent) }
+.samplePad[aria-pressed=true] :is(b,small) { color:inherit }
+.samplers label { display:flex; align-items:center; gap:10px; margin:7px 0; min-height:28px }
+.samplers label>:is(input[type=number],select) { margin-left:auto; width:120px }
+.sidePanel .samplers input[type=range] { flex:1; width:auto; min-width:60px; padding:0; border:0; height:6px }
+.samplers output { font:600 12px var(--digits); min-width:4ch; text-align:right }
+.sampleEditor { border-top:1px solid var(--line); margin-top:10px }
+.sampleEditor>div { display:flex; gap:6px; margin:10px 0 6px }
+.sampleEditor>div button:first-child { flex:1; white-space:normal }

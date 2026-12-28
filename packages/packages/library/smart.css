@@ -1,0 +1,32 @@
+.smartEditor {
+  width:min(620px,94vw);
+  max-height:90dvh;
+  padding:20px;
+  color:var(--ink);
+  background:var(--panel);
+  border:1px solid var(--edge);
+  border-radius:12px;
+}
+.smartEditor::backdrop { background:color-mix(in srgb,var(--screen) 70%,transparent) }
+.smartEditor h2 { font-size:18px }
+.smartEditor p { margin:0; color:var(--dim); line-height:1.5 }
+.smartEditor form,.rules { display:grid; gap:12px }
+.rules { gap:8px }
+.rule { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr) 34px; gap:8px }
+.smartEditor :is(input,select) {
+  width:100%;
+  min-width:0;
+  height:34px;
+  padding:0 9px;
+  color:var(--ink);
+  background:var(--screen);
+  border:1px solid var(--edge);
+  border-radius:5px;
+  font:13px var(--text);
+}
+.smartEditor form>button { justify-self:start }
+.smartEditor .rule button { padding:0 }
+.smartEditor footer { display:flex; align-items:center; gap:8px; margin-top:4px }
+.smartEditor output { flex:1; color:var(--dim) }
+.smartEditor .primary { color:var(--on-accent); background:var(--mint); border-color:var(--mint) }
+.library .smartEditor select { max-width:none }

@@ -1,0 +1,7 @@
+.rateCell { font-size:12px; line-height:1; overflow:hidden }
+.rateCell span { display:inline-flex; cursor:pointer; padding:7px 0 }
+.rateCell i { font-style:normal; width:12px; text-align:center; color:var(--star-off) }
+.rateCell i[data-on=true],.stars button[data-on=true] { color:var(--star) }
+.trackRow:hover .rateCell i:not([data-on=true]) { color:var(--dim) }
+.stars,.rowMenu .stars { display:flex; justify-content:flex-start; gap:2px; padding:2px 4px 6px }
+.stars button { width:32px; height:30px; padding:0; font-size:18px; color:var(--dim); background:transparent; border-color:transparent }
