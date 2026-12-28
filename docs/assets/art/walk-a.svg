@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 360" width="130" height="360" preserveAspectRatio="xMidYMin slice">
+<style>.a{fill:#00937f}.b{fill:#f2431f}.path{fill:none;stroke:#2b1145;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:.1 12}</style>
+<defs><path id="print" d="M-2-72C16-72 27-52 24-27C22-9 16 3 14 17L-14 17C-16 3-26-8-26-30C-26-55-18-72-2-72ZM-14 27L14 27C17 44 15 72 0 72C-15 72-17 44-14 27Z"/></defs>
+
+<g transform="translate(42 44) rotate(163) scale(0.420 0.42)"><use class="a" href="#print" style="--n:0"/></g>
+<g transform="translate(104 105) rotate(165) scale(-0.420 0.42)"><use class="a" href="#print" style="--n:1"/></g>
+<g transform="translate(57 173) rotate(207) scale(0.420 0.42)"><use class="a" href="#print" style="--n:2"/></g>
+<g transform="translate(64 259) rotate(193) scale(-0.420 0.42)"><use class="a" href="#print" style="--n:3"/></g>
+<g transform="translate(15 327) rotate(180) scale(0.420 0.42)"><use class="a" href="#print" style="--n:4"/></g>
+</svg>

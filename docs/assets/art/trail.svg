@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 424" width="1440" height="424" preserveAspectRatio="xMidYMin slice">
+<style>.a{fill:#00937f}.b{fill:#f2431f}.path{fill:none;stroke:#2b1145;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:.1 12}@media (prefers-reduced-motion:no-preference){use{animation:land .55s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--n)*50ms)}@keyframes land{from{opacity:0;transform:scale(1.7)}}}</style>
+<defs><path id="print" d="M-2-72C16-72 27-52 24-27C22-9 16 3 14 17L-14 17C-16 3-26-8-26-30C-26-55-18-72-2-72ZM-14 27L14 27C17 44 15 72 0 72C-15 72-17 44-14 27Z"/></defs>
+<path class="path" d="M-20 178L-4 169L13 160L29 151L46 142L62 134L79 126L95 119L112 112L128 106L144 100L161 95L177 90L194 86L210 82L227 79L243 77L260 75L276 74L292 74L309 74L325 75L342 77L358 80L375 83L391 86L408 91L424 95L440 101L457 107L473 113L490 120L506 128L523 135L539 144L556 152L572 161L588 170L605 179L621 189L638 198L654 208L671 218L687 227L704 237L720 246L736 255L753 264L769 273L786 282L802 290L819 298L835 305L852 312L868 318L884 324L901 329L917 334L934 338L950 342L967 345L983 347L1000 349L1016 350L1032 350L1049 350L1065 349L1082 347L1098 344L1115 341L1131 338L1148 333L1164 329L1180 323L1197 317L1213 311L1230 304L1246 296L1263 289L1279 280L1296 272L1312 263L1328 254L1345 245L1361 235L1378 226L1394 216L1411 206L1427 197L1444 187L1460 178"/><path class="path" d="M-20 246L-4 255L13 264L29 273L46 282L62 290L79 298L95 305L112 312L128 318L144 324L161 329L177 334L194 338L210 342L227 345L243 347L260 349L276 350L292 350L309 350L325 349L342 347L358 344L375 341L391 338L408 333L424 329L440 323L457 317L473 311L490 304L506 296L523 289L539 280L556 272L572 263L588 254L605 245L621 235L638 226L654 216L671 206L687 197L704 187L720 178L736 169L753 160L769 151L786 142L802 134L819 126L835 119L852 112L868 106L884 100L901 95L917 90L934 86L950 82L967 79L983 77L1000 75L1016 74L1032 74L1049 74L1065 75L1082 77L1098 80L1115 83L1131 86L1148 91L1164 95L1180 101L1197 107L1213 113L1230 120L1246 128L1263 135L1279 144L1296 152L1312 161L1328 170L1345 179L1361 189L1378 198L1394 208L1411 218L1427 227L1444 237L1460 246"/>
+<g transform="translate(-8 199) rotate(67) scale(0.620 0.62)"><use class="a" href="#print" style="--n:0"/></g>
+<g transform="translate(62 108) rotate(58) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:1"/></g>
+<g transform="translate(172 116) rotate(80) scale(0.620 0.62)"><use class="a" href="#print" style="--n:2"/></g>
+<g transform="translate(256 51) rotate(78) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:3"/></g>
+<g transform="translate(347 102) rotate(105) scale(0.620 0.62)"><use class="a" href="#print" style="--n:4"/></g>
+<g transform="translate(450 79) rotate(102) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:5"/></g>
+<g transform="translate(524 163) rotate(124) scale(0.620 0.62)"><use class="a" href="#print" style="--n:6"/></g>
+<g transform="translate(640 172) rotate(113) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:7"/></g>
+<g transform="translate(708 267) rotate(127) scale(0.620 0.62)"><use class="a" href="#print" style="--n:8"/></g>
+<g transform="translate(823 273) rotate(108) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:9"/></g>
+<g transform="translate(898 354) rotate(114) scale(0.620 0.62)"><use class="a" href="#print" style="--n:10"/></g>
+<g transform="translate(999 325) rotate(88) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:11"/></g>
+<g transform="translate(1093 369) rotate(89) scale(0.620 0.62)"><use class="a" href="#print" style="--n:12"/></g>
+<g transform="translate(1175 300) rotate(64) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:13"/></g>
+<g transform="translate(1286 304) rotate(70) scale(0.620 0.62)"><use class="a" href="#print" style="--n:14"/></g>
+<g transform="translate(1355 211) rotate(53) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:15"/></g>
+<g transform="translate(1472 199) rotate(67) scale(0.620 0.62)"><use class="a" href="#print" style="--n:16"/></g>
+<g transform="translate(15 293) rotate(125) scale(0.620 0.62)"><use class="b" href="#print" style="--n:0"/></g>
+<g transform="translate(127 292) rotate(104) scale(-0.620 0.62)"><use class="b" href="#print" style="--n:1"/></g>
+<g transform="translate(207 366) rotate(108) scale(0.620 0.62)"><use class="b" href="#print" style="--n:2"/></g>
+<g transform="translate(303 326) rotate(81) scale(-0.620 0.62)"><use class="b" href="#print" style="--n:3"/></g>
+<g transform="translate(402 360) rotate(83) scale(0.620 0.62)"><use class="b" href="#print" style="--n:4"/></g>
+<g transform="translate(479 282) rotate(59) scale(-0.620 0.62)"><use class="b" href="#print" style="--n:5"/></g>
+<g transform="translate(593 279) rotate(68) scale(0.620 0.62)"><use class="b" href="#print" style="--n:6"/></g>
+<g transform="translate(777 174) rotate(69) scale(0.620 0.62)"><use class="b" href="#print" style="--n:8"/></g>
+<g transform="translate(850 87) rotate(62) scale(-0.620 0.62)"><use class="b" href="#print" style="--n:9"/></g>
+<g transform="translate(956 105) rotate(86) scale(0.620 0.62)"><use class="b" href="#print" style="--n:10"/></g>
+<g transform="translate(1045 50) rotate(85) scale(-0.620 0.62)"><use class="b" href="#print" style="--n:11"/></g>
+<g transform="translate(1130 111) rotate(111) scale(0.620 0.62)"><use class="b" href="#print" style="--n:12"/></g>
+<g transform="translate(1238 98) rotate(107) scale(-0.620 0.62)"><use class="b" href="#print" style="--n:13"/></g>
+<g transform="translate(1495 293) rotate(125) scale(0.620 0.62)"><use class="b" href="#print" style="--n:16"/></g>
+</svg>

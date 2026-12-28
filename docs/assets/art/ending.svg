@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 390" width="1440" height="390" preserveAspectRatio="xMidYMin slice">
+<style>.a{fill:#00937f}.b{fill:#f2431f}.path{fill:none;stroke:#2b1145;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:.1 12}</style>
+<defs><path id="print" d="M-2-72C16-72 27-52 24-27C22-9 16 3 14 17L-14 17C-16 3-26-8-26-30C-26-55-18-72-2-72ZM-14 27L14 27C17 44 15 72 0 72C-15 72-17 44-14 27Z"/></defs>
+
+<g transform="translate(-13 173) rotate(80) scale(0.620 0.62)"><use class="a" href="#print" style="--n:0"/></g>
+<g transform="translate(66 100) rotate(68) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:1"/></g>
+<g transform="translate(170 124) rotate(85) scale(0.620 0.62)"><use class="a" href="#print" style="--n:2"/></g>
+<g transform="translate(255 61) rotate(77) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:3"/></g>
+<g transform="translate(350 104) rotate(97) scale(0.620 0.62)"><use class="a" href="#print" style="--n:4"/></g>
+<g transform="translate(445 61) rotate(89) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:5"/></g>
+<g transform="translate(530 124) rotate(109) scale(0.620 0.62)"><use class="a" href="#print" style="--n:6"/></g>
+<g transform="translate(634 100) rotate(98) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:7"/></g>
+<g transform="translate(713 173) rotate(114) scale(0.620 0.62)"><use class="a" href="#print" style="--n:8"/></g>
+<g transform="translate(819 154) rotate(98) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:9"/></g>
+<g transform="translate(900 223) rotate(109) scale(0.620 0.62)"><use class="a" href="#print" style="--n:10"/></g>
+<g transform="translate(1000 191) rotate(89) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:11"/></g>
+<g transform="translate(1090 244) rotate(97) scale(0.620 0.62)"><use class="a" href="#print" style="--n:12"/></g>
+<g transform="translate(1180 191) rotate(77) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:13"/></g>
+<g transform="translate(1280 223) rotate(85) scale(0.620 0.62)"><use class="a" href="#print" style="--n:14"/></g>
+<g transform="translate(1361 154) rotate(68) scale(-0.620 0.62)"><use class="a" href="#print" style="--n:15"/></g>
+<g transform="translate(1467 173) rotate(80) scale(0.620 0.62)"><use class="a" href="#print" style="--n:16"/></g>
+<g transform="translate(33 249) rotate(81) scale(0.620 0.62)"><use class="b" href="#print" style="--n:0"/></g>
+<g transform="translate(215 205) rotate(88) scale(0.620 0.62)"><use class="b" href="#print" style="--n:2"/></g>
+<g transform="translate(395 195) rotate(100) scale(0.620 0.62)"><use class="b" href="#print" style="--n:4"/></g>
+<g transform="translate(575 224) rotate(111) scale(0.620 0.62)"><use class="b" href="#print" style="--n:6"/></g>
+<g transform="translate(760 277) rotate(113) scale(0.620 0.62)"><use class="b" href="#print" style="--n:8"/></g>
+<g transform="translate(947 322) rotate(106) scale(0.620 0.62)"><use class="b" href="#print" style="--n:10"/></g>
+<g transform="translate(1138 333) rotate(94) scale(0.620 0.62)"><use class="b" href="#print" style="--n:12"/></g>
+<g transform="translate(1327 302) rotate(83) scale(0.620 0.62)"><use class="b" href="#print" style="--n:14"/></g>
+<g transform="translate(1407 231) rotate(67) scale(-0.620 0.62)"><use class="b" href="#print" style="--n:15"/></g>
+<g transform="translate(1513 249) rotate(81) scale(0.620 0.62)"><use class="b" href="#print" style="--n:16"/></g>
+</svg>

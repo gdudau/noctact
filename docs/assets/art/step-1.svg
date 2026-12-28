@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" width="320" height="300" preserveAspectRatio="xMidYMin slice">
+<style>.a{fill:#00937f}.b{fill:#f2431f}.path{fill:none;stroke:#2b1145;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:.1 12}.wait{fill:none;stroke-width:4;stroke-dasharray:9 8}.a.wait{stroke:#00937f}.b.wait{stroke:#f2431f}</style>
+<defs><path id="print" d="M-2-72C16-72 27-52 24-27C22-9 16 3 14 17L-14 17C-16 3-26-8-26-30C-26-55-18-72-2-72ZM-14 27L14 27C17 44 15 72 0 72C-15 72-17 44-14 27Z"/><marker id="tip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#2b1145" d="M0 0L10 5L0 10Z"/></marker></defs>
+<path class="path" d="M130 262V206" marker-end="url(#tip)"/>
+<g transform="translate(76 214) rotate(0) scale(-0.800 0.8)"><use class="a" href="#print"/></g>
+<g transform="translate(130 112) rotate(0) scale(0.800 0.8)"><use class="a" href="#print"/></g>
+<g transform="translate(206 214) rotate(0) scale(-0.800 0.8)"><use class="b wait" href="#print"/></g>
+<g transform="translate(258 214) rotate(0) scale(0.800 0.8)"><use class="b wait" href="#print"/></g>
+</svg>
