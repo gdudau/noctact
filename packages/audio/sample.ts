@@ -1,4 +1,5 @@
 import type { Track } from '../sources/local'
+import { openFile } from './exact.mjs'
 
 // A length of zero plays to the end of the track. Both values are seconds.
 export type Take = {start:number,length:number}
@@ -17,6 +18,7 @@ export function createSample(output:AudioNode,track:Track,first:Take,finish:(fai
   let media:HTMLAudioElement|undefined
   let source:AudioNode|undefined
   let url = ''
+  let forget = ()=>{}
   let ready = false, sounding = false
   let limit:ReturnType<typeof setTimeout>|undefined
   let startup:ReturnType<typeof setTimeout>|undefined
@@ -29,13 +31,15 @@ export function createSample(output:AudioNode,track:Track,first:Take,finish:(fai
     limit = undefined
   }
   function shut() {
+    forget()
     if (!media) return
     media.onloadedmetadata = media.onended = media.onerror = media.onplaying = null
     media.pause()
     source?.disconnect()
     media.removeAttribute('src')
     media.load()
-    if (!track.url) URL.revokeObjectURL(url)
+    if (!track.url && url) URL.revokeObjectURL(url)
+    url = ''
     media = undefined
     ready = false
   }
@@ -51,7 +55,6 @@ export function createSample(output:AudioNode,track:Track,first:Take,finish:(fai
     source = ctx.createMediaElementSource(player)
     source.connect(gate)
     if (track.url) player.crossOrigin = 'anonymous'
-    url = track.url??URL.createObjectURL(track.file as File)
     player.onerror = fail
     player.onended = stop
     player.onplaying = ()=>{
@@ -64,7 +67,9 @@ export function createSample(output:AudioNode,track:Track,first:Take,finish:(fai
       else player.currentTime = take.start
     }
     player.preload = 'auto'
-    player.src = url
+    const load = (address:string)=>{player.src = url = address}
+    if (track.url) load(track.url)
+    else forget = openFile(track.file as File,load)
   }
   function go() {
     if (take.start>=media!.duration) return fail()

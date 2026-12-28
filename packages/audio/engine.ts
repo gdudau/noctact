@@ -4,6 +4,7 @@ import { createSeam } from './seam.ts'
 import { createRoll } from './roll.ts'
 import { cutoffs } from './filter.mjs'
 import { createBass, shelf } from './bass.ts'
+import { openFile } from './exact.mjs'
 import { createGlide } from './glide.ts'
 import { createCue, type Sink } from './cue.ts'
 import { createLimiter } from './limiter.ts'
@@ -87,6 +88,8 @@ export function createEngine(pitch?: string, loop?: string) {
     ctx.resume().catch(() => { /* The next output change or play tries again. */ })
   }
   ctx.addEventListener('statechange', awaken)
+  // A file still being opened is forgotten when the deck gets something else.
+  const opening: ((() => void) | undefined)[] = []
   return {
     channels, adjust, trim, crossfade, glide, bass, mix, master, output, meter, cue,
     // An empty identifier follows the default output of the system.
@@ -99,7 +102,14 @@ export function createEngine(pitch?: string, loop?: string) {
       await ctx.resume()
       await channels[index].media.play()
     },
+    // An address is played as it is. A chosen file gets one.
+    open(index: number, from: string | File) {
+      const { media } = channels[index]
+      if (typeof from === 'string') media.src = from
+      else opening[index] = openFile(from, (url: string) => { media.src = url })
+    },
     release(index: number) {
+      opening[index]?.()
       const media = channels[index].media
       channels[index].fx.clear()
       channels[index].roll.stop()

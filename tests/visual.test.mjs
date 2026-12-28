@@ -27,6 +27,14 @@ test('anvelopa păstrează vârfurile pe ambele canale',()=>{
   assert.equal(peaks[119],64)
   assert.equal(peaks[60],0)
 })
+test('forma de undă urmează ceasul playerului, și când fișierul decodat este mai scurt',()=>{
+  const data = new Float32Array(240)
+  data[120] = 1
+  const peaks = envelope({duration:1,numberOfChannels:1,getChannelData:()=>data},1.25)
+  assert.equal(peaks.length,150)
+  assert.equal(peaks.indexOf(128),60)
+  assert.ok(colours(data,150,240,1.25).subarray(120*3).every(value=>!value))
+})
 
 test('culoarea formei de undă urmează banda principală',()=>{
   const rate = 12000, part = 1200

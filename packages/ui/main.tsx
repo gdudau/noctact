@@ -114,7 +114,7 @@ function App() {
     const media = engine.channels[index].media
     if (track.url) media.crossOrigin = 'anonymous'
     else media.removeAttribute('crossorigin')
-    media.src = track.url ?? URL.createObjectURL(track.file as File)
+    engine.open(index, track.url ?? track.file as File)
     setLoaded(prev => prev.map((item, i) => i === index ? {...track} : item))
   }
   function unload(index:number) {

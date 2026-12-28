@@ -27,8 +27,8 @@ async function fallback(file:AudioFile, seconds:number, signal:AbortSignal) {
     const finder = createKeyFinder(audio.sampleRate)
     const mono = channels.length>1 ? channels[0].map((value,i)=>value+channels[1][i]) : channels[0]
     finder.feed(mono)
-    const peaks = envelope(audio)
-    result = {peaks,bands:colours(mono,peaks.length,audio.sampleRate),level:measure(channels,audio.sampleRate),key:finder.result()}
+    const peaks = envelope(audio,seconds)
+    result = {peaks,bands:colours(mono,peaks.length,audio.sampleRate,seconds),level:measure(channels,audio.sampleRate),key:finder.result()}
   }).catch(() => {})
   await queue
   return result
