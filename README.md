@@ -8,7 +8,7 @@ A free DJ console for Linux and Windows: two decks, a full mixer, AutoMix and a 
 
 **[Hear a mix and try it in the browser](https://gdudau.github.io/noctact/)** · **[Download](https://github.com/gdudau/noctact/releases/latest)** · [Manual, in Romanian](docs/manual.md) · [Roadmap](#roadmap)
 
-NOCTACT is young. It is tested mostly with generated music, so reports from real sets, controllers and collections are very welcome.
+NOCTACT is young. It is tested mostly with my personal dance music, so reports from real sets, controllers and collections are very welcome.
 
 ## Install
 
