@@ -1,0 +1,63 @@
+.rim {
+  position:relative;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  width:min(92cqw,92cqh);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:conic-gradient(#767e88,#e4e6eb 14%,#4d555e 26%,#b4bbc5 43%,#474d58 59%,#ecedf1 80%,#525961 92%,#767e88);
+  box-shadow:0 5px 10px color-mix(in srgb,var(--shadow) var(--depth),transparent),0 0 0 4px var(--seam),0 0 0 5px var(--edge);
+}
+.rim:active { cursor:grabbing }
+.vinyl {
+  position:absolute;
+  inset:1.6%;
+  border-radius:50%;
+  background:
+    repeating-radial-gradient(circle,#0000 0 2px,#ffffff0f 2.5px,#0005 3px),
+    conic-gradient(#080a0c,#34383f 13%,#0a0c10 25%,#15191d 43%,#08090b,#373a41 63%,#08090b 76%,#171a20 95%,#08090b);
+  box-shadow:inset 0 0 0 2px #15181b,inset 0 0 0 7px #25292e;
+  will-change:transform;
+}
+.vinyl:before {
+  content:'';
+  position:absolute;
+  top:7%;
+  left:49%;
+  height:17%;
+  width:2%;
+  border-radius:2px;
+  background:#f6fafb;
+}
+.vinyl:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:repeating-conic-gradient(#c0c6ce 0deg 1.6deg,transparent 1.6deg 4deg);
+  mask:radial-gradient(circle,transparent 63%,black 63.5% 65%,transparent 65.5% 66%,black 66.5% 68%,transparent 68.5%);
+}
+.label,.discProgress {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  pointer-events:none;
+}
+.label {
+  background:radial-gradient(var(--panel-lift),var(--well));
+  width:36%;
+  aspect-ratio:1;
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  box-shadow:0 0 0 3px var(--seam);
+}
+.discProgress { width:42%; fill:none; stroke-width:4 }
+.label .mark svg { height:clamp(16px,11cqmin,32px) }
+.label>b { font-size:clamp(15px,10cqmin,28px); font-weight:900; color:var(--ink) }
+.label b { color:var(--accent) }
+.label small { text-align:center; font:600 clamp(9px,5cqmin,12px) var(--digits); color:var(--ink) }
+.rim[data-playing=true] .label { background:color-mix(in srgb,var(--accent) 12%,var(--well)) }

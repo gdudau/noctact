@@ -1,0 +1,111 @@
+.deck {
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:linear-gradient(115deg,var(--panel-lift),var(--panel) 55%,var(--panel-lift));
+}
+.deck.a { border-radius:9px 2px 2px 9px }
+.deck.b { border-radius:2px 9px 9px 2px }
+.deckTitle { min-height:38px; gap:10px }
+.deckTitle>b {
+  background:var(--accent);
+  color:var(--on-accent);
+  font-size:21px;
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border-radius:5px;
+}
+.trackInfo { display:grid; min-width:0; flex:1; gap:1px }
+.trackInfo strong { font-size:15px; line-height:1.25 }
+.trackInfo small { font-size:12px }
+.ticker { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; white-space:nowrap }
+.ticker>* { display:inline-block; overflow:visible; vertical-align:top }
+.deckTitle[data-playing=true] .trackInfo small { color:var(--accent) }
+.bpm { font:700 22px var(--digits); display:flex; align-items:baseline; gap:4px }
+.bpm small { font:700 11px var(--text); letter-spacing:.5px }
+.readout {
+  height:42px;
+  background:var(--screen);
+  padding:4px 10px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  font:600 16px var(--digits);
+}
+.readout time:last-child { color:var(--soft); font-size:14px; border-radius:4px; padding:3px 0 }
+/* The end is announced by a filled label, then by a pulse, not only by another colour. */
+.readout time[data-ending] { background:#ffd166; color:#14110a; font-weight:700; padding-inline:6px }
+.readout time[data-ending=last] { background:#ff5f56; font-size:16px }
+.deckTitle[data-ending]>b { outline:2px solid var(--note); outline-offset:2px }
+.deckTitle[data-ending=last]>b { outline:3px solid var(--fault) }
+@media(prefers-reduced-motion:no-preference) {
+  .readout time[data-ending=last],.deckTitle[data-ending=last]>b { animation:ending 1s steps(2,jump-none) infinite }
+}
+@keyframes ending { to { opacity:.7 } }
+.deckTitle .eject { padding:8px }
+.work {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(228px,50%);
+  grid-template-areas:'disc modes' 'disc fx' 'disc pads';
+  grid-template-rows:32px 38px minmax(0,1fr);
+  gap:9px 14px;
+  height:var(--unit);
+  margin-block:auto;
+}
+.stage {
+  grid-area:disc;
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+  display:grid;
+  place-items:center;
+  container-type:size;
+  min-width:0;
+}
+.performance { grid-area:modes; display:flex; gap:7px }
+.performance button { flex:1; letter-spacing:.7px; font-size:11px }
+.performance .octave { flex:0 0 32px; padding-inline:0; letter-spacing:0 }
+.performance button[aria-pressed=true] { background:var(--accent); color:var(--well) }
+.transport { display:grid; grid-template-columns:1fr 1fr; gap:15px; align-items:center }
+.tempo { display:flex; align-items:center; gap:8px; min-width:0 }
+.tempo input { flex:1; min-width:0 }
+/* Its own row of small parts, so the slider keeps most of the width. */
+.tempo button { flex:none; padding:5px 0; width:44px; font:700 11px var(--digits); letter-spacing:0 }
+output { color:var(--accent); min-width:48px; text-align:right; font:600 12px var(--digits) }
+fieldset { display:flex; border:0; padding:0; margin:0; gap:6px; min-width:0 }
+fieldset button { flex:1; height:38px; padding:4px 6px }
+fieldset .play { background:var(--accent); color:var(--on-accent); flex:1.6; border-color:var(--accent) }
+fieldset .play[data-playing=true] { background:var(--list); color:var(--accent) }
+.browse .work { display:none }
+@media(max-width:1340px) {
+  .performance { gap:4px }
+  .performance button { padding-inline:3px; letter-spacing:0 }
+  .performance .octave { flex-basis:28px }
+  .deck { padding:10px; gap:8px }
+  .work { column-gap:8px; grid-template-columns:minmax(0,1fr) minmax(211px,51%) }
+  .deckTitle { gap:6px }
+  .deckTitle .import { padding:8px }
+  .deckTitle .import svg { display:none }
+  .bpm { font-size:18px }
+  .tempo { gap:5px }
+  .tempo button { width:38px; font-size:11px }
+  .transport { gap:8px; grid-template-columns:minmax(175px,1fr) 1fr }
+  fieldset { gap:4px }
+  fieldset button { padding:4px }
+}
+@media(max-width:430px) {
+  .work { grid-template-columns:1fr; grid-template-areas:'disc' 'modes' 'fx' 'pads';
+    grid-template-rows:190px 32px 38px 126px; height:auto }
+  .transport { grid-template-columns:1fr }
+  .tempo { padding:7px 0 }
+  .bpm small { display:none }
+}
+.deck { position:relative }
+/* Over the deck, so a message does not push the library down. */
+.deck>[role=alert] { position:absolute; z-index:4; inset:auto 14px 60px; display:flex; align-items:center; gap:8px; font-size:13px; box-shadow:0 4px 12px color-mix(in srgb,var(--shadow) var(--depth),transparent) }
+.deck>[role=alert] span { flex:1 }
+.deck>[role=alert] button { padding:3px; min-height:22px }
+.back { position:absolute; z-index:4; left:14px; bottom:60px; display:flex; gap:3px; padding:4px; background:var(--popup); border:1px solid var(--edge); border-radius:6px; box-shadow:0 4px 12px color-mix(in srgb,var(--shadow) var(--depth),transparent) }
+.back button:first-child { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:700 }
+.back button:last-child { padding:4px 6px }
+.deck:has(>.back)>[role=alert] { bottom:106px }

@@ -1,0 +1,66 @@
+.scope {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:0;
+  padding:5px 12px;
+  background:var(--wave-back);
+}
+.scopeLabels,.scopeControls { display:grid; gap:9px; text-align:center }
+.scopeLabels b { font:700 13px var(--digits) }
+.scopeControls button { font:12px var(--digits); padding:5px 8px; height:26px }
+.plot,.overview { position:relative; flex:1; min-width:0 }
+.plot {
+  height:clamp(58px,8vh,94px);
+  background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  border-block:1px solid var(--line);
+}
+.plot:before,.overview:before {
+  content:'';
+  position:absolute;
+  top:50%;
+  width:100%;
+  height:1px;
+  background:var(--line);
+}
+.plot:after {
+  content:'';
+  position:absolute;
+  height:100%;
+  width:2px;
+  left:calc(50% - 1px);
+  background:var(--beat);
+}
+.plot small,.overview small {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  z-index:1;
+  background:var(--well);
+  padding:3px 6px;
+  color:var(--dim);
+  white-space:nowrap;
+  font:12px var(--text);
+  pointer-events:none;
+}
+canvas { width:100%; height:100%; display:block; position:absolute; inset:0 }
+.overview { height:100% }
+.overview i,.overview b { position:absolute; inset:0 auto 0 0; border-right:2px solid var(--beat) }
+.overview i { background:color-mix(in srgb,var(--wave-back) 47%,transparent) }
+.overview b { border-color:var(--cue) }
+.overview input[type=range] {
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+  opacity:0;
+  cursor:crosshair;
+}
+.overview:focus-within { outline:1px solid currentColor }
+.overview input[type=range]::-webkit-slider-thumb { width:1px }
+.plot[data-split=true]:before { background:var(--line) }
+.plot small { font-size:13px; color:var(--dim) }
+.scopeLabels { height:clamp(58px,8vh,94px); grid-template-rows:1fr 1fr; align-items:center }
+.scopeLabels b { font-size:15px }
+.scopeControls button { min-width:44px }

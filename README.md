@@ -8,7 +8,7 @@ A free DJ console for Linux and Windows: two decks, a full mixer, AutoMix and a 
 
 **[Hear a mix and try it in the browser](https://gdudau.github.io/noctact/)** · **[Download](https://github.com/gdudau/noctact/releases/latest)** · [Manual, in Romanian](docs/manual.md) · [Roadmap](#roadmap)
 
-NOCTACT is young. It is tested mostly with my personal dance music, so reports from real sets, controllers and collections are very welcome.
+NOCTACT is young. It is tested mostly with generated music, so reports from real sets, controllers and collections are very welcome.
 
 ## Install
 
@@ -46,6 +46,7 @@ Or add a few tracks to the **Sidelist** with **+** and press **AutoMix**.
 - Tempo, beat grid and first beat of the bar, found automatically and easy to correct by tapping, typing or dragging.
 - Continuous SYNC, which follows the other deck through pauses, jumps and tempo changes.
 - Key lock, and a tempo range from ±6% to ±50%.
+- A way back after STOP or a jump, and a warning before the end of a track.
 - Eight hot cues per track, loops from the deck's memory, slip, loop roll, beat jump and quantize.
 - Scratching with the mouse or a MIDI jog wheel.
 - Waveforms coloured by frequency: red for bass, green for the middle, blue for treble.
@@ -76,12 +77,18 @@ Plays the Sidelist or a whole playlist. It starts transitions on the first beat 
 
 Import fills in only what is missing. Grids with changing tempo are detected again by NOCTACT.
 
+### Make it yours
+
+Light and dark themes are included and switch while the music plays. A theme of your own is a short list of colours: [see how to make one](docs/themes.md).
+
+![The same console in the Light theme](docs/images/mix-light.webp)
+
 ### Connect
 
 - Jellyfin and Plex, with several servers at once. Tracks from servers and local files can share a playlist.
 - MIDI controllers: press **Learn** and move a control. LEDs follow the console on controllers that use standard messages.
 - Keyboard profiles, also per playlist.
-- Extensions in a separate process, with permissions you approve. See the [SDK](packages/extension-sdk/README.md).
+- Extensions in a separate process, with permissions you approve. Install extensions, themes and languages straight from a ZIP, or start your own from a template. See the [SDK](packages/extension-sdk/README.md).
 - English and Romanian interface. More languages install as [packs](docs/limbi.md).
 
 NOCTACT has no account and no tracking. It goes online only for servers and extensions you set up.
@@ -92,14 +99,14 @@ NOCTACT has no account and no tracking. It goes online only for servers and exte
 - Headphones need a separate audio device. Channels 3–4 of one sound card cannot be chosen.
 - MIDI controllers that need the maker's own messages do not light their LEDs.
 - The browser version has no saved library, playlists, servers or recording.
-- Screen readers do not announce the track list as a table yet.
+- The track list follows the pattern for screen readers, but has not been tried with a real one.
 
 ## Roadmap
 
 **First**
 - Checks with real sets, controllers, servers and collections
-- A track list that screen readers announce as a table
-- The findings of the 0.37.0 audit
+- The track list with a real screen reader
+- The interface on its own address instead of `file://`
 
 **Then**
 - An Android version for tablets, starting with an APK

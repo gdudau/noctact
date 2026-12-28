@@ -1,0 +1,154 @@
+@import '../library/columns.css';
+.library {
+  position:relative;
+  flex:1 0 125px;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  background:var(--list);
+  overflow:hidden;
+}
+.bar,.playlists,.assign,.song,.ordinal,.empty,.importStatus {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.library .bar {
+  flex-wrap:wrap;
+  padding:3px 12px;
+  border-bottom:1px solid var(--line);
+  background:var(--bar);
+}
+.bar>strong { font-size:15px }
+.bar>small { color:var(--dim); margin-right:12px; font-family:var(--digits) }
+.bar>svg { color:var(--mint) }
+.bar label {
+  background:var(--screen);
+  min-height:31px;
+  border:1px solid var(--edge);
+  border-radius:5px;
+  padding:0 9px;
+  color:var(--dim);
+  margin-left:auto;
+}
+.bar label:focus-within { outline:2px solid var(--mint) }
+.bar input[type=search] {
+  background:none;
+  color:var(--ink);
+  outline:none;
+  border:none;
+  width:clamp(145px,16vw,300px);
+}
+.bar input::placeholder { color:var(--dim) }
+.library select {
+  color:var(--ink);
+  background:var(--field);
+  border:1px solid var(--edge);
+  border-radius:5px;
+  font:500 12px var(--text);
+  height:31px;
+  padding-inline:7px;
+  max-width:165px;
+}
+.library select { cursor:pointer }
+.playlists { gap:4px }
+.bar .playlists button { width:27px; min-height:27px; height:27px; padding:0; justify-content:center }
+.bar button { min-height:31px }
+.importStatus {
+  position:absolute;
+  z-index:3;
+  bottom:8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100% - 24px);
+  padding:4px 12px;
+  font-size:12px;
+  color:var(--ink);
+  background:var(--popup);
+  border:1px solid var(--edge);
+  border-radius:6px;
+  box-shadow:0 4px 12px color-mix(in srgb,var(--shadow) var(--depth),transparent);
+}
+.importStatus button { padding:3px; min-height:22px; margin-right:-6px }
+.library:has(.importStatus) .list { padding-bottom:42px }
+.importStatus progress { accent-color:var(--mint) }
+.list { flex:1; overflow:auto; min-height:0 }
+.empty { flex:auto; min-height:55px; color:var(--dim); justify-content:center; text-align:center }
+.library:has(.empty) .list { display:none }
+.start { flex-direction:column; justify-content:center; gap:12px; padding:14px }
+.start p { margin:0; line-height:1.5 }
+.start strong { display:block; font-size:16px; margin-bottom:4px }
+.start div { display:flex; flex-wrap:wrap; justify-content:center; gap:8px }
+.start .primary { color:var(--on-accent); background:var(--mint); border-color:var(--mint) }
+.trackRow {
+  display:grid;
+  align-items:center;
+  grid-template-columns:42px minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr) 51px 50px 52px 73px 160px;
+  gap:8px;
+  padding:0 12px;
+  height:var(--row);
+  font-size:13px;
+  color:var(--soft);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 60%,var(--list));
+}
+.trackRow.headings {
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:var(--bar);
+  font-weight:650;
+  font-size:11px;
+  color:var(--dim);
+  height:25px;
+}
+.trackRow[data-loaded=A] { --selected:var(--deck-a) }
+.trackRow[data-loaded=B] { --selected:var(--deck-b) }
+.trackRow[data-loaded=AB] { --selected:var(--note) }
+.trackRow[data-loaded]:not([data-loaded=""]) {
+  background:color-mix(in srgb,var(--selected) 9%,var(--list));
+}
+.trackRow:not(.headings):hover { background:var(--hover) }
+.artist,.album { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.ordinal { color:var(--selected,var(--dim)); justify-content:center; gap:3px }
+.trackRow:not(.headings) :is(.ordinal,.size,.length) { font:12px var(--digits) }
+.size,.length { text-align:right }
+.size { color:var(--dim) }
+.song { min-width:0; gap:10px }
+.song strong { font-weight:550 }
+.song img,.noArt {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:26px;
+  height:26px;
+  border-radius:3px;
+  object-fit:cover;
+  color:var(--soft);
+  background:var(--field);
+}
+.assign { justify-content:flex-end; gap:5px }
+.assign>button { width:36px; height:26px; padding:0 }
+.assign>button[data-current=true] { background:var(--accent); color:var(--on-accent); border-color:var(--accent) }
+@media(max-width:1260px) {
+  .playlists>svg { display:none }
+  .bar>small { margin:0 }
+  .bar button { padding:5px 7px }
+}
+@media(max-width:940px) {
+  .library { flex:auto; min-height:160px }
+  .list { flex:auto; max-height:430px }
+  .bar label { margin-left:0 }
+}
+.list { scroll-padding-top:26px }
+.list:focus-visible { outline-offset:-2px }
+.trackRow[data-loaded] { cursor:pointer }
+.trackRow[aria-current=true] { outline:2px solid var(--focus); outline-offset:-2px; background:var(--picked) }
+.trackRow[aria-current=true] .song strong { color:var(--ink) }
+.trackRow.headings .assign { white-space:pre }
+main[data-compact=true] { --row:28px }
+main[data-compact=true] .assign>button { height:24px }
+main[data-compact=true] :is(.song img,.noArt) { width:22px; height:22px }
+/* The narrow rules still hide a column together with its heading. */
+:where([role=columnheader]:not(.assign)) { display:contents }
+.catalog .headings [role=columnheader] { font:inherit }

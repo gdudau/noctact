@@ -1,0 +1,27 @@
+.phones,.phones label { display:flex; align-items:center; gap:7px }
+.phones { font-size:11px; font-weight:700; letter-spacing:.6px; color:var(--dim); white-space:nowrap; gap:12px }
+.phones>svg { color:var(--mint) }
+.phones input { width:64px; flex:none }
+.phonesLost { background:var(--alert); border-color:var(--danger) }
+.listen { width:26px; height:26px; padding:0 }
+.listen[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:var(--on-accent) }
+.output { display:flex; align-items:center; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); flex-wrap:wrap }
+.output label { flex:1; min-width:0; justify-content:space-between; font-weight:600 }
+.output small { display:block; font-size:13px; font-weight:400; margin-top:5px }
+.output select { width:min(340px,32vw) }
+.output button { min-width:88px }
+.output [role=alert] { flex-basis:100% }
+.settings .outputs [role=alert] { color:var(--on-alert) }
+@media(max-width:1680px) { header:has(.phones) .stats { display:none } }
+@media(max-width:1500px) {
+  header:has(.phones) { gap:8px }
+  header:has(.phones) :is(h1,.master) { margin-right:0 }
+  header:has(.phones) .master input { width:75px }
+  .phones { gap:8px }
+  .phones label { gap:5px }
+  .phones input { width:50px }
+}
+@media(max-width:1240px) { header:has(.phones) :is(.masterLevel,.viewSwitch svg) { display:none } }
+@media(max-width:1100px) {
+  .phones input { width:46px }
+}

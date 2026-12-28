@@ -1,0 +1,49 @@
+.extensions article {
+  padding:18px;
+  margin-top:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--field);
+}
+.extensions p {
+  margin:10px 0 14px;
+  color:var(--soft);
+  font-size:13px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.extTop,.extTitle,.extActions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+.extTop { color:var(--mint) }
+.extTop strong { font-size:19px; margin-right:auto }
+.extTitle strong { max-width:65%; font-size:16px }
+.extTitle b { margin-left:auto; font:12px var(--digits); color:var(--dim) }
+.extTitle .enabled { color:var(--mint) }
+.extGrants {
+  background:var(--well);
+  padding:12px 14px;
+  font-size:13px;
+  border-radius:8px;
+  line-height:1.65;
+  color:var(--soft);
+}
+.extGrants .control { color:var(--note) }
+.extActions { margin-top:12px }
+.extActions .approve { background:var(--mint); color:var(--on-accent) }
+.extFields { display:block; max-width:520px; margin:14px 0 0; padding:0; border:0; font-size:13px }
+.extFields legend { padding:0; font-weight:600; margin-bottom:4px }
+.extFields label { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:36px }
+.extFields input:not([type=checkbox]),.extFields select {
+  width:170px; min-height:30px; padding:4px 8px; font:13px var(--text);
+  color:var(--ink); background:var(--screen); border:1px solid var(--edge); border-radius:5px;
+}
+.extFields input[type=number] { width:80px }
+.extFields input[type=checkbox] { width:18px; height:18px; accent-color:var(--mint) }
+.extensions progress { width:100%; height:5px; accent-color:var(--mint) }
+.extProblem { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; font-size:13px }
+.extensions h4 { margin:22px 0 0; font-size:14px; color:var(--soft) }
+.extensions h4 small { margin-left:4px; color:var(--dim) }

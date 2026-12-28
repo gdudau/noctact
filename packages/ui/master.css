@@ -1,0 +1,23 @@
+.master { display:flex; align-items:center; gap:8px }
+.master label { gap:8px }
+.masterLevel {
+  width:74px;
+  height:8px;
+  background:linear-gradient(90deg,var(--meter) 65%,#ffb72c 82%,#ff5145 95%);
+  mask:repeating-linear-gradient(90deg,black 0 4px,transparent 4px 6px);
+}
+.masterLevel div { background:var(--meter-off); height:100%; width:100%; margin-left:auto }
+.limit {
+  padding:3px 5px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  font-size:11px;
+  letter-spacing:.5px;
+}
+.limit[data-hot=true] { background:#ff6a5e; border-color:#ff6a5e; color:#1c0705 }
+@media(max-width:1100px) { .masterLevel { width:50px } }
+/* Longer languages: the warning gives way first, then the sliders. */
+header .phonesLost { min-width:40px }
+.phonesLost svg { flex:none }
+.phonesLost span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+header input[type=range] { min-width:40px }

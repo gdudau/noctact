@@ -1,0 +1,122 @@
+.mixer {
+  display:flex;
+  flex-direction:column;
+  padding:10px 12px;
+  background:linear-gradient(90deg,var(--list),var(--panel) 50%,var(--list));
+  border-radius:2px;
+  gap:6px;
+  /* The column width counts too, so that the headphone buttons beside the dials stay inside. */
+  --dial:clamp(24px,min(calc(var(--unit)/7),max(30px,calc(8.5vw - 69px))),46px);
+}
+.dialRow,.levels {
+  display:grid;
+  grid-template-columns:1fr 60px 1fr;
+  text-align:center;
+  align-items:center;
+  justify-items:center;
+}
+.dialRow { height:calc(var(--dial) + 2px) }
+.gain { margin-bottom:5px }
+.gain>div { position:relative }
+.gain .listen { position:absolute; right:calc(100% + 5px); top:calc(50% - 13px) }
+.gain>.b .listen { right:auto; left:calc(100% + 5px) }
+.dialRow strong { grid-area:1/2; font-size:11px; letter-spacing:1px; color:var(--dim) }
+.knob { position:relative; width:var(--dial); height:var(--dial); cursor:ns-resize }
+.knob,.slide { touch-action:none; user-select:none }
+.knob input,.slide input { pointer-events:none }
+.slide { display:flex; align-items:center; flex:1; min-width:0; align-self:stretch; cursor:grab }
+.slide:active { cursor:grabbing }
+.dial,.dial svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke-width:2.4 }
+.dial i {
+  position:absolute;
+  inset:15%;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--knob-light),var(--knob-mid) 60%,var(--knob-dark));
+  box-shadow:inset 0 0 0 1px var(--knob-edge),0 0 0 2px var(--seam),1px 3px 4px color-mix(in srgb,var(--shadow) var(--depth),transparent);
+}
+.dial i:before {
+  content:'';
+  display:block;
+  margin:0 auto;
+  width:3px;
+  height:39%;
+  background:var(--accent);
+}
+/* A band left away from neutral is seen from afar, without the value under the pointer. */
+.knob[data-moved=true] .dial i { box-shadow:inset 0 0 0 2px var(--accent),0 0 0 2px var(--seam),1px 3px 4px color-mix(in srgb,var(--shadow) var(--depth),transparent); background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 45%,var(--knob-light)),var(--knob-mid) 70%) }
+.knob input { opacity:0; position:absolute; inset:0; width:100%; min-height:100% }
+.knob:focus-within .dial { outline:2px solid var(--focus); border-radius:50% }
+.knob output {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:var(--seam);
+  text-align:center;
+  padding:3px;
+  border-radius:4px;
+  font-size:11px;
+  white-space:nowrap;
+  visibility:hidden;
+  pointer-events:none;
+}
+.knob:is(:hover,:focus-within) output { visibility:visible }
+.levels { flex:1 0 70px; grid-template-rows:minmax(0,1fr); min-height:70px; margin:4px 0 2px; align-items:stretch }
+.channel .slide { justify-content:center }
+.channel {
+  display:flex;
+  min-height:0;
+  width:46px;
+  background:repeating-linear-gradient(var(--edge) 0 1px,transparent 1px 10%) center / 28px 100% no-repeat;
+}
+.levels input.fader {
+  writing-mode:vertical-lr;
+  direction:rtl;
+  width:9px;
+  height:100%;
+  min-height:0;
+  flex:none;
+  outline-offset:10px;
+}
+.meters {
+  grid-area:1/2;
+  display:flex;
+  gap:4px;
+  color:var(--dim);
+  font:11px var(--digits);
+}
+.scale { display:flex; flex-direction:column; justify-content:space-between; text-align:center }
+.scale b { font-weight:400 }
+.meter {
+  width:8px;
+  background:linear-gradient(#ff5145 5%,#ffb72c 18%,var(--meter) 35%);
+  mask:repeating-linear-gradient(black 0 4px,transparent 4px 6px);
+}
+.meter div { background:var(--meter-off); height:100% }
+.cross {
+  height:40px;
+  padding-inline:4px;
+  background:repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 10%) center / 66% 15px no-repeat;
+}
+.levels input.fader::-webkit-slider-thumb,.cross input::-webkit-slider-thumb {
+  border-radius:3px;
+  background:linear-gradient(#737986,#23252a 18%,#111 45%,white 45% 55%,#111 55%,#30343a 90%,#555);
+  width:34px;
+  height:23px;
+  box-shadow:0 2px 6px color-mix(in srgb,var(--shadow) var(--depth),transparent);
+}
+.cross input::-webkit-slider-thumb { transform:rotate(90deg) }
+.browse .dialRow:not(.gain),.browse .levels { display:none }
+.browse .mixer { justify-content:center }
+@media(max-width:1500px) {
+  .gain .listen { width:22px; height:22px; right:calc(100% + 2px); top:calc(50% - 11px) }
+  .gain>.b .listen { left:calc(100% + 2px) }
+}
+@media(max-width:940px) {
+  .mixer { display:grid; grid-template-columns:1fr 1fr; column-gap:12px }
+  .eq { grid-area:1/1 }
+  .levels { grid-area:1/2; min-width:150px; max-height:260px }
+  .cross { grid-column:1/-1 }
+  .browse .mixer { display:flex }
+}
+.cross[data-auto=A] .a,.cross[data-auto=B] .b { color:var(--screen); background:var(--accent); padding-inline:4px; border-radius:4px }

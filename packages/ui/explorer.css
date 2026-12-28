@@ -1,0 +1,53 @@
+.catalog { flex:1; display:flex; min-height:0 }
+.explorer {
+  flex:0 0 clamp(175px,16vw,280px);
+  background:var(--side);
+  border-right:1px solid var(--line);
+  padding:5px;
+  overflow:auto;
+}
+.explorer h2 {
+  text-transform:uppercase;
+  color:var(--dim);
+  margin:10px 7px 4px;
+  font-size:11px;
+  letter-spacing:1.2px;
+}
+.explorer button {
+  width:100%;
+  background:transparent;
+  justify-content:flex-start;
+  border:0;
+  height:29px;
+  padding:4px 7px;
+  min-width:0;
+}
+.explorer button:hover { background:var(--hover) }
+.explorer button[aria-pressed=true] { background:var(--chosen) }
+.explorer svg { flex:none }
+.explorer span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.explorer small { margin-left:auto; font:11px var(--digits) }
+.folderLine { display:flex }
+.folderLine [aria-expanded] { width:17px; padding:2px; flex:none }
+.folderLine [aria-expanded=true] svg { transform:rotate(90deg) }
+.listLine { position:relative }
+.listLine .more { position:absolute; right:0; top:0; width:27px; justify-content:center; padding:0; opacity:0; background:var(--hover) }
+.listLine .more:focus-visible,.listLine:hover .more { opacity:1 }
+.subtree { margin-left:12px }
+.catalog .list { min-width:0 }
+.trackRow .tempoCell,.trackRow .keyCell {
+  font:12px var(--digits);
+  text-align:right;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.trackRow .tempoCell { color:var(--ink) }
+@media(max-width:940px) {
+  .catalog { flex:auto; max-height:430px }
+  .explorer { flex-basis:145px }
+}
+@media(max-width:760px) {
+  .catalog { flex-direction:column; max-height:560px }
+  .explorer { flex:0 0 106px }
+}

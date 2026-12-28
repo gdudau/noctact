@@ -1,0 +1,23 @@
+.splitter {
+  position:relative;
+  z-index:2;
+  flex:0 0 8px;
+  margin-block:calc(var(--gap)*-1);
+  display:grid;
+  place-items:center;
+  cursor:row-resize;
+  touch-action:none;
+  user-select:none;
+}
+.splitter:before { content:''; position:absolute; inset:-3px 0 }
+.splitter:after {
+  content:'';
+  width:56px;
+  height:4px;
+  border-radius:2px;
+  background:var(--edge);
+}
+.splitter:is(:hover,:active):after { background:var(--mint) }
+.splitter:focus-visible { outline-offset:-1px; border-radius:4px }
+.browse .splitter { display:none }
+@media(max-width:940px) { .splitter { display:none } }

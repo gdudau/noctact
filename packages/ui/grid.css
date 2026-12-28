@@ -1,0 +1,46 @@
+.scope { flex-wrap:wrap }
+.scopeControls { grid-auto-flow:column; grid-template-rows:1fr 1fr }
+.plot[data-beats=true] { background-image:none }
+.plot[data-editing] { cursor:ew-resize; touch-action:none }
+.gridEditor {
+  flex:1 0 100%;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  padding:5px 0 3px;
+  border-top:1px solid var(--line);
+}
+.gridEditor button { height:28px; padding:4px 10px }
+.nudge,.gridDeck { display:flex; gap:4px }
+.gridDeck button { min-width:32px; font-weight:700 }
+.gridDeck [aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:var(--on-accent) }
+.gridEditor label { color:var(--dim); font-size:12px; font-weight:600; gap:6px }
+.gridEditor input {
+  width:84px;
+  height:28px;
+  padding:3px 7px;
+  background:var(--screen);
+  color:var(--ink);
+  border:1px solid var(--edge);
+  border-radius:5px;
+  font:600 14px var(--digits);
+}
+.gridEditor .tap { min-width:74px; touch-action:manipulation }
+.gridEditor .tap small { color:inherit; font:600 12px var(--digits) }
+.gridEditor .nudge button { padding:4px 7px }
+.gridEditor p {
+  flex:1;
+  min-width:0;
+  margin:0;
+  color:var(--dim);
+  font-size:13px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.gridEditor .gridClose { margin-left:auto; background:none; border-color:transparent }
+@media(max-width:760px) {
+  .gridEditor { flex-wrap:wrap }
+  .gridEditor p { flex-basis:100%; white-space:normal; order:1 }
+}

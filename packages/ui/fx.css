@@ -1,0 +1,72 @@
+.fxStrip,.fxPanel {
+  background:linear-gradient(130deg,var(--well),var(--well));
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+.fxStrip,.fxStrip label,.fxHeading,.fxValue,.fxSteps,.fxTypes {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.fxStrip { padding:5px; margin-bottom:13px }
+.fxStrip label { flex:1; min-width:0; color:var(--dim); font:11px var(--digits) }
+.fxStrip output { width:32px; font-size:11px }
+.fxStrip button,.fxPanel button {
+  height:29px;
+  padding:0 8px;
+  font:600 12px var(--text);
+  color:var(--soft);
+}
+.fxStrip button[aria-pressed=true],.fxPanel button[aria-pressed=true] {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--on-accent);
+}
+.fxStrip .fxSelect { min-width:111px; justify-content:space-between }
+.fxStrip .fxSelect[aria-expanded=true] { border-color:var(--accent) }
+.fxPanel {
+  width:100%;
+  height:min(94%,244px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-evenly;
+  padding:6px clamp(9px,1vw,18px);
+}
+.fxPanel strong { font:600 12px var(--digits); text-transform:uppercase; letter-spacing:1px }
+.fxHeading strong { color:var(--accent) }
+.fxHeading small { font:11px var(--digits); letter-spacing:1px }
+.fxHeading button,.fxValue output { margin-left:auto }
+.fxValue output { font:600 14px var(--digits); width:auto }
+.fxTypes button,.fxSteps button { min-width:0; flex:1; padding-inline:1px }
+.fxSteps button { font:15px var(--text) }
+.fxSlider { height:29px; padding-inline:6px }
+@media(max-width:1100px) {
+  .fxStrip,.fxStrip label,.fxTypes,.fxSteps { gap:4px }
+  .fxStrip .fxSelect { min-width:94px; font-size:11px; padding:0 4px }
+  .fxTypes button { font-size:11px }
+  .fxValue small { font-size:11px }
+}
+.work .fxStrip { grid-area:fx; margin:0; gap:4px; padding:3px }
+.work .fxStrip button { padding:0 4px }
+.work .fxSelect { min-width:0; font-size:11px; gap:2px }
+.work .fxStrip label { gap:4px; font-size:11px }
+@media(max-width:1260px) { .work .fxSelect svg { display:none } }
+.work .fxStrip output { min-width:28px; font-size:11px; width:28px }
+.fxPanel { height:100%; padding:4px 8px; justify-content:space-around }
+.fxPanel button { font-size:11px }
+.fxValue { flex-wrap:wrap; gap:4px }
+.fxValue output { font-size:12px }
+@container (max-width:245px) {
+  .fxTypes { display:grid; grid-template-columns:1fr 1fr; gap:3px }
+  .fxTypes button { height:25px }
+  .fxSteps { gap:2px }
+  .fxValue small { display:none }
+  .fxValue strong { font-size:11px; letter-spacing:0 }
+  .fxSteps button { font-size:12px }
+}
+.fxTypes button[data-on=true] { box-shadow:inset 0 -3px var(--accent) }
+.fxTypes button[data-on=true][aria-pressed=true] { box-shadow:inset 0 -3px var(--on-accent) }
+@container (max-width:180px) {
+  .fxHeading small { display:none }
+  .fxPanel { padding-inline:3px }
+}
