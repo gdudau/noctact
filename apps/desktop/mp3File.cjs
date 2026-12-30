@@ -1,6 +1,6 @@
 const {execFile,spawn} = require('node:child_process')
 const {ffmpeg} = require('./ffmpeg.cjs')
-const {fault} = require('./fault.cjs')
+const {fault} = require('../../packages/recording/fault.cjs')
 
 const modes = {cbr:[128,160,192,224,256,320],abr:[128,160,192,224,256],vbr:[0,2,4]}
 const rates = [32000,44100,48000]

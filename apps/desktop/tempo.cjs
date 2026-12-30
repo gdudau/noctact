@@ -1,39 +1,30 @@
 const {execFile} = require('node:child_process')
-const {promisify} = require('node:util')
-const run = promisify(execFile)
-const {createKeyFinder} = require('../../packages/audio/key.mjs')
-const {ffmpeg} = require('./ffmpeg.cjs')
+const {setPriority} = require('node:os')
+const {Readable} = require('node:stream')
+const {pipeline} = require('node:stream/promises')
+const {estimate,rate,span:window} = require('../../packages/audio/estimate.mjs')
+const {ffmpeg,guarded} = require('./ffmpeg.cjs')
 const {reader} = require('./samples.cjs')
-
-const window = 90
-
-function musicTags(tags) {
-  const tempo = Number((tags.bpm || tags.tbpm || tags.tempo || '').replace(',','.'))
-  const key = tags.initialkey || tags.initial_key || tags.tkey || tags.key || tags['initial key']
-  return {bpm:tempo>0 && tempo<1000 ? tempo : null, musicalKey:key?.slice(0,24)||null}
-}
 
 // One mono preview at a time. Bound decoding even for long sets.
 // Long tracks are heard from their first third, because intros often hold only drums.
-async function estimate(path,flags,duration,signal) {
-  try {
-    const {detectBeat} = await import('../../packages/audio/beat.mjs')
-    const {stdout} = await run(ffmpeg,[...flags,'-nostdin','-threads','1',
-      '-ss',String(Math.max(0,(duration-window)/3)),'-i',path,
-      '-map','0:a:0','-t',String(window),'-ac','1','-ar','12000','-f','s16le','pipe:1'],
-      {signal,encoding:'buffer',windowsHide:true,timeout:18000,maxBuffer:24000*(window+1)})
-    let samples = new Int16Array(0)
-    reader(all=>{samples = all})(stdout)
-    const finder = createKeyFinder()
-    finder.feed(samples)
-    const peaks = new Uint8Array(Math.floor(samples.length/100))
-    for (let i=0;i<peaks.length;i++) {
-      let peak = 0
-      for (let j=i*100;j<i*100+100;j++) peak=Math.max(peak,Math.abs(samples[j])/256)
-      peaks[i]=peak
-    }
-    const bpm = detectBeat(peaks,peaks.length/120)?.bpm
-    return {bpm:bpm ? Math.round(bpm*10)/10 : null,key:finder.result()??null}
-  } catch { return {bpm:null,key:null} }
+// A calm one leaves the processor to the sound and to the window.
+// Instead of a path it takes the open answer of a server. That is read only as far as the preview goes, never to the disk.
+function hear(source,duration,signal,calm=false) {
+  const live = typeof source!=='string', from = String(Math.max(0,(duration-window)/3))
+  return new Promise((resolve,reject)=>{
+    const child = execFile(ffmpeg,[...guarded.map(item=>live && item==='file' ? 'pipe' : item),...(live ? [] : ['-nostdin']),'-threads','1',
+      ...(live ? ['-i','pipe:0','-ss',from] : ['-ss',from,'-i',source]),
+      '-map','0:a:0','-t',String(window),'-ac','1','-ar',String(rate),'-f','s16le','pipe:1'],
+      {signal,encoding:'buffer',windowsHide:true,timeout:live ? 180000 : calm ? 60000 : 18000,maxBuffer:2*rate*(window+1)},(error,stdout)=>{
+        if (error) return reject(error)
+        let samples = new Int16Array(0)
+        reader(all=>{samples = all})(stdout)
+        resolve(estimate(samples))
+      })
+    // FFmpeg stops reading when it has enough, and that also closes the answer.
+    if (live) pipeline(Readable.fromWeb(source),child.stdin).catch(()=>{})
+    if (calm && child.pid) try {setPriority(child.pid,10)} catch { /* It already ended. */ }
+  })
 }
-module.exports = {musicTags,estimate}
+module.exports = {hear}

@@ -6,10 +6,10 @@ import { tr } from '../language/translate.mjs'
 export function Headings({order,change,hint,remote}:{
   order:Order,change:(order:Order)=>void,hint:string,remote?:string[]
 }) {
-  function heading(field:Field,title:string,style='') {
+  function heading(field:Field,title:string,style='',name=title) {
     const active = order?.field===field
     const page = remote && !serverOrder({field,desc:false},remote)
-    const info = title+(page?' · '+tr('pagina curentă'):'')+(active?(order.desc?' · '+tr('descrescător'):' · '+tr('crescător')):'')
+    const info = name+(page?' · '+tr('pagina curentă'):'')+(active?(order.desc?' · '+tr('descrescător'):' · '+tr('crescător')):'')
     return <div role="columnheader" className={style} aria-sort={active ? order.desc ? 'descending' : 'ascending' : undefined}><button className={style} title={info} aria-label={info} aria-pressed={active}
       onClick={()=>change(cycle(order,field))}>
       {title}{active?(order.desc?' ↓':' ↑'):''}
@@ -23,6 +23,7 @@ export function Headings({order,change,hint,remote}:{
     {heading('rating',tr('Rating'),'rateCell')}
     {heading('bpm','BPM','tempoCell')}
     {heading('musicalKey',tr('Key'),'keyCell')}
+    {heading('energy',tr('En.'),'energyCell',tr('Energie'))}
     {heading('duration',tr('Durată'),'length')}
     {heading('size',tr('Mărime'),'size')}
     <div role="columnheader" className="assign" title={tr('Încarcă piesa selectată')}>{hint}</div>
@@ -33,7 +34,7 @@ export function SortMenu({order,change,remote}:{
   order:Order,change:(order:Order)=>void,remote?:string[]
 }) {
   const labels:Record<Field,string> = {
-    name:tr('Titlu'),artist:tr('Artist'),album:tr('Album'),bpm:'BPM',musicalKey:tr('Key'),duration:tr('Durată'),size:tr('Mărime'),rating:tr('Rating')
+    name:tr('Titlu'),artist:tr('Artist'),album:tr('Album'),bpm:'BPM',musicalKey:tr('Key'),duration:tr('Durată'),size:tr('Mărime'),rating:tr('Rating'),energy:tr('Energie')
   }
   return <select className="sortMenu" aria-label={tr('Sortare bibliotecă')}
     value={order?order.field+(order.desc?'-':'+'):''} onChange={e=>{

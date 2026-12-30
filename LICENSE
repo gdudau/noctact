@@ -1,85 +1,16 @@
-NOCTACT License
-MIT permissions with name protection and attribution
+MIT License
 
 Copyright (c) 2026 dGa
-
-1. Permission
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the conditions in sections 2 to 5.
+furnished to do so, subject to the following conditions:
 
-2. Notices
-
-This license, including the copyright notice, shall be included in all copies
-or substantial portions of the Software.
-
-3. Variants need their own name
-
-A "Variant" is any version of the Software that you change, or any product
-that includes a substantial portion of the Software, once you distribute it or
-make it available to others.
-
-A Variant must have its own name and its own logo. The name must not be
-NOCTACT, must not contain NOCTACT, and must not be similar enough to be
-confused with it. The credit required by section 4 is not part of the name.
-
-Changing only configuration or packaging, in order to build or distribute the
-Software for another system, does not create a Variant. Such a package may
-keep the name NOCTACT if it states who made the package and that it is
-unofficial.
-
-4. Variants must credit NOCTACT
-
-A Variant must show this credit:
-
-    Based on NOCTACT by dGa
-
-The credit must be readable, in text, in both of these places:
-
-  a. in the interface, where the Variant shows its name, version or "About"
-     information, reachable without special tools. If the Variant has no
-     interface, the first page of its documentation is used instead;
-  b. in its README or on the main page from which it is distributed.
-
-Where links are possible, the credit must link to
-https://github.com/gdudau/noctact
-
-The credit may be translated, but the names NOCTACT and dGa stay unchanged.
-You may add your own credits next to it. It must not suggest that dGa made,
-approved or supports the Variant.
-
-5. Names and logos
-
-This license does not grant any right to the names NOCTACT and dGa, the
-NOCTACT logos, the N mark, the application icons or other brand artwork,
-including the files in packages/brand and tools/package that show them, except:
-
-  a. to distribute unmodified copies of the Software;
-  b. to give the credit required by section 4;
-  c. to refer truthfully to the Software, for example in a review or in a
-     statement of compatibility.
-
-A Variant must remove or replace the logos and icons. Nobody may present a
-Variant as NOCTACT, as an official version of it or as a product of dGa.
-
-6. Passing these conditions on
-
-Sections 2 to 5 apply to everyone who receives the Software or a Variant from
-you. You may add other terms to your own changes, but you may not remove these
-conditions from the parts that come from the Software.
-
-7. Other components
-
-Components made by others keep their own licenses. Among them are Electron,
-React and Lucide, the fonts Montserrat and Source Code Pro (SIL Open Font
-License 1.1, in packages/brand/fonts) and FFmpeg (LGPL, included only in the
-Windows installer).
-
-8. Warranty and liability
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

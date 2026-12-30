@@ -20,5 +20,7 @@ export function createEase({side,desk,now}:Pick<Ports,'side'|'desk'|'now'>) {
     if (share===1) stop()
   }
   function stop() {trip = undefined}
-  return {start,step,stop}
+  // On its way back, a track is already counted with its own tempo.
+  const goal = (index:number)=>trip?.index===index ? 1 : side(index).media.defaultPlaybackRate
+  return {start,step,stop,goal}
 }

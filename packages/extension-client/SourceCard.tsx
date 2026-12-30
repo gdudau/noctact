@@ -2,11 +2,12 @@ import { useState } from 'react'
 import type { Extension } from '../extension-sdk'
 import { connections } from '../connections/connections'
 import type { Session } from '../connections/store'
+import { Row } from './Row'
 import { plural, tr } from '../language/translate.mjs'
 
 const list = (hosts:string[])=>hosts.map(host=>host.startsWith('*.') ? tr('orice adresă {domain}',{domain:host.slice(2)}) : host).join(', ')
 
-export function SourceCard({item,accounts,busy,open,change}:{item:Extension,accounts:Session[],busy:boolean,
+export function SourceCard({item,accounts,busy,fresh,open,change}:{fresh:boolean,item:Extension,accounts:Session[],busy:boolean,
   open:(page:string)=>void,change:(action:'enable'|'disable'|'remove')=>void}) {
   const [ask,confirm] = useState(false)
   const [error,warn] = useState('')
@@ -19,12 +20,9 @@ export function SourceCard({item,accounts,busy,open,change}:{item:Extension,acco
     warn('')
     change(action)
   }
-  return <article>
-    <div className="extTitle">
-      <strong>{name}</strong><small>v{item.version}</small>{item.bundled && <small>{tr('Inclusă')}</small>}
-      <b className={item.enabled?'enabled':''}>{!item.enabled?tr('Dezactivată'):!online?tr('Neconectată'):
-        plural(online,'Un server conectat','{count} servere conectate','{count} de servere conectate')}</b>
-    </div>
+  return <Row id={item.id} name={name} version={item.version} on={item.enabled} urgent={fresh || !!error}
+    status={!item.enabled?tr('Dezactivată'):!online?tr('Neconectată'):
+      plural(online,'Un server conectat','{count} servere conectate','{count} de servere conectate')}>
     <p>{item.description}</p>
     <div className="extGrants">
       <strong>{tr('Acces solicitat')}</strong>
@@ -43,5 +41,5 @@ export function SourceCard({item,accounts,busy,open,change}:{item:Extension,acco
         <button onClick={()=>confirm(false)}>{tr('Anulează')}</button>
       </> : <button disabled={busy} onClick={()=>confirm(true)}>{tr('Dezinstalează')}</button>)}
     </div>
-  </article>
+  </Row>
 }

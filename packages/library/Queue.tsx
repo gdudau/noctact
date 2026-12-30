@@ -4,6 +4,8 @@ import type {Track} from '../sources/local'
 import {connections} from '../connections/connections'
 import {asTrack} from '../connections/model'
 import {move,versions,title} from './collection'
+import {LoadButtons} from './LoadButtons'
+import {Why} from '../advisor/Why'
 import {Mark} from '../history/Mark'
 import { tr } from '../language/translate.mjs'
 
@@ -12,10 +14,10 @@ function Entry({track,load}:{track:Track,load:Load}) {
   return <>
     <span title={[track.name,track.artist].filter(Boolean).join(' · ')}>
       <strong>{track.name}</strong><small>{track.artist|| connections.name(track.source)}</small>
+      {track.chosen && <><small>{tr('Aleasă de AutoMix')}</small><Why choice={track.chosen}/></>}
     </span>
     <Mark track={track}/>
-    {['A','B'].map((side,i)=><button key={side} className={side.toLowerCase()}
-      title={tr('Încarcă pe {side}',{side})} aria-label={tr('Încarcă {name} pe {side}',{name:track.name,side})} onClick={()=>load(i,track)}>{side}</button>)}
+    <LoadButtons track={track} load={load}/>
   </>
 }
 

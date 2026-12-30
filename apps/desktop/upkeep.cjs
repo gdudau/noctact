@@ -1,4 +1,5 @@
 const {basename,extname,isAbsolute,normalize} = require('node:path')
+const {forget} = require('./heard.cjs')
 
 const formats = ['mp3','wav','flac','ogg','m4a','aac','opus','oga','webm']
 const fail = code=>{throw Object.assign(Error(code),{code})}
@@ -26,9 +27,15 @@ function upkeep(db,byId) {
     db.prepare('UPDATE tracks SET path=?,filename=?,size=?,modified=? WHERE id=?')
       .run(key,basename(key,extname(key)),size,Math.trunc(modified),id)
     if (row.size!==size) db.prepare(`UPDATE tracks SET indexed=0,bpm=NULL,measuredBpm=NULL,tagBpm=NULL,
-      loudness=NULL,peak=NULL,musicalKey=NULL,measuredKey=NULL,cover=NULL,title=NULL,artist=NULL,album=NULL,duration=NULL WHERE id=?`).run(id)
+      loudness=NULL,peak=NULL,musicalKey=NULL,measuredKey=NULL,cover=NULL,title=NULL,artist=NULL,album=NULL,duration=NULL,${forget} WHERE id=?`).run(id)
     return byId.get(id)
   }
-  return {files,remove,relocate}
+  // Tags read later than the names. What was measured stays under them.
+  function retag({id,size,modified},{bpm,musicalKey}) {
+    const {changes} = db.prepare(`UPDATE tracks SET tagBpm=?,bpm=coalesce(?,bpm),musicalKey=coalesce(?,musicalKey)
+      WHERE id=? AND size=? AND modified=?`).run(bpm,bpm,musicalKey,id,size,modified)
+    if (changes) return byId.get(id)
+  }
+  return {files,remove,relocate,retag}
 }
 module.exports = {upkeep,formats}

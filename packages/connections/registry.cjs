@@ -54,12 +54,15 @@ function registry(providers=[],folder) {
     const entry = at>0 ? entries.get(track.slice(0,at)) : undefined
     return entry && sound(entry,track.slice(at+1),signal)
   }
+  // For the background analysis, which must not push the tracks of the decks out of the copies.
+  const flow = (id,track,signal)=>entries.get(id)?.source.audio(track,'GET',null,signal)
+  const locate = (id,track,cover)=>entries.get(id)?.source.locate?.(track,cover)
   function respond(request) {
     const {source,copies} = entries.get(new URL(request.url).host)??{}
     return stream(source,request,copies)
   }
   const leave = ()=>Promise.all(Array.from(entries.values(),({account})=>account.leave()))
   providers.forEach(add)
-  return {add,drop,has:id=>entries.has(id),list,call,audio,respond,leave}
+  return {add,drop,has:id=>entries.has(id),list,call,audio,flow,locate,respond,leave}
 }
 module.exports = {registry}

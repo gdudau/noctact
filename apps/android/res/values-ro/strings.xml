@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="playing">Se redă muzică</string>
+  <string name="channel">Redare</string>
+  <string name="old">NOCTACT are nevoie de o versiune mai nouă de Android System WebView. Actualizeaz-o din magazin, apoi deschide din nou NOCTACT.</string>
+  <string name="late">Componenta Android System WebView este veche. În SYNC și AutoMix, piesele MP3 se pot auzi cu până la 26 ms în afara ritmului. Actualizeaz-o din magazinul de aplicații.</string>
+</resources>

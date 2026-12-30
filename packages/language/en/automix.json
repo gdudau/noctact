@@ -32,5 +32,17 @@
   "Atinge crossfaderul în timpul unei tranziții ca să mixezi din nou singur.": "Touch the crossfader during a transition to mix by hand again.",
   "Schimbă basul între piese": "Swap the bass between tracks",
   "Piesa nouă intră fără bas. La mijlocul tranziției, basul trece de la o piesă la alta. Butoanele EQ rămân neschimbate.": "The new track comes in without bass. In the middle of the transition the bass passes from one track to the other. The EQ dials do not change.",
-  "Pornește o piesă și apasă AutoMix, în partea de sus. Lungimea tranziției se alege în fila Automatisme din dreapta bibliotecii.": "Play a track and press AutoMix at the top. The transition length is chosen in the Automation tab to the right of the library."
+  "Pornește o piesă și apasă AutoMix, în partea de sus. Lungimea tranziției se alege în fila Automatisme din dreapta bibliotecii.": "Play a track and press AutoMix at the top. The transition length is chosen in the Automation tab to the right of the library.",
+  "Alege singur piesele": "Choose the tracks by itself",
+  "Când Sidelist se golește, AutoMix alege piesa care se potrivește cel mai bine și o pune acolo. Dacă o scoți, alege alta.": "When the Sidelist is empty, AutoMix chooses the best matching track and puts it there. If you remove it, it chooses another one.",
+  "Alege din": "Choose from",
+  "Toată muzica": "All music",
+  "Energia setului": "Energy of the set",
+  "Val": "Wave",
+  "Val: energia urcă, apoi coboară, în grupuri de câteva piese.": "Wave: the energy rises, then falls, a few tracks at a time.",
+  "Aleg piesa următoare…": "Choosing the next track…",
+  "Aleasă de AutoMix": "Chosen by AutoMix",
+  "Niciun tempo apropiat": "No close tempo",
+  "Toate piesele din „{name}” au fost redate. AutoMix se oprește după cea curentă.": "All the tracks in “{name}” have been played. AutoMix stops after the current one.",
+  "Nu mai sunt piese neredate. AutoMix se oprește după cea curentă.": "There are no unplayed tracks left. AutoMix stops after the current one."
 }

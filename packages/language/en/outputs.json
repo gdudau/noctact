@@ -1,0 +1,26 @@
+{
+  "Difuzorul dispozitivului": "Device speaker",
+  "Mufă de căști": "Headphone jack",
+  "Altă ieșire": "Another output",
+  "Fiecare ieșire redă doar notele ei": "Each output plays only its own notes",
+  "Toate notele se aud în același loc": "All notes are heard in the same place",
+  "Se aude doar una dintre ieșiri": "Only one of the outputs is heard",
+  "Nu se aude nimic": "Nothing is heard",
+  "{count} de note": {
+    "one": "one note",
+    "other": "{count} notes"
+  },
+  "Oprește": "Stop",
+  "Alege": "Choose",
+  "Probă pentru căști": "Headphone test",
+  "Preascultarea separată nu există încă pe Android. Proba arată dacă dispozitivul tău poate reda în două locuri deodată. Conectează căștile sau boxa, dă volumul la jumătate și pornește două ieșiri împreună.": "Separate headphone cueing is not available on Android yet. This test shows whether your device can play in two places at once. Connect the headphones or the speaker, set the volume to half, and start two outputs together.",
+  "Android a trimis sunetul în altă parte: {name}.": "Android sent the sound somewhere else: {name}.",
+  "Sunetul consolei": "Console sound",
+  "Merge unde alege Android": "Goes where Android chooses",
+  "Stânga și dreapta": "Left and right",
+  "O notă în stânga, două în dreapta. Pentru un cablu care desparte canalele.": "One note on the left, two on the right. For a cable that splits the channels.",
+  "Ce auzi?": "What do you hear?",
+  "Răspunde cât timp redau două ieșiri.": "Answer while two outputs are playing.",
+  "Copiat": "Copied",
+  "Copiază rezultatul": "Copy the result"
+}

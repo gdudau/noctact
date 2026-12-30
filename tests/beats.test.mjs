@@ -76,3 +76,56 @@ test('eticheta corectă alege octava, iar una greșită este ignorată',()=>{
   assert.equal(retune({bpm:128,offset:0},100).bpm,128)
   assert.equal(retune({bpm:142,offset:0},100).bpm,142)
 })
+
+// Hits are given in beats: the moment inside the pattern, the strength and whether it is a bass sound.
+function pattern(bpm,length,hits,{seconds=200,offset=.2}={}) {
+  const peaks = new Uint8Array(seconds*120), bands = new Uint8Array(peaks.length*3)
+  for (let round=0;offset+round*length*60/bpm<seconds;round++) for (const [at,power,low] of hits) {
+    const start = Math.round((offset+(round*length+at)*60/bpm)*120)
+    for (let i=start;i<Math.min(peaks.length,start+14);i++) {
+      const level = power*Math.exp(-.25*(i-start))
+      if (level<=peaks[i]) continue
+      peaks[i] = level
+      bands.set(low ? [255,90,20] : [60,255,120],i*3)
+    }
+  }
+  return {peaks,bands,seconds}
+}
+
+test('accentele din trei în trei nu ascund tempoul real',()=>{
+  // Every half beat is heard, and every third one is louder until the pattern starts again after eight beats.
+  const hits = Array.from({length:16},(_,i)=>[i/2,i%3 ? 45 : 110,i%3===0])
+  for (const bpm of [120,126,132,138,144,150,156]) {
+    const {peaks,bands,seconds} = pattern(bpm,8,hits)
+    const beat = detectBeat(peaks,seconds,bands)
+    assert.ok(Math.abs(beat.bpm-bpm)<.05,bpm+' → '+beat.bpm)
+  }
+})
+
+test('grila cade pe kick, nu pe sunetul mai tare dintre bătăi',()=>{
+  const {peaks,bands,seconds} = pattern(126,1,[[0,60,true],[.5,115,false]])
+  const half = 30/126
+  assert.ok(drift(detectBeat(peaks,seconds),126,.2+half,100)<.01)
+  const beat = detectBeat(peaks,seconds,bands)
+  assert.ok(Math.abs(beat.bpm-126)<.01)
+  assert.ok(beat.offset>=0 && beat.offset<60/beat.bpm)
+  for (const time of [5,100,195]) assert.ok(drift(beat,126,.2,time)<.01)
+})
+
+test('un ritm cu kick și între bătăi își păstrează grila',()=>{
+  const {peaks,bands,seconds} = pattern(120,2,[[0,115,true],[.5,40,false],[1,110,false],[1.5,100,true]])
+  const beat = detectBeat(peaks,seconds,bands)
+  assert.ok(Math.abs(beat.bpm-120)<.01,'BPM '+beat.bpm)
+  assert.ok(drift(beat,120,.2,100)<.01)
+})
+
+test('sunetele fără ritm nu primesc un BPM inventat',()=>{
+  const next = random(5), count = 120*200
+  const noise = Uint8Array.from({length:count},()=>60+50*next())
+  const pad = Uint8Array.from({length:count},(_,i)=>50+30*Math.sin(i/700)+12*next())
+  assert.equal(detectBeat(noise,200),undefined)
+  assert.equal(detectBeat(pad,200),undefined)
+})
+function random(seed) {
+  return ()=>(seed = seed*16807%2147483647)/2147483647
+}

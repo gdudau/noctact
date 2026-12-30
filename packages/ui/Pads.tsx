@@ -1,8 +1,10 @@
 import { useKeys } from '../keyboard/useKeys'
 import { useHeld } from '../keyboard/useHeld'
 import { shortcut as keyLabel } from '../keyboard/layout'
+import { Check, ListPlus, X } from 'lucide-react'
 import { useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react'
 import { colors, jumps, sizes, type usePads } from './usePads'
+import type { Offer, useOffers } from './useOffers'
 import type { Tuning } from './Tempo'
 import { rollNames, type useRoll } from './useRoll'
 import { useLights } from '../midi/useControl'
@@ -19,16 +21,20 @@ function stamp(time:number) {
 }
 
 // An empty pad shows its key as a key, so it cannot be read as a value.
-function PadNote({time,label}:{time?:number,label:string}) {
+function PadNote({time,label,offer}:{time?:number,label:string,offer?:Offer}) {
+  if (offer) return <small>{tr(offer.brief)}</small>
   if (time!==undefined) return <small>{stamp(time)}</small>
   return label ? <kbd>{label}</kbd> : null
 }
 
-export function Pads({erasing,tuning:{slip,setSlip},pads,roll,index,ready,beat}:{
+export function Pads({offers,erasing,tuning:{slip,setSlip},pads,roll,index,ready,beat}:{
+  offers:ReturnType<typeof useOffers>,
   erasing:RefObject<boolean>,tuning:Pick<Tuning,'slip'|'setSlip'>,pads:ReturnType<typeof usePads>,roll:ReturnType<typeof useRoll>,index:number,ready:boolean,beat:boolean
 }) {
   const [mode,choose] = useState<Mode>('pad')
   const {points,range,pending,notice} = pads
+  // While Hot Cues are offered, a pad accepts its own instead of marking the present place.
+  const strike = (i:number,erase:boolean)=>{if (!offers.answer(i,erase)) pads.cue(i,erase)}
   const side = index ? 'B' : 'A'
   const layout = useKeys(side,(action,shift)=>{
     if (action==='slip') {
@@ -37,7 +43,7 @@ export function Pads({erasing,tuning:{slip,setSlip},pads,roll,index,ready,beat}:
     }
     if (!ready) return false
     const i = Number(action.at(-1))
-    if (action.startsWith('pad')) pads.cue(i,shift || erasing.current)
+    if (action.startsWith('pad')) strike(i,shift || erasing.current)
     else if (action.startsWith('jump')) {
       if (!beat) return false
       pads.jump(i)
@@ -65,6 +71,9 @@ export function Pads({erasing,tuning:{slip,setSlip},pads,roll,index,ready,beat}:
   }
   function title(i:number) {
     const key = keyLabel(layout,side+mode+i)
+    const offer = mode==='pad' && offers.slots[i]
+    if (offer) return tr('Propunere pentru Hot Cue {slot}: {name}, la {time}. Apasă ca să o păstrezi, Shift ca să o respingi.',
+      {slot:i+1,name:tr(offer.name),time:stamp(offer.time)})
     if (mode==='pad') return 'Hot Cue '+(i+1)+' · '+key+' · '+tr('Shift pentru ștergere')
     const name = mode==='roll' ? tr('Repetă {beats} bătăi cât ții apăsat',{beats:rollNames[i]}) :
       mode==='jump' ? (jumps[i]<0 ? tr('Înapoi {beats} bătăi',{beats:-jumps[i]}) : tr('Înainte {beats} bătăi',{beats:jumps[i]})) :
@@ -83,7 +92,7 @@ export function Pads({erasing,tuning:{slip,setSlip},pads,roll,index,ready,beat}:
     onKeyUp:()=>roll.hold(i,false),
     onBlur:()=>roll.hold(i,false)
   })
-  const press = (i:number,erase:boolean)=>mode==='pad' ? pads.cue(i,erase) : mode==='loop' ? pads.loop(i) : pads.jump(i)
+  const press = (i:number,erase:boolean)=>mode==='pad' ? strike(i,erase) : mode==='loop' ? pads.loop(i) : pads.jump(i)
   // Four modes leave little room, so the button is short and its title says the rest.
   const brief = range ? (range.beats||'↻') : pending!==undefined ? 'IN' : ''
   const status = range ? (range.beats ? tr('{beats} bătăi',{beats:range.beats}) : 'IN – OUT') :
@@ -98,16 +107,21 @@ export function Pads({erasing,tuning:{slip,setSlip},pads,roll,index,ready,beat}:
       }}>{name}</button>)}
       {status && <button className="leave" onClick={pads.leave} title={status+' · '+tr('Ieși din buclă')}
         aria-label={status+' · '+tr('Ieși din buclă')}>{brief} ×</button>}
+      {mode==='pad' && !status && (offers.waiting ? <span className="offers">
+        <button onClick={offers.accept} title={tr('Păstrează toate propunerile')} aria-label={tr('Păstrează toate propunerile')}><Check size={14}/></button>
+        <button onClick={offers.close} title={tr('Renunță la propuneri')} aria-label={tr('Renunță la propuneri')}><X size={14}/></button>
+      </span> : <span className="offers"><button disabled={!offers.possible} onClick={offers.open} aria-label={tr('Propune Hot Cue pe {id}',{id:side})}
+        title={offers.possible ? tr('Propune Hot Cue în pad-urile goale, după secțiunile piesei') : tr('Nicio propunere: piesa nu are secțiuni clare sau pad-uri goale')}><ListPlus size={14}/></button></span>)}
     </div>
     <div className="pads">
-      {colors.map((color,i)=><button key={mode+i} style={{'--pad':color} as CSSProperties}
+      {colors.map((color,i)=><button key={mode+i} style={{'--pad':color} as CSSProperties} data-offer={mode==='pad' && !!offers.slots[i] || undefined}
         aria-label={'Deck '+side+' · '+title(i)} title={title(i)} aria-pressed={mode==='jump' ? undefined : lit(mode,i)}
         disabled={closed(i)} {...(mode==='roll' ? holding(i) : {onClick:e=>press(i,e.shiftKey)})}>
         {mode==='loop' ? loops[i] : mode==='roll' ? rollNames[i] : mode==='jump' ? hops[i] :
-          <>{i+1}<PadNote time={points[i]} label={keyLabel(layout,side+'pad'+i)}/></>}
+          <>{i+1}<PadNote offer={offers.slots[i]} time={points[i]} label={keyLabel(layout,side+'pad'+i)}/></>}
       </button>)}
     </div>
-    {mode!=='pad' && <div className="underPads"><small className="hint" role="status">{notice || (beat ? hint : mode==='loop' ?
+    {mode!=='pad' && <div className="underPads"><small className="hint" role="status" data-urgent={!!notice || !beat}>{notice || (beat ? hint : mode==='loop' ?
       tr('BPM necunoscut · Folosește IN și OUT') : tr('BPM necunoscut'))}</small>
       {mode==='loop' && <button aria-pressed={slip} onClick={()=>setSlip(!slip)} aria-label={tr('Slip pe {id}',{id:side})}
         title={[slip ? tr('Slip pornit: la ieșirea din buclă, piesa continuă de unde ar fi ajuns.') :

@@ -67,6 +67,9 @@ contextBridge.exposeInMainWorld('deckforge', {
   }))),
   cue: (id,slot,time) => ipcRenderer.invoke('library:cue',id,slot,time),
   tempo:(id,bpm)=>ipcRenderer.invoke('library:tempo',id,bpm),
+  listen:on=>ipcRenderer.invoke('library:listen',on),
+  playing:on=>ipcRenderer.invoke('library:playing',on),
+  energy:(id,value)=>ipcRenderer.invoke('library:energy',id,value),
   grid:(id,bpm,offset,bar)=>ipcRenderer.invoke('library:grid',id,bpm,offset,bar),
   missing:()=>ipcRenderer.invoke('library:missing'),
   remove:ids=>ipcRenderer.invoke('library:remove',ids),
@@ -80,7 +83,21 @@ contextBridge.exposeInMainWorld('deckforge', {
   rate:(ids,rating)=>ipcRenderer.invoke('library:rate',ids,rating),
   tag:(ids,slot,on)=>ipcRenderer.invoke('library:tag',ids,slot,on),
   nameTag:(slot,name)=>ipcRenderer.invoke('library:nameTag',slot,name),
-  measure:(key,facts)=>ipcRenderer.invoke('library:measure',key,facts),
+  measure:(key,facts,guest)=>ipcRenderer.invoke('library:measure',key,facts,guest),
+  distant:scope=>ipcRenderer.invoke('library:distant',scope),
+  survey:on=>ipcRenderer.invoke('library:survey',on),
+  onSurvey:callback=>{
+    const listener = (_,data)=>callback(data)
+    ipcRenderer.on('library:survey',listener)
+    return ()=>{ipcRenderer.off('library:survey',listener)}
+  },
+  checkup:on=>ipcRenderer.invoke('library:checkup',on),
+  findings:()=>ipcRenderer.invoke('library:findings'),
+  onCheckup:callback=>{
+    const listener = (_,data)=>callback(data)
+    ipcRenderer.on('library:checkup',listener)
+    return ()=>{ipcRenderer.off('library:checkup',listener)}
+  },
   importList:()=>ipcRenderer.invoke('library:importList'),
   importCollection:program=>ipcRenderer.invoke('library:importCollection',program),
   exportCollection:request=>ipcRenderer.invoke('library:exportCollection',request),

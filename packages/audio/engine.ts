@@ -102,10 +102,10 @@ export function createEngine(pitch?: string, loop?: string) {
       await ctx.resume()
       await channels[index].media.play()
     },
-    // An address is played as it is. A chosen file gets one.
+    // An address is played as it is. A chosen file, or one on a tablet, gets a new one.
     open(index: number, from: string | File) {
       const { media } = channels[index]
-      if (typeof from === 'string') media.src = from
+      if (typeof from === 'string' && !from.startsWith('https:')) media.src = from
       else opening[index] = openFile(from, (url: string) => { media.src = url })
     },
     release(index: number) {

@@ -2,7 +2,7 @@ import type {Track} from '../sources/local'
 import { rank } from '../audio/harmony.mjs'
 import { current } from '../language/translate.mjs'
 
-export type Field = 'name'|'artist'|'album'|'bpm'|'musicalKey'|'duration'|'size'|'rating'
+export type Field = 'name'|'artist'|'album'|'bpm'|'musicalKey'|'duration'|'size'|'rating'|'energy'
 export type Order = {field:Field,desc:boolean}|null
 
 export function cycle(order:Order,field:Field):Order {

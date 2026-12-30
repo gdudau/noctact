@@ -1,5 +1,6 @@
 const { DatabaseSync, backup } = require('node:sqlite')
 const { upkeep } = require('./upkeep.cjs')
+const { prepareHeard,heard,forget,version } = require('./heard.cjs')
 const { keepsakes } = require('./keepsakes.cjs')
 const { history } = require('./history.cjs')
 const { playlists } = require('./playlists.cjs')
@@ -7,11 +8,13 @@ const { adoption } = require('./adopt.cjs')
 const { prepareRating,rating } = require('./rating.cjs')
 const { prepareTags,labels } = require('./tags.cjs')
 const { prepareGuests,chosen } = require('./guests.cjs')
+const { distant } = require('./distant.cjs')
+const { prepareChecks,checks } = require('./checks.cjs')
 const { basename, dirname, extname, isAbsolute, normalize, sep } = require('node:path')
 const { tr } = require('../../packages/language/translate.mjs')
 
 // Raise it when the tables change. The library is copied before the first start with another number.
-const schema = 1
+const schema = 3
 
 function prepare(db) {
   db.exec(`
@@ -32,6 +35,7 @@ function prepare(db) {
       track INTEGER REFERENCES tracks ON DELETE CASCADE, PRIMARY KEY(list,track));
   `)
   prepareGuests(db)
+  prepareChecks(db)
   const columns = new Set(db.prepare('PRAGMA table_info(tracks)').all().map(col=>col.name))
   for (const name of ['userBpm','userOffset','userBar','loudness','peak']) {
     if (!columns.has(name)) db.exec(`ALTER TABLE tracks ADD COLUMN ${name} REAL`)
@@ -53,6 +57,7 @@ function prepare(db) {
   }
   prepareRating(db)
   prepareTags(db)
+  prepareHeard(db)
   if (!columns.has('userKey')) db.exec('ALTER TABLE tracks ADD COLUMN userKey TEXT')
   // Tracks without a key in their tags are listened to once.
   if (!columns.has('measuredKey')) {
@@ -75,10 +80,11 @@ function catalog(filename) {
   db.function('folderOf',path=>dirname(path).split(sep).join('/'))
   const select = `SELECT CAST(id AS TEXT) id,filename,coalesce(nullif(title,''),filename) name,
     folderOf(path) folder,coalesce(userBpm,measuredBpm,bpm) bpm,userBpm,userOffset,userBar,tagBpm,loudness,peak,
-    coalesce(userKey,musicalKey,measuredKey) musicalKey,userKey,rating,tags,coalesce(musicalKey,measuredKey) autoKey,musicalKey IS NULL AND measuredKey IS NOT NULL AS heard,artist,album,duration,size,modified,indexed,cover IS NOT NULL AS cover FROM tracks`
+    coalesce(userKey,musicalKey,measuredKey) musicalKey,userKey,rating,tags,
+    coalesce(userEnergy,energy) energy,userEnergy,energy autoEnergy,coalesce(musicalKey,measuredKey) autoKey,musicalKey IS NULL AND measuredKey IS NOT NULL AS heard,artist,album,duration,size,modified,indexed,cover IS NOT NULL AS cover FROM tracks`
   const add = db.prepare(`INSERT INTO tracks(path,filename,size,modified) VALUES (?,?,?,?)
     ON CONFLICT(path) DO UPDATE SET size=excluded.size,modified=excluded.modified,
-      indexed=0,bpm=NULL,measuredBpm=NULL,tagBpm=NULL,loudness=NULL,peak=NULL,musicalKey=NULL,measuredKey=NULL,cover=NULL,title=NULL,artist=NULL,album=NULL,duration=NULL
+      indexed=0,bpm=NULL,measuredBpm=NULL,tagBpm=NULL,loudness=NULL,peak=NULL,musicalKey=NULL,measuredKey=NULL,cover=NULL,title=NULL,artist=NULL,album=NULL,duration=NULL,${forget}
     WHERE size<>excluded.size OR modified<>excluded.modified`)
   const byPath = db.prepare(select+' WHERE path=?')
   const byId = db.prepare(select+' WHERE id=?')
@@ -105,8 +111,10 @@ function catalog(filename) {
     else if (Number.isFinite(time)) db.prepare('INSERT OR REPLACE INTO cues VALUES(?,?,?)').run(id,slot,time)
   }
   const steady = bpm=>{if (!(bpm>=20 && bpm<=400)) throw Error(tr('Tempo invalid'))}
-  // The deck measures the whole track. A grid chosen by the user stays first.
+  // The deck measures the whole track. A grid chosen by the user stays first. Null means that no beat was found,
+  // so an earlier guess goes too. A tag stays.
   function tempo(id,bpm) {
+    if (bpm===null) return void db.prepare(`UPDATE tracks SET measuredBpm=NULL,bpm=CASE WHEN tagBpm IS NULL THEN NULL ELSE bpm END WHERE id=?`).run(id)
     steady(bpm)
     db.prepare('UPDATE tracks SET measuredBpm=? WHERE id=?').run(bpm,id)
   }
@@ -132,9 +140,9 @@ function catalog(filename) {
   }
   function update(row,meta) {
     const result = db.prepare(`UPDATE tracks SET indexed=1,title=?,artist=?,album=?,duration=?,cover=?,bpm=?,tagBpm=?,musicalKey=?,
-      measuredKey=coalesce(measuredKey,?)
+      measuredKey=coalesce(measuredKey,?),energy=coalesce(?,energy),listened=max(coalesce(listened,0),?)
       WHERE id=? AND size=? AND modified=?`).run(meta.title,meta.artist,meta.album,meta.duration,
-      meta.cover,meta.bpm??null,meta.tagBpm??null,meta.musicalKey??null,meta.measuredKey??null,row.id,row.size,row.modified)
+      meta.cover,meta.bpm??null,meta.tagBpm??null,meta.musicalKey??null,meta.measuredKey??null,meta.energy??null,meta.heard ? version : 0,row.id,row.size,row.modified)
     if (result.changes) return byId.get(row.id)
   }
   function check() {
@@ -143,9 +151,18 @@ function catalog(filename) {
   }
   const {lists,...members} = playlists(db)
   const store = rating(db)
+  const far = distant(db)
   const {tag,nameTag,tagNames} = labels(db)
   return {
-    ...upkeep(db,byId),...adoption(db,byId),...members,...history(db),...keepsakes(db),
+    ...upkeep(db,byId),...heard(db,byId),...adoption(db,byId),...members,...history(db),...keepsakes(db),...checks(db,byId),...far,
+    measure(key,facts,guest) {
+      if (guest) far.learn({...guest,key},facts)
+      return members.measure(key,facts)
+    },
+    guestKey(key,value) {
+      far.chooseDistant(key,chosen(value))
+      return members.guestKey(key,value)
+    },
     rate(ids,value) {
       store(ids,value)
       return lists()

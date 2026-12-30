@@ -1,6 +1,7 @@
 import { useContext } from 'react'
 import { Keymap } from '../keyboard/useKeys'
 import { shortcut } from '../keyboard/layout'
+import { onDevice } from '../sources/device'
 import { pieces, tr } from '../language/translate.mjs'
 import { InstallGuide, MakerGuides } from '../extension-client/Guides'
 
@@ -30,7 +31,7 @@ export function Tutorials() {
     <details>
       <summary>{tr('Adaugă Plex sau mai multe servere')}</summary>
       <ol>
-        <li>{tr('Pentru Plex, deschide Setări -> Extensii și apasă „Permite și activează”, apoi „Conectează un server”.')}</li>
+        <li>{onDevice() ? tr('Pentru Plex, deschide Setări -> Plex.') : tr('Pentru Plex, deschide Setări -> Extensii și apasă „Permite și activează”, apoi „Conectează un server”.')}</li>
         <li>{tr('Lasă adresa goală, apasă „Conectează-te” și autentifică-te în pagina deschisă în browser.')}</li>
         <li>{tr('Pentru încă un server, Jellyfin sau Plex, deschide pagina serviciului din Setări și apasă „Adaugă alt server”.')}</li>
         <li>{tr('Alege serverul din Explorer. Poți avea pe A și pe B piese de pe servere diferite.')}</li>
@@ -104,7 +105,7 @@ export function Tutorials() {
         <li>{tr('În aplicația desktop, deschide Setări -> Extensii. Verifică permisiunile pentru Jurnal de set și apasă Permite și activează.')}</li>
         <li>{tr('Mixează normal. Piesele redate cel puțin 30 de secunde apar cu ora de pornire în panoul din dreapta bibliotecii, fila Extensii.')}</li>
         <li>{tr('Apasă Salvează ca text sau Salvează CSV înainte de a închide aplicația, pentru că lista se golește.')}</li>
-        <li>{tr('Pentru idei de piesă următoare, activează Potriviri și alege deck-ul care redă. Încarci o propunere cu A sau B ori o pui în Sidelist cu +.')}</li>
+        <li>{tr('Pentru idei de piesă următoare, deschide fila „Ce urmează”. Încarci o propunere cu A sau B ori o pui în Sidelist cu +.')}</li>
       </ol>
     </details>
     <details>

@@ -55,6 +55,13 @@ export function usePads(media:HTMLAudioElement,{heard,watch,take,count}:Seam,tra
     landing.current?.land(time)
     if (media.paused) play()
   }
+  // Only on an empty pad.
+  function place(index:number,time:number) {
+    if (!track || points[index]!==undefined) return
+    markers.edit(track.id,index,time,false)
+    saveCue(track,index,time)
+    erased.forget(track.id,index)
+  }
   function activate(next:Range) {
     media.loop = false
     setPending(undefined)
@@ -98,5 +105,5 @@ export function usePads(media:HTMLAudioElement,{heard,watch,take,count}:Seam,tra
     notify('')
     landing.current?.leap(time)
   }
-  return {points,range,pending,notice,exit,leave,cue,loop,jump}
+  return {points,range,pending,notice,exit,leave,cue,place,loop,jump}
 }

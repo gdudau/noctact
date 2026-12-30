@@ -35,7 +35,8 @@ function guest(code,{rest=60000,start=resident,texts}={}) {
       if (!turn?.done) process?.ask('drop',id).catch(()=>{})
       if (!--busy) {
         timer = setTimeout(stop,rest)
-        timer.unref()
+        // Only Node waits for its clocks before it closes.
+        timer.unref?.()
       }
     }
   }

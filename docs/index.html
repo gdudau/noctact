@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NOCTACT, a free DJ console for Linux and Windows</title>
-  <meta name="description" content="Two decks, a full mixer, AutoMix and a library that keeps your cues and grids. NOCTACT runs on Linux and Windows and its source is public.">
+  <title>NOCTACT, a free DJ console for Linux, Windows and Android tablets</title>
+  <meta name="description" content="Two decks, a full mixer, AutoMix and suggestions for the next track. NOCTACT runs on Linux, Windows and Android tablets, and its source is public.">
   <meta name="theme-color" content="#ffcb21">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NOCTACT, a free DJ console for Linux and Windows">
-  <meta property="og:description" content="Two decks, a full mixer, AutoMix and a library that keeps your cues and grids.">
+  <meta property="og:title" content="NOCTACT, a free DJ console for Linux, Windows and Android tablets">
+  <meta property="og:description" content="Two decks, a full mixer, AutoMix and suggestions for the next track.">
   <meta property="og:url" content="https://gdudau.github.io/noctact/">
   <meta property="og:image" content="https://gdudau.github.io/noctact/images/social.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   <header>
     <a href="./" aria-label="NOCTACT, home"><img src="assets/logo.svg" width="203" height="26" alt="NOCTACT"></a>
     <nav aria-label="Main">
-      <a class="extra" href="#themes">Features</a>
+      <a class="extra" href="#next">Features</a>
       <a class="extra" href="#roadmap">Roadmap</a>
       <a href="#get">Download</a>
       <a href="https://github.com/gdudau/noctact">GitHub</a>
@@ -33,7 +33,7 @@
     <div class="hero">
       <h1>Own <br>the night.</h1>
       <div class="pitch">
-        <p>NOCTACT is a free DJ console for Linux and Windows. Two decks, one floor: one leads, the other follows the beat.</p>
+        <p>NOCTACT is a free DJ console for Linux, Windows and Android tablets. Two decks, one floor: one leads, the other follows the beat.</p>
         <div class="actions">
           <a class="button" href="#get">Download</a>
           <a class="plain" href="demo/index.html">Try it in the browser</a>
@@ -56,14 +56,30 @@
       <li><div class="spot"><img src="assets/art/step-1.svg" width="320" height="300" alt=""></div><h3>1. A takes the floor</h3><p>Put a track on deck A. NOCTACT measures its tempo and key, and finds the first beat of the bar where the music makes it clear.</p><button class="hear" data-mix="0">Hear step 1</button></li>
       <li><div class="spot"><img src="assets/art/step-2.svg" width="320" height="300" alt=""></div><h3>2. B falls into step</h3><p>Load the next track on B and press SYNC. It follows A through pauses, jumps and tempo changes.</p><button class="hear" data-mix="0.3">Hear step 2</button></li>
       <li><div class="spot"><img src="assets/art/step-3.svg" width="320" height="300" alt=""></div><h3>3. They turn</h3><p>AutoMix fades across and hands the bass from A to B on the first beat of a bar. Touch the crossfader and you lead instead.</p><button class="hear" data-mix="0.5">Hear step 3</button></li>
-      <li><div class="spot"><img src="assets/art/step-4.svg" width="320" height="300" alt=""></div><h3>4. B leads</h3><p>A leaves the floor and comes back with the next track from your Sidelist. Then it all starts again.</p><button class="hear" data-mix="1">Hear step 4</button></li>
+      <li><div class="spot"><img src="assets/art/step-4.svg" width="320" height="300" alt=""></div><h3>4. B leads</h3><p>A leaves the floor and comes back with the next track from your Sidelist, or with one that AutoMix chose. Then it all starts again.</p><button class="hear" data-mix="1">Hear step 4</button></li>
   </ol>
+</section>
+
+<section id="next" class="white">
+  <div class="pair turn">
+    <div>
+      <h2>Always know the next step</h2>
+      <p class="intro">One track is playing and the floor is full. NOCTACT tells you what fits, and why.</p>
+      <dl class="notes tall">
+        <div><dt>Up next</dt><dd>Up to ten suggestions, by tempo, key, energy, rating and your past sets. Keep the energy steady, raise it or lower it.</dd></div>
+        <div><dt>The moment to start</dt><dd>With the next track waiting, a line under the decks says when to bring it in and how long to blend. Press Do it, and NOCTACT makes that one transition.</dd></div>
+        <div><dt>Or let AutoMix choose</dt><dd>When the Sidelist is empty it goes on by itself, from all your music or one playlist. The history shows why it chose each.</dd></div>
+      </dl>
+    </div>
+    <figure class="stage"><img src="images/next.webp" width="810" height="1287" loading="lazy" alt="The Up next panel: tracks that fit after deck A, with tempo change, key, energy and rating."></figure>
+  </div>
+  <figure class="stage strip"><img src="images/advice.webp" width="1960" height="65" loading="lazy" alt="Transition advice: when to start deck B, for how many beats, and the change of tempo."></figure>
 </section>
 
 <section id="themes" class="yellow">
   <img class="walk" src="assets/art/walk-a.svg" width="130" height="360" alt="">
   <h2>Dressed for noon or midnight</h2>
-  <p class="intro">This is the whole console: two decks, the mixer between them and your library below. Switch between the light and the dark theme without stopping the music. Or make your own: a theme is a short list of colours, and <a href="https://github.com/gdudau/noctact/blob/main/docs/themes.md">the guide</a> takes you from template to finished theme.</p>
+  <p class="intro">Switch between the light and the dark theme without stopping the music. Or make your own, a short list of colours: <a href="https://github.com/gdudau/noctact/blob/main/docs/themes.md">the guide</a> takes you from template to finished theme.</p>
   <div class="compare">
     <img src="images/mix-light.webp" width="1920" height="1080" loading="lazy" alt="The NOCTACT console in the light theme.">
     <img class="over" src="images/mix.webp" width="1920" height="1080" loading="lazy" alt="The same console in the dark theme.">
@@ -74,15 +90,17 @@
 <section id="library" class="mint">
   <img class="walk" src="assets/art/walk-b.svg" width="130" height="360" alt="">
   <h2>Walk in with the set ready</h2>
-  <p class="intro">Add folders and NOCTACT reads the tags and measures tempo and key where they are missing. Your audio files are never changed.</p>
+  <p class="intro">Add folders and NOCTACT reads the tags and measures tempo, key and energy. Your audio files are never changed.</p>
   <figure class="stage">
     <picture><source media="(max-width:560px)" srcset="images/library-phone.webp" width="970" height="1040"><img src="images/library.webp" width="1920" height="1080" loading="lazy" alt="The NOCTACT track library in the light theme, with Glass Harbour on deck A and Night Ferry on deck B."></picture>
     <figcaption>The tracks, artists and covers in these screenshots are invented.</figcaption>
   </figure>
   <dl class="notes">
     <div><dt>Find the next track</dt><dd>Filter the list to tracks in a compatible key, search by name or colour tag, and see what you have already played tonight.</dd></div>
-    <div><dt>Playlists that fill themselves</dt><dd>Set rules for rating, tempo, key, length, plays or folder. The list follows your library.</dd></div>
+    <div><dt>Playlists that fill themselves</dt><dd>Set rules for rating, tempo, key, energy, length, plays or folder. The list follows your library.</dd></div>
     <div><dt>Local files and your servers</dt><dd>Connect Jellyfin or Plex and mix their music together with the files on your disk, in the same playlist.</dd></div>
+    <div><dt>Clean the crates</dt><dd>Checkup finds duplicates by their sound, distorted files, long silences and FLACs that were probably an MP3. It only reports, on Linux and Windows.</dd></div>
+    <div><dt>Ready-made hot cues</dt><dd>Intros, breaks and outros are marked under the waveform. Accept the suggested cues or place your own.</dd></div>
   </dl>
 </section>
 
@@ -91,13 +109,13 @@
     <div>
       <h2>Every step on the beat</h2>
       <p class="intro">NOCTACT finds the beat grid. If the guess is wrong, tap the beat and it is saved.</p>
-      <figure class="stage"><img src="images/deck.webp" width="1296" height="822" loading="lazy" alt="Deck A with a loop running: platter, waveform, sync and key buttons, effects and eight pads."></figure>
+      <figure class="stage"><img src="images/deck.webp" width="1596" height="911" loading="lazy" alt="Deck A with a loop running: platter, waveform, sync and key buttons, effects and eight pads."></figure>
     </div>
     <dl class="notes tall">
       <div><dt>Continuous sync</dt><dd>One deck follows the other through pauses, jumps and tempo changes.</dd></div>
       <div><dt>Key lock</dt><dd>Change the tempo by up to 50% and keep the key, or let the pitch move like vinyl.</dd></div>
       <div><dt>Cues, loops, rolls and jumps</dt><dd>Eight hot cues per track, loops repeated from the deck's memory, and slip to continue where the track would have been.</dd></div>
-      <div><dt>Scratch</dt><dd>Turn the platter with the mouse or a MIDI jog wheel and hear the track move.</dd></div>
+      <div><dt>Scratch</dt><dd>Turn the platter with the mouse or a MIDI jog wheel.</dd></div>
       <div><dt>Mixer and effects</dt><dd>Five EQ bands and a filter per channel, a limiter before the speakers, echo, delay, reverb, flanger and eight sampler pads.</dd></div>
       <div><dt>Headphones and controllers</dt><dd>Listen ahead on a second audio output. Map any key, or press Learn and move a control on your MIDI controller.</dd></div>
       <div><dt>Record the night</dt><dd>Save what the speakers get as WAV, up to 32 bit, or as MP3, up to 320 kbps. The history keeps the list of tracks.</dd></div>
@@ -107,47 +125,26 @@
 
 <section id="bring" class="white">
   <h2>Bring your own moves</h2>
-  <p class="intro">NOCTACT imports the work you have done elsewhere. It fills in only what is missing, so your own cues and grids stay as they are.</p>
-    <table>
-      <thead><tr><th scope="col">From</th><th scope="col">What comes across</th><th scope="col">What does not</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Rekordbox</th><td>Playlists, hot cues, grids, ratings, keys and colours. It also exports back to Rekordbox.</td><td class="muted" data-label="Not included: ">Prepared USB sticks and its internal database. Use the XML export.</td></tr>
-        <tr><th scope="row">Traktor</th><td>Playlists, hot cues, grids, ratings, keys and colours</td><td class="muted" data-label="Not included: ">Smart playlists, the end of saved loops</td></tr>
-        <tr><th scope="row">Serato</th><td>Crates, hot cues, grids, keys and colours</td><td class="muted" data-label="Not included: ">Ratings, smart crates, saved loops</td></tr>
-        <tr><th scope="row">M3U</th><td>Playlists, both ways</td><td class="muted" data-label="Not included: ">Anything else, the format has no room for it</td></tr>
-      </tbody>
-    </table>
+  <p class="intro">NOCTACT imports your work from Rekordbox, Traktor, Serato and M3U playlists. It fills in only what is missing, so your own cues and grids stay as they are.</p>
+  <p class="more"><a class="button" href="import.html">What comes across</a></p>
 </section>
 
 <section id="get" class="coral">
   <img class="walk" src="assets/art/walk-a.svg" width="130" height="360" alt="">
   <h2>Get NOCTACT</h2>
-  <p class="intro">Free, with no account and no tracking. NOCTACT goes online only for the servers and extensions you set up.</p>
+  <p class="intro">Free and open source, under the <a href="https://github.com/gdudau/noctact/blob/main/LICENSE">MIT License</a>. No account, no tracking: it goes online only for servers and extensions you add, and covers if you allow it.</p>
     <ul class="files">
       <li><h3>Linux</h3><p>An .rpm for Fedora, a .deb for Debian and Ubuntu, and an AppImage for the rest. FFmpeg comes from your system.</p><a class="button" href="https://github.com/gdudau/noctact/releases/latest">Linux packages</a></li>
-      <li><h3>Windows</h3><p>An installer for 64 bit Windows, with FFmpeg included. It is not signed, so SmartScreen will warn you.</p><a class="button" href="https://github.com/gdudau/noctact/releases/latest">Windows installer</a></li>
-      <li><h3>Browser</h3><p>The decks and the mixer, without a saved library, servers or recording. Two short tracks are already on the decks, and you can bring your own files.</p><a class="button light" href="demo/index.html">Open the console</a></li>
-      <li><h3>Source</h3><div><p>With Node 22.13 or newer, npm and FFmpeg:</p><pre tabindex="0" aria-label="Commands to build from source">git clone https://github.com/gdudau/noctact
-cd noctact
-npm ci
-npm start</pre></div></li>
+      <li><h3>Windows</h3><p>For 64 bit, with FFmpeg included. The installer is not signed, so SmartScreen warns you.</p><a class="button" href="https://github.com/gdudau/noctact/releases/latest">Windows installer</a></li>
+      <li><h3>Android</h3><p>A first version for tablets from about 10 inches, with Android 11 or newer. It has no separate headphone output, extensions or Checkup yet. Keep Android System WebView up to date, or MP3s can drift off the beat.</p><a class="button" href="https://github.com/gdudau/noctact/releases/latest">Android APK</a></li>
+      <li><h3>Browser</h3><p>The decks and the mixer, without a saved library, servers or recording. Two tracks are already on the decks.</p><a class="button light" href="demo/index.html">Open the console</a></li>
+      <li><h3>Source</h3><p>Build it with Node 22.13 or newer, npm and FFmpeg.</p><a class="button light" href="https://github.com/gdudau/noctact#build-from-source">Read how</a></li>
     </ul>
 </section>
 
 <section id="roadmap" class="lilac">
   <h2>The next steps</h2>
-  <p class="intro">NOCTACT is young. Most checks so far used my music, so reports from real sets decide the order.</p>
-  <div class="plan">
-    <div><h3>First</h3><ul><li>Real sets, real controllers, real Rekordbox, Serato and Traktor libraries</li><li>The track list with a real screen reader</li></ul></div>
-    <div><h3>Then</h3><ul><li>Android tablet version, starting with an APK</li><li>Larger targets for touch screens</li><li>Two separate outputs on Android, for speakers and headphones</li><li>More interface languages as packs</li></ul></div>
-    <div><h3>Later</h3><ul><li>Android phone version with its own layout</li><li>Beat grids for tracks that change tempo</li><li>Signed installers</li></ul></div>
-  </div>
-</section>
-
-<section id="licence" class="mint">
-  <h2>Dance it your way, under your own name</h2>
-  <p class="intro">You may use, change, share and sell the code.</p>
-  <p>If you distribute a variant, give it its own name and logo, and show “Based on NOCTACT by dGa” in its interface and its README. Do not present it as NOCTACT or as a product of dGa. The names and logos of NOCTACT stay with the project. The rest reads like the MIT license. <a href="https://github.com/gdudau/noctact/blob/main/LICENSE">Read the full text</a>.</p>
+  <p class="intro"><a href="https://github.com/gdudau/noctact#roadmap">The roadmap</a> starts with two outputs on Android and more languages. What DJs report decides the rest. <a href="https://github.com/gdudau/noctact/issues">Tell us how your set went</a>.</p>
 </section>
 
 <footer class="yellow">

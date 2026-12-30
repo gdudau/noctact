@@ -3,6 +3,7 @@ import { Layers, Rows2 } from 'lucide-react'
 import type { Engine } from '../audio/engine'
 import type { Beat, Wave } from './useWave'
 import type { Track } from '../sources/local'
+import type { Section } from '../audio/sections.mjs'
 import { shiftGrid } from '../audio/gridEdit.mjs'
 import { GridEditor } from './GridEditor'
 import { colors, type Range } from './usePads'
@@ -11,9 +12,11 @@ import { useKeys } from '../keyboard/useKeys'
 import { shortcut } from '../keyboard/layout'
 import { useLights } from '../midi/useControl'
 import { useSkin } from '../theme/current'
+import { onDevice } from '../sources/device'
 import { tr } from '../language/translate.mjs'
 
-export function Overview({wave,media,id,time,duration,cue,points,range,coloured,leave}:{
+export function Overview({parts,wave,media,id,time,duration,cue,points,range,coloured,leave}:{
+  parts:Section[],
   leave?:(time:number)=>void,
   coloured:boolean,
   points:(number|undefined)[],range?:Range,
@@ -35,6 +38,8 @@ export function Overview({wave,media,id,time,duration,cue,points,range,coloured,
   return <div className="overview">
     <canvas ref={ref}/>
     {wave.message && <small>{wave.message}</small>}
+    {duration>0 && parts.map(({kind,start,end})=><span className="part" key={start} data-kind={kind}
+      style={{left:100*start/duration+'%',width:100*(end-start)/duration+'%'}}/>)}
     {duration > 0 && <i style={{width:100*time/duration+'%'}}/>}
     {duration > 0 && cue !== undefined && <b style={{left:100*cue/duration+'%'}}/>}
     {duration>0 && range && <span className="selection" style={{
@@ -120,7 +125,7 @@ export function Waves({engine,waves,edit,edited,loaded,coloured,quantize,setQuan
       onPointerUp={()=>release(true)} onPointerCancel={()=>release(false)}
       style={{backgroundSize:100/span+'% 100%'}}>
       <canvas ref={ref} aria-label={tr('Forme de undă aliniate la poziția curentă')}/>
-      {!a.peaks && !b.peaks && <small>{a.message || b.message || tr('Trage fișiere sau un director în bibliotecă')}</small>}
+      {!a.peaks && !b.peaks && <small>{a.message || b.message || (onDevice() ? tr('Apasă A sau B lângă o piesă') : tr('Trage fișiere sau un director în bibliotecă'))}</small>}
     </div>
     <div className="scopeControls">
       <button title={split?tr('Suprapune formele de undă'):tr('Separă formele de undă')}

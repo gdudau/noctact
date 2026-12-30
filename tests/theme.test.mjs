@@ -141,13 +141,18 @@ test('încărcarea din tastatură necesită selecție și respectă protecția f
   assert.deepEqual(loaded,[[1,'test'],[0,'test']])
 })
 
-test('panoul bibliotecii are opt file și afișează doar playlisturile potrivite',async()=>{
+test('panoul bibliotecii are nouă file, zece pe calculator, și afișează doar playlisturile potrivite',async t=>{
   const {Panel} = await server.ssrLoadModule('/packages/library/Panel.tsx')
   const track={id:'a',name:'Set 1',file:{size:1000}}
   const lists=[{id:1,name:'Club',tracks:['a']},{id:2,name:'Lounge',tracks:['b']}]
-  const html=renderToStaticMarkup(createElement(Panel,{automix:{on:true},panel:{tab:5,open:true},upkeep:{},track,lists,
+  const draw=()=>renderToStaticMarkup(createElement(Panel,{automix:{on:true},panel:{tab:5,open:true},upkeep:{},track,lists,
     online:[],find:()=>undefined,master:{context:{createGain:()=>({})}}}))
-  assert.equal(html.match(/role="tab"/g)?.length,8)
+  const html=draw()
+  assert.equal(html.match(/role="tab"/g)?.length,9)
+  const before=globalThis.window
+  t.after(()=>{if (before) globalThis.window=before; else delete globalThis.window})
+  globalThis.window={deckforge:{checkup(){}}}
+  assert.equal(draw().match(/role="tab"/g)?.length,10)
   assert.ok(html.includes('Club'))
   assert.ok(!html.includes('Lounge'))
   assert.ok(html.includes('Metadate'))
@@ -176,4 +181,12 @@ test('salvarea notelor separă piesa și playlistul cu același ID',async t=>{
   storeNote(localStorage,a,'')
   assert.ok(!read().includes('Intrare la 0:32'))
   assert.ok(read().includes('Set scurt'))
+})
+
+test('setările arată versiunea din package.json',async()=>{
+  const {Settings} = await server.ssrLoadModule('/packages/keyboard/Settings.tsx')
+  const {readOptions} = await server.ssrLoadModule('/packages/ui/options.ts')
+  const {version} = JSON.parse(readFileSync('package.json','utf8'))
+  const html = renderToStaticMarkup(createElement(Settings,{profiles:{},preferences:{options:readOptions(null)},sessions:[]}))
+  assert.ok(html.includes('NOCTACT '+version))
 })

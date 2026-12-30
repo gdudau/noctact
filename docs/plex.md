@@ -2,7 +2,7 @@
 
 ## Conectare
 
-1. Deschide **Setări → Extensii**. La Conexiuni, lângă Plex, apasă **Permite și activează**, apoi **Conectează un server**.
+1. Pe Android, deschide direct **Setări → Plex**. Pe calculator, deschide **Setări → Extensii**. La Conexiuni, lângă Plex, apasă **Permite și activează**, apoi **Conectează un server**.
 2. Lasă adresa goală și apasă **Conectează-te**. Se deschide pagina Plex în browser.
 3. Autentifică-te acolo și revino în NOCTACT. Aplicația nu primește parola.
 4. Dacă ai mai multe servere, alege unul. Pentru celelalte, apasă **Adaugă alt server** și repetă.
@@ -14,7 +14,7 @@ NOCTACT încearcă întâi adresa din rețeaua locală, apoi pe cea din internet
 
 ## Ce se salvează
 
-- Adresa, numele serverului și utilizatorul, plus tokenurile Plex, criptate cu portofelul de parole al sistemului.
+- Adresa, numele serverului și utilizatorul, plus tokenurile Plex, criptate cu portofelul de parole al sistemului, iar pe Android cu o cheie din Android Keystore.
 - **Deconectare** închide sesiunea și la Plex. **Uită serverul** șterge și datele salvate.
 
 ## Limite

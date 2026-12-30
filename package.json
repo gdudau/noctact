@@ -1,7 +1,7 @@
 {
   "name": "noctact",
   "private": true,
-  "version": "0.41.1",
+  "version": "0.45.15",
   "type": "module",
   "main": "apps/desktop/main.cjs",
   "scripts": {
@@ -15,6 +15,7 @@
     "site": "vite build --base=./ && node tools/site.mjs",
     "desktop:setup": "npm install --save-dev electron@latest",
     "pack:linux": "npm run build && electron-builder --config tools/package/config.json --linux",
+    "pack:android": "npm run check && node tools/android.mjs",
     "pack:windows": "npm run build && node tools/package/ffmpeg.mjs && electron-builder --config tools/package/config.json --win"
   },
   "dependencies": {
@@ -28,13 +29,14 @@
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "typescript": "5.9.3",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "wasm-media-encoders": "0.7.0"
   },
   "overrides": {
     "esbuild": "0.27.2"
   },
   "description": "DJ console for desktop",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "homepage": "https://gdudau.github.io/noctact/",
   "repository": "github:gdudau/noctact"
 }

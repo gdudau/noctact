@@ -9,6 +9,7 @@ import {KeyPicker} from './KeyPicker'
 import {TagNames,TagPicker} from './Labels'
 import {Stars} from './Stars'
 import {keyTitle} from './keys'
+import {EnergyPicker,energyTitle} from './Energy'
 import type {Upkeep} from '../ui/useUpkeep'
 import {day} from '../history/plays'
 import {Played} from '../history/useHistory'
@@ -38,7 +39,7 @@ function Memberships({track,source}:{track:Track,source:string}) {
   </>
 }
 
-export function Details({track:t,lists,visit,chooseKey,rate}:Pick<Upkeep,'chooseKey'|'rate'> & {track?:Track,lists:Playlist[],visit:(id:number)=>void}) {
+export function Details({track:t,lists,visit,chooseKey,chooseEnergy,rate}:Pick<Upkeep,'chooseKey'|'chooseEnergy'|'rate'> & {track?:Track,lists:Playlist[],visit:(id:number)=>void}) {
   const history = useContext(Played)
   if (!t) return <p>{tr('Selectează o piesă pentru a vedea metadatele și playlisturile.')}</p>
   const memberships = lists.filter(list=>list.tracks.includes(memberId(t)))
@@ -46,7 +47,7 @@ export function Details({track:t,lists,visit,chooseKey,rate}:Pick<Upkeep,'choose
   const seconds = Math.floor(t.duration??0)
   const fields = [
     [tr('Artist'),t.artist],[tr('Album'),t.album],['BPM',t.bpm?.toFixed(1)],
-    [tr('BPM în etichetă'),t.tagBpm && Math.abs(t.tagBpm-(t.bpm??0))>.05 ? t.tagBpm.toFixed(1) : null],[tr('Key'),keyTitle(t)],
+    [tr('BPM în etichetă'),t.tagBpm && Math.abs(t.tagBpm-(t.bpm??0))>.05 ? t.tagBpm.toFixed(1) : null],[tr('Key'),keyTitle(t)],[tr('Energie'),energyTitle(t)],
     [tr('Redată'),plays.length ? plural(plays.length,'o dată','de {count} ori','de {count} de ori')+' · '+tr('ultima: {date}',{date:day(plays[0].played)}) : null],
     [tr('Durată'),seconds?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):null],
     [tr('Mărime'),t.file.size?(t.file.size/1048576).toFixed(1)+' MB':null],
@@ -65,6 +66,7 @@ export function Details({track:t,lists,visit,chooseKey,rate}:Pick<Upkeep,'choose
     <TagNames/>
     <h4>{tr('Corectează tonalitatea')}</h4>
     <KeyPicker track={t} chooseKey={chooseKey}/>
+    {!t.source && <><h4>{tr('Corectează energia')}</h4><EnergyPicker track={t} chooseEnergy={chooseEnergy}/></>}
     {t.source && !memberships.length && <small>{tr('Ratingul, etichetele și tonalitatea aleasă se păstrează doar dacă piesa este într-un playlist local.')}</small>}
     <h4>{tr('Playlisturi')}</h4>
     {memberships.length?memberships.map(list=><button key={list.id} onClick={()=>visit(list.id)}>

@@ -1,5 +1,5 @@
 // token is a mark. NOCTACT puts the real one in its place, only on requests to this server.
-const headers = ({device,version},token)=>({Authorization:'MediaBrowser Client="NOCTACT", Device="Desktop", DeviceId="'+
+const headers = ({device,version,platform='Desktop'},token)=>({Authorization:'MediaBrowser Client="NOCTACT", Device="'+platform+'", DeviceId="'+
   device+'", Version="'+version+'"'+(token ? ', Token="'+token+'"' : '')})
 const valid = id=>/^[a-f0-9-]{32,36}$/i.test(id)
 const page = 100

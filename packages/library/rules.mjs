@@ -14,6 +14,7 @@ export const fields = {
   tag:{with:slot,without:slot},
   key:{fits:value=>!!camelot(value)},
   duration:between(amount(1440)),
+  energy:between(amount(10,1)),
   plays:between(value=>Number.isInteger(value) && value>=0 && value<=9999),
   played:{within:amount(3650,1),before:amount(3650,1)},
   title:text,artist:text,album:text,folder:text
@@ -47,6 +48,7 @@ export function matcher(rules,plays,now) {
     }
     // Without a rating or plays the count is zero. An unknown tempo or duration fits no limit.
     const read = field==='plays' ? (_,id)=>plays.get(id)?.count??0 : field==='rating' ? track=>track.rating??0 :
+      field==='energy' ? track=>track.energy ? Math.round(track.energy) : NaN :
       field==='duration' ? track=>track.duration ? track.duration/60 : NaN : track=>track.bpm||NaN
     // The same precision as on screen, so 128.04 counts as 128.
     const round = field==='bpm' ? number=>Math.round(number*10)/10 : number=>number

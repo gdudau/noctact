@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import type { Picking } from '../advisor/pick'
 import type { Engine } from '../audio/engine'
 import { memory } from '../session/memory'
 import { usual } from '../session/session'
@@ -10,7 +11,7 @@ import type { Desk } from './ports'
 export type Auto = {
   engine:Engine,desks:(Desk|undefined)[],loaded:(Track|undefined)[],waves:Wave[],
   load:(index:number,track:Track)=>void,say:(text:string)=>void,beats:number,resize:(beats:number)=>void,
-  swap:boolean,setSwap:(swap:boolean)=>void
+  swap:boolean,setSwap:(swap:boolean)=>void,picking:Picking,setPicking:(picking:Picking)=>void
 }
 const pace = 200
 
@@ -48,6 +49,7 @@ export function useAutoMix(auto:Auto,queue:Track[],set:(change:(old:Track[])=>Tr
     return ()=>clearInterval(timer)
   },[on,driver])
   const toggle = ()=>on ? driver.stop() : driver.start()
-  return {driver,on,toggle,skip:driver.skip,beats:auto.beats,resize:auto.resize,swap:auto.swap,setSwap:auto.setSwap}
+  const {engine,picking,setPicking} = auto
+  return {engine,picking,setPicking,driver,on,toggle,skip:driver.skip,beats:auto.beats,resize:auto.resize,swap:auto.swap,setSwap:auto.setSwap}
 }
 export type AutoMix = ReturnType<typeof useAutoMix>

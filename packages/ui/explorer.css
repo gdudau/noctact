@@ -35,7 +35,7 @@
 .listLine .more:focus-visible,.listLine:hover .more { opacity:1 }
 .subtree { margin-left:12px }
 .catalog .list { min-width:0 }
-.trackRow .tempoCell,.trackRow .keyCell {
+.trackRow :is(.tempoCell,.keyCell,.energyCell) {
   font:12px var(--digits);
   text-align:right;
   overflow:hidden;

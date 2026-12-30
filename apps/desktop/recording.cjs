@@ -3,24 +3,14 @@ const {mkdir} = require('node:fs/promises')
 const {join} = require('node:path')
 const {record} = require('./tape.cjs')
 const mp3 = require('./mp3File.cjs')
+const {explain,told} = require('../../packages/recording/explain.cjs')
 const wav = require('../../packages/recording/wav.cjs')
 const { tr } = require('../../packages/language/translate.mjs')
 
 const biggest = 1024*1024
 const place = ()=>join(app.getPath('music'),'NOCTACT')
 
-function explain(code) {
-  switch (code) {
-    case 'ENOSPC': return tr('Spațiu insuficient pe disc pentru înregistrare.')
-    case 'LIMIT': return tr('Înregistrarea a atins limita de 4 GB a formatului WAV.')
-    case 'SLOW': return tr('Discul nu a ținut pasul cu înregistrarea.')
-    case 'FFMPEG': return tr('Pentru MP3 este nevoie de FFmpeg cu libmp3lame, disponibil în PATH.')
-    case 'MP3': return tr('Codarea MP3 s-a oprit neașteptat.')
-    default: return tr('Nu am putut scrie în Muzică/NOCTACT.')
-  }
-}
 const valid = file=>file?.type==='mp3' ? mp3.valid(file) : file?.type==='wav' && wav.valid(file)
-const told = saved=>({...saved,problem:saved.problem && explain(saved.problem)})
 
 // The page sends only samples. The name, the folder and the file stay in this process.
 function registerRecording(window,trusted) {

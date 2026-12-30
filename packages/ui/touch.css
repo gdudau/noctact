@@ -1,0 +1,18 @@
+/* A long press or a double tap on the console must not select its labels. Text fields keep their selection. */
+:root[data-device] body { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+:root[data-device] :is(input,textarea) { user-select:text; -webkit-user-select:text }
+@media(pointer:coarse) {
+  body { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+  input,textarea { user-select:text; -webkit-user-select:text }
+  .settings nav button,.preferences label,.extRow>summary { min-height:44px }
+  .settings select,.extGroup button { min-height:36px }
+}
+/* Fingers need more room than a mouse. Only the rows and the small buttons grow, so the console still fits a tablet. */
+@media(pointer:coarse) {
+  main { --row:44px }
+  main[data-compact=true] { --row:36px }
+  .assign>button,main[data-compact=true] .assign>button { width:38px; height:36px }
+  .bar button,.bar select,.bar label { min-height:38px }
+  .knob { touch-action:none }
+  .list,.explorer { overscroll-behavior:contain }
+}

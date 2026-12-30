@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {detectBar,wrap} from '../packages/audio/bar.mjs'
+import {createTones,wide} from '../packages/audio/tones.mjs'
 import {alignment,detectBeat} from '../packages/audio/beat.mjs'
 import {anchorGrid,opensBar,paceGrid,scaleGrid,shiftGrid,startBar} from '../packages/audio/gridEdit.mjs'
 import {barline,entry} from '../packages/automix/plan.ts'
@@ -15,31 +16,33 @@ function song(bpm,first,sections,seed=7,noise=.12) {
   const next = random(seed), period = 60/bpm
   const total = sections.reduce((sum,part)=>sum+part.beats,0)
   const seconds = first+total*period+.5
-  const peaks = new Uint8Array(Math.ceil(seconds*120))
+  const peaks = new Uint8Array(Math.ceil(seconds*120)), bands = new Uint8Array(peaks.length*3)
   let time = first
   for (const {beats,kick=0,hat=0,pad=0,snare=0} of sections) for (let n=0;n<beats;n++,time+=period) {
-    const hits = [[0,n%2 ? Math.max(kick,snare) : kick],[.5,hat]]
+    const hits = [[0,n%2 ? Math.max(kick,snare) : kick,0],[.5,hat,2]]
     for (let i=Math.round(time*120);i<Math.round((time+period)*120) && i<peaks.length;i++) {
-      let level = pad
-      for (const [at,power] of hits) {
+      let level = pad, band = 1
+      for (const [at,power,own] of hits) {
         const late = i-Math.round((time+at*period)*120)
-        if (late>=0) level = Math.max(level,power*Math.exp(-.12*late))
+        const heard = late>=0 ? power*Math.exp(-.12*late) : 0
+        if (heard>level) [level,band] = [heard,own]
       }
+      if (i>=0) bands[i*3+band] = 255
       peaks[i] = Math.min(128,level*(1-noise+2*noise*next()))
     }
   }
-  return {peaks,seconds}
+  return {peaks,bands,seconds}
 }
-const track = [{beats:32,kick:90},{beats:32,kick:90,hat:45},{beats:32,pad:35,hat:20},{beats:64,kick:110,hat:50,pad:30},{beats:32,kick:90}]
+const track = [{beats:32,kick:90},{beats:32,kick:90,hat:45},{beats:32,pad:35,hat:20},{beats:64,kick:110,hat:50,pad:30},{beats:32,kick:90},{beats:32,kick:110,hat:50,pad:30},{beats:32,kick:80}]
 
 test('începutul măsurii se găsește din schimbările de structură',()=>{
   for (const bpm of [90,124,126.4,174]) for (const pickup of [0,1,2,3]) {
     // Beats before the first bar move the answer away from the start of the file.
-    const {peaks,seconds} = song(bpm,.2,[{beats:pickup,hat:30},...track],bpm+pickup)
+    const {peaks,bands,seconds} = song(bpm,.2,[{beats:pickup,hat:30},...track],bpm+pickup)
     const beat = detectBeat(peaks,seconds)
     close(beat.bpm,bpm,.05)
     const period = 60/bpm
-    const bar = detectBar(peaks,seconds,beat)
+    const bar = detectBar({peaks,bands},seconds,beat)
     assert.notEqual(bar,undefined,bpm+' +'+pickup)
     const off = wrap(bar-.2-pickup*period+2*period,4*period)-2*period
     close(off,0,.03)
@@ -49,12 +52,51 @@ test('începutul măsurii se găsește din schimbările de structură',()=>{
 test('fără indicii care se potrivesc, măsura rămâne necunoscută',()=>{
   const beat = {bpm:120,offset:.2}
   const flat = song(120,.2,[{beats:200,kick:90,hat:40}])
-  assert.equal(detectBar(flat.peaks,flat.seconds,beat),undefined)
+  assert.equal(detectBar(flat,flat.seconds,beat),undefined)
   // Changes that fall on a different beat every time, as in a song with another metre.
   const odd = song(120,.2,[{beats:33,kick:90},{beats:33,kick:90,hat:60},{beats:33,pad:35},{beats:33,kick:110,hat:60},{beats:33,pad:30}])
-  assert.equal(detectBar(odd.peaks,odd.seconds,beat),undefined)
-  assert.equal(detectBar(new Uint8Array(12000),100,beat),undefined)
-  assert.equal(detectBar(flat.peaks.subarray(0,1200),10,beat),undefined)
+  assert.equal(detectBar(odd,odd.seconds,beat),undefined)
+  assert.equal(detectBar({peaks:new Uint8Array(12000),bands:new Uint8Array(36000),tones:new Uint8Array(580*wide)},100,beat),undefined)
+  assert.equal(detectBar({peaks:flat.peaks.subarray(0,1200),bands:flat.bands},10,beat),undefined)
+})
+
+// Chords with a bass note, each as long as the list says, in beats.
+function harmonies(bpm,first,lengths,rate=12000) {
+  const period = 60/bpm, roots = [57,53,60,55], next = random(11)
+  const seconds = first+lengths.reduce((sum,value)=>sum+value,0)*period
+  const sound = new Float32Array(Math.ceil(seconds*rate))
+  let from = first
+  lengths.forEach((length,i)=>{
+    const root = roots[i%4], chord = [root-24,root,root+4,root+7].map(note=>2*Math.PI*440*2**((note-69)/12)/rate)
+    const to = from+length*period
+    for (let at=Math.round(from*rate);at<Math.min(sound.length,Math.round(to*rate));at++)
+      sound[at] = chord.reduce((sum,step)=>sum+Math.sin(step*at),0)*.15+(next()-.5)*.05
+    from = to
+  })
+  const tones = createTones(rate)
+  for (let at=0;at<sound.length;at+=5000) tones.feed(sound.subarray(at,at+5000))
+  return {tones:tones.result(),peaks:new Uint8Array(Math.ceil(seconds*120)).fill(60),seconds}
+}
+
+test('fără schimbări de volum, măsura se găsește din schimbarea acordurilor',()=>{
+  for (const [bpm,rate] of [[90,12000],[128,12000],[174,44100]]) for (const pickup of [1,2,3]) {
+    const wave = harmonies(bpm,.2,[pickup,...Array(24).fill(4)],rate), period = 60/bpm
+    const bar = detectBar(wave,wave.seconds,{bpm,offset:.2})
+    assert.notEqual(bar,undefined,bpm+' +'+pickup)
+    close(wrap(bar-.2-pickup*period+.1,4*period),.1)
+  }
+})
+
+test('acordurile în măsuri de trei bătăi nu dau o măsură de patru',()=>{
+  const waltz = harmonies(120,.2,Array(48).fill(3))
+  assert.equal(detectBar(waltz,waltz.seconds,{bpm:120,offset:.2}),undefined)
+})
+
+test('când structura și acordurile se contrazic, măsura rămâne necunoscută',()=>{
+  const loud = song(120,.2,track), chords = harmonies(120,.2,[2,...Array(47).fill(4)])
+  const beat = {bpm:120,offset:.2}
+  assert.notEqual(detectBar(loud,loud.seconds,beat),undefined)
+  assert.equal(detectBar({...loud,tones:chords.tones},loud.seconds,beat),undefined)
 })
 
 test('corecțiile grilei păstrează prima bătaie din măsură',()=>{

@@ -1,0 +1,5 @@
+.checkup progress { display:block; width:100%; margin-top:6px; accent-color:var(--mint) }
+.checkup details { border-top:1px solid var(--line) }
+.checkup summary :is(strong,small) { display:inline }
+.checkup summary small { margin-left:7px }
+.checkup .sideItem[data-first=true]:not(:first-of-type) { margin-top:10px; border-top:1px solid var(--edge) }

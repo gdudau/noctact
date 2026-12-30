@@ -15,9 +15,9 @@ function stored(track?:Track):Grid|undefined {
 
 // A bar set by hand stays. Otherwise it is looked for with the final tempo, after ÷2 and ×2.
 function measured(wave:Wave):Wave {
-  const {beat,peaks,seconds} = wave
+  const {beat,peaks,bands,tones,seconds} = wave
   if (!beat || beat.bar!==undefined || !peaks || !seconds) return wave
-  return {...wave,beat:{...beat,bar:detectBar(peaks,seconds,beat)}}
+  return {...wave,beat:{...beat,bar:detectBar({peaks,bands,tones},seconds,beat)}}
 }
 
 function useTuned(wave:Wave,track:Track|undefined,choice:Choice) {

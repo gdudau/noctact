@@ -11,6 +11,7 @@ import { FxStage } from './FxStage'
 import { Platter } from './Platter'
 import { Pads } from './Pads'
 import { usePads } from './usePads'
+import { useOffers } from './useOffers'
 import { DeckTitle } from './DeckTitle'
 import { Performance } from './Performance'
 import { Return } from './Return'
@@ -47,6 +48,7 @@ export function Deck({quantize, coloured, reference, wave, tuning, scale, listen
   const landing = useRef<Landing>(undefined)
   const {back,keep,leave,drop} = useBack(track)
   const pads = usePads(media,engine.channels[index].seam,track,wave.beat,toggle,landing,tuning.slip)
+  const offers = useOffers(track,wave,pads)
   const roll = useRoll(media,engine.channels[index].roll,wave.beat)
   useEffect(()=>{
     if (pads.range) setRepeat(false)
@@ -170,7 +172,7 @@ export function Deck({quantize, coloured, reference, wave, tuning, scale, listen
     <DeckTitle {...{id,track,playing,add,eject,hint}} ready={duration>0 || !!error} bpm={bpm ? bpm*rate : undefined} ending={near}/>
     <div className="readout">
       <time>{clock(time)}</time>
-      <Overview coloured={coloured} points={pads.points} range={pads.range} {...{wave, media, id, duration, time, cue}} leave={playing ? leave : undefined}/>
+      <Overview parts={offers.parts} coloured={coloured} points={pads.points} range={pads.range} {...{wave, media, id, duration, time, cue}} leave={playing ? leave : undefined}/>
       <time data-ending={near}>−{clock(Math.max(0,duration-time))}</time>
     </div>
     <div className="work">
@@ -179,7 +181,7 @@ export function Deck({quantize, coloured, reference, wave, tuning, scale, listen
         bpm={bpm ? bpm*rate : undefined}>
         <Platter key={track?.id} {...{media,id,duration,hand,time,playing}}/>
       </FxStage>
-      <Pads erasing={erasing} tuning={tuning} pads={pads} roll={roll} index={index} ready={duration>0} beat={!!wave.beat}/>
+      <Pads offers={offers} erasing={erasing} tuning={tuning} pads={pads} roll={roll} index={index} ready={duration>0} beat={!!wave.beat}/>
     </div>
     {error && <div role="alert"><span>{error}</span>
       <button aria-label={tr('Închide mesajul')} onClick={()=>setError('')}><X size={13}/></button></div>}

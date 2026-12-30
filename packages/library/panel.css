@@ -8,16 +8,18 @@
   font-size:12px;
 }
 .sidePanel [role=tablist] {
-  display:flex;
+  display:grid;
+  grid-template-columns:repeat(5,auto);
   flex:none;
   padding:4px;
   gap:2px;
   background:var(--bar);
 }
 .sidePanel [role=tab] {
-  padding:5px;
+  padding:4px 3px;
+  gap:4px;
   min-width:0;
-  flex:1;
+  font-size:11px;
   background:transparent;
   border:1px solid transparent;
   color:var(--dim);
@@ -26,7 +28,13 @@
   color:var(--mint);
   background:var(--chosen);
   border-color:var(--chosen-line);
-  flex:2 0 auto;
+}
+.sidePanel [role=tab] svg { flex:none }
+.sidePanel [role=tab] span { overflow:hidden; text-overflow:ellipsis }
+/* The panel is narrow beside the list, and the name says more than the icon. */
+@media(max-width:480px),(min-width:941px) {
+  .sidePanel [role=tab] { padding:4px 1px }
+  .sidePanel [role=tab] svg { display:none }
 }
 .sidePanel [role=tabpanel] { overflow:auto; padding:9px; overflow-wrap:anywhere }
 .sidePanel p { color:var(--dim); line-height:1.55; margin:6px 0 }

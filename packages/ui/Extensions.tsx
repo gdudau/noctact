@@ -5,6 +5,7 @@ import { SourceCard } from '../extension-client/SourceCard'
 import { Languages } from '../extension-client/Languages'
 import { Themes } from '../extension-client/Themes'
 import { InstallBar } from '../extension-client/InstallBar'
+import { Group, Row } from '../extension-client/Row'
 import { ToolTemplate } from '../extension-client/ToolTemplate'
 import { InstallGuide } from '../extension-client/Guides'
 import { useExtensions } from '../extension-client/useExtensions'
@@ -34,7 +35,7 @@ export function Extensions({visible,sessions,open,language,choose,theme,wear}:Pr
   const [remove,confirm] = useState('')
   const [added,note] = useState<Extension>()
   // The new package is far down the page, so the page goes to it.
-  useEffect(()=>{if (added) document.getElementById('ext-'+added.id)?.scrollIntoView({block:'center'})},[added])
+  useEffect(()=>{if (added) document.getElementById('ext-'+added.id)?.scrollIntoView({block:'nearest'})},[added])
   if (!api) return <p>{tr('Extensiile locale sunt disponibile în aplicația desktop Electron.')}</p>
   const tools = items.filter(({kind})=>kind==='tool')
   const sources = items.filter(({kind})=>kind==='source')
@@ -62,13 +63,10 @@ export function Extensions({visible,sessions,open,language,choose,theme,wear}:Pr
       {busy && <progress aria-label={tr('Procesare')}/>}
       {error && <div role="alert">{error}</div>}
       <div role="status">{added && <p>{tr('Ai instalat „{name}”.',{name:added.name})}</p>}</div>
-      <h4>{tr('Instrumente')}{' '}<small>{tools.length}</small></h4>
-      {tools.map(item=><article key={item.id} id={'ext-'+item.id}>
-        <div className="extTitle">
-          <strong>{item.name}</strong><small>v{item.version}</small>
-          {item.bundled && <small>{tr('Inclusă')}</small>}
-          <b className={item.enabled?'enabled':''}>{item.broken?tr('Deteriorată'):!item.enabled?tr('Dezactivată'):item.running?tr('Rulează în fundal'):tr('Activată')}</b>
-        </div>
+      <Group title={tr('Instrumente')} count={tools.length} tools={<ToolTemplate {...{api,busy,perform}}/>}>
+      {tools.map(item=><Row key={item.id} id={item.id} name={item.name} version={item.version} on={item.enabled}
+        urgent={added?.id===item.id || item.enabled && !!item.problem}
+        status={item.broken?tr('Deteriorată'):!item.enabled?tr('Dezactivată'):item.running?tr('Rulează în fundal'):tr('Activată')}>
         <p>{item.description}</p>
         {!item.broken && <div className="extGrants">
           <strong>{tr('Permisiuni solicitate')}</strong>
@@ -92,13 +90,14 @@ export function Extensions({visible,sessions,open,language,choose,theme,wear}:Pr
         {item.enabled && item.problem && <div role="alert" className="extProblem">{item.problem}
           <button disabled={busy} onClick={()=>perform(()=>api.change(item.id,'restart'))}>{tr('Repornește')}</button></div>}
         {item.enabled && <Fields item={item} change={(key,value)=>void perform(()=>api.configure(item.id,key,value))}/>}
-      </article>)}
-      <ToolTemplate {...{api,busy,perform}}/>
-      <h4>{tr('Conexiuni')}{' '}<small>{sources.length}</small></h4>
-      {sources.map(item=><SourceCard key={item.id} item={item} busy={busy} open={open}
+      </Row>)}
+      </Group>
+      <Group title={tr('Conexiuni')} count={sources.length}>
+      {sources.map(item=><SourceCard key={item.id} item={item} busy={busy} open={open} fresh={added?.id===item.id}
         accounts={sessions.filter(({provider})=>provider===item.source?.provider)}
         change={action=>void perform(()=>api.change(item.id,action))}/>)}
-      <Themes items={items.filter(({kind})=>kind==='theme')} {...{api,busy,perform,theme,wear}}/>
-      <Languages items={items.filter(({kind})=>kind==='language')} {...{api,busy,perform,language,choose}}/>
+      </Group>
+      <Themes items={items.filter(({kind})=>kind==='theme')} {...{api,busy,perform,theme,wear}} fresh={added?.id}/>
+      <Languages items={items.filter(({kind})=>kind==='language')} {...{api,busy,perform,language,choose}} fresh={added?.id}/>
   </div>
 }

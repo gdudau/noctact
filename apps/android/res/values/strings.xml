@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="playing">Music is playing</string>
+  <string name="channel">Playback</string>
+  <string name="old">NOCTACT needs a newer Android System WebView. Update it from the store, then open NOCTACT again.</string>
+  <string name="late">Your Android System WebView is old. MP3 tracks can be heard up to 26 ms off the beat in SYNC and AutoMix. Update it from the store.</string>
+</resources>

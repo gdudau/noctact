@@ -5,6 +5,7 @@ import { modes, mp3Rate, mp3Rates, mp3Weight, qualities, readMp3, type Mp3 } fro
 export function Mp3Fields({mp3,change,mix}:{mp3:Mp3,change:(mp3:Mp3)=>void,mix:number}) {
   const [ready,tell] = useState(true)
   useEffect(()=>{window.deckforge?.recording.mp3().then(tell,()=>tell(false))},[])
+  const plain = window.deckforge?.recording.plain
   const mode = modes.find(({id})=>id===mp3.mode)!
   const set = (patch:Partial<Mp3>)=>change(readMp3({...mp3,...patch}))
   return <>
@@ -12,7 +13,7 @@ export function Mp3Fields({mp3,change,mix}:{mp3:Mp3,change:(mp3:Mp3)=>void,mix:n
     <label>
       <span>{tr('Mod de compresie')}<small>{tr(mode.hint)}</small></span>
       <select value={mp3.mode} onChange={e=>set({mode:e.target.value})}>
-        {modes.map(({id,name})=><option key={id} value={id}>{tr(name)}</option>)}
+        {modes.filter(({id})=>!plain || id!=='abr').map(({id,name})=><option key={id} value={id}>{tr(name)}</option>)}
       </select>
     </label>
     {mp3.mode==='vbr' ? <label>
@@ -33,10 +34,10 @@ export function Mp3Fields({mp3,change,mix}:{mp3:Mp3,change:(mp3:Mp3)=>void,mix:n
         {mp3Rates.map(rate=><option key={rate} value={rate}>{rate+' Hz'}</option>)}
       </select>
     </label>
-    <label>
+    {!plain && <label>
       <span>{tr('Joint stereo')}<small>{tr('Folosește mai bine biții când canalele seamănă. Fără el, stânga și dreapta se codează separat.')}</small></span>
       <input type="checkbox" checked={mp3.joint} onChange={e=>set({joint:e.target.checked})}/>
-    </label>
+    </label>}
     <p>{tr('Circa {size} MB pe oră, fără limită de durată.',{size:mp3Weight(mp3)})}</p>
   </>
 }

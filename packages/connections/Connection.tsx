@@ -1,6 +1,7 @@
 import { LogOut, RefreshCw, Plus, Settings2 } from 'lucide-react'
 import { connections } from './connections'
 import { Login } from './Login'
+import { onDevice } from '../sources/device'
 import type { Session } from './store'
 import type { Source } from './useCatalog'
 import { tr } from '../language/translate.mjs'
@@ -29,8 +30,8 @@ function AccountCard({session:s,several}:{session:Session,several:boolean}) {
 }
 
 // One page for each service, with all its accounts.
-export function ConnectionSettings({accounts,analyze,setAnalyze}:{
-  accounts:Session[],analyze:boolean,setAnalyze:(on:boolean)=>void
+export function ConnectionSettings({accounts,analyze,setAnalyze,survey,setSurvey}:{
+  accounts:Session[],analyze:boolean,setAnalyze:(on:boolean)=>void,survey:boolean,setSurvey:(on:boolean)=>void
 }) {
   const {provider} = accounts[0]
   const empty = accounts.some(({connected,saved})=>!connected && !saved)
@@ -40,9 +41,12 @@ export function ConnectionSettings({accounts,analyze,setAnalyze}:{
       <button disabled={empty} title={empty?tr('Completează întâi serverul neconectat'):undefined}
         onClick={()=>void connections.add(provider)}><Plus size={15}/>{tr('Adaugă alt server')}</button>
     </div>
-    <label className="choice"><input type="checkbox" checked={analyze} onChange={e=>setAnalyze(e.target.checked)}/>
+    {!onDevice() && <><label className="choice"><input type="checkbox" checked={analyze} onChange={e=>setAnalyze(e.target.checked)}/>
       {tr('Analizează forma de undă și BPM')}</label>
-    <small>{tr('Folosește FFmpeg și un flux suplimentar pentru fiecare piesă încărcată. Fără analiză, SYNC nu este disponibil.')}</small>
+    <small>{tr('Folosește FFmpeg și un flux suplimentar pentru fiecare piesă încărcată. Fără analiză, SYNC nu este disponibil.')}</small></>}
+    {!!window.deckforge?.survey && <><label className="choice"><input type="checkbox" checked={survey} onChange={e=>setSurvey(e.target.checked)}/>
+      {tr('Analizează catalogul în fundal')}</label>
+    <small>{tr('Ascultă pe rând piesele serverelor conectate, ca filtrul de tonalitate să caute în tot catalogul. Citește o mare parte din fiecare fișier prin rețea, deci un catalog mare cere multe ore. Se poate opri oricând și continuă de unde a rămas.')}</small></>}
   </div>
 }
 

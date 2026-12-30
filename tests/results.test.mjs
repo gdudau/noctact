@@ -114,3 +114,24 @@ test('rezultatul desenează butoane doar pentru piesele din bibliotecă',async()
   assert.equal(html.match(/Nu mai este/g).length,1)
   assert.ok(html.includes('Este în Sidelist') && html.includes('&lt;b&gt;'))
 })
+
+test('butoanele de încărcare arată deck-ul blocat și rămân apăsabile',async()=>{
+  const {Held,LoadButtons} = await server.ssrLoadModule('/packages/library/LoadButtons.tsx')
+  const draw = (held,track={id:'1',name:'X'})=>renderToStaticMarkup(createElement(Held.Provider,{value:held},
+    createElement(LoadButtons,{track,load() {},loaded:'A'}))).match(/<button[^>]*>/g)
+  const [a,b] = draw([false,true])
+  assert.match(a,/data-current="true" data-held="false"/)
+  assert.ok(!a.includes('aria-disabled'))
+  assert.match(b,/data-held="true" aria-disabled="true"/)
+  assert.match(b,/title="[^"]*(redă o piesă|is playing)/)
+  assert.ok(!/ disabled=/.test(b))
+  assert.ok(draw([false,false],{id:'1',name:'X',away:'offline'}).every(button=>/ disabled=/.test(button)))
+})
+
+test('un pachet arată numele, versiunea și starea, iar detaliile stau închise până la o problemă',async()=>{
+  const {Row} = await server.ssrLoadModule('/packages/extension-client/Row.tsx')
+  const draw = urgent=>renderToStaticMarkup(createElement(Row,{id:'x',name:'Set Check',version:'1.2.0',status:'Activată',on:true,urgent},'detalii'))
+  assert.match(draw(false),/<summary>.*Set Check.*v1\.2\.0.*Activată.*<\/summary>/)
+  assert.ok(!/<details[^>]* open/.test(draw(false)))
+  assert.match(draw(true),/<details[^>]* open/)
+})

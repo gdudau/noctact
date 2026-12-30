@@ -3,6 +3,7 @@ import { Copy, FileInput, FileOutput, Import, ListFilter, ListPlus, Pencil, Shar
 import type { Playlist } from '../sources/desktop'
 import type { Lists } from '../ui/Playlists'
 import type { ListFiles } from '../ui/usePlaylists'
+import { onDevice } from '../sources/device'
 import { tr } from '../language/translate.mjs'
 import { day } from '../history/plays'
 import type { Track } from '../sources/local'
@@ -29,6 +30,8 @@ export function ListMenu({at,list,step:first='menu',change,files,select,active,l
   files:ListFiles,select:(id:number)=>void,active:number,lineup:Lineup,compose:(list?:Playlist)=>void,close:()=>void
 }) {
   const [step,go] = useState<Step>(first)
+  // The files of other programs are exchanged on a computer.
+  const exchange = !onDevice()
   const apply = async(hide:()=>void,action:Parameters<Lists['change']>[0])=>{
     if (await change(action)) hide()
   }
@@ -72,8 +75,8 @@ export function ListMenu({at,list,step:first='menu',change,files,select,active,l
         <button role="menuitem" onClick={()=>go('rename')}><Pencil size={14}/><span>{tr('Redenumește…')}</span></button>
         {!list.rules && <button role="menuitem" disabled={!list.tracks.length} onClick={()=>{hide();void files.save(list.id)}}>
           <FileOutput size={14}/><span>{tr('Exportă ca M3U…')}</span></button>}
-        <button role="menuitem" disabled={!list.tracks.length} onClick={()=>go('rekordbox')}>
-          <Share size={14}/><span>{tr('Exportă pentru Rekordbox…')}</span></button>
+        {exchange && <button role="menuitem" disabled={!list.tracks.length} onClick={()=>go('rekordbox')}>
+          <Share size={14}/><span>{tr('Exportă pentru Rekordbox…')}</span></button>}
         <button role="menuitem" onClick={()=>go('delete')}><Trash2 size={14}/><span>{tr('Șterge playlistul…')}</span></button>
         <hr/>
       </>}
@@ -82,8 +85,8 @@ export function ListMenu({at,list,step:first='menu',change,files,select,active,l
         const id = await files.load()
         if (id) select(id)
       }}><FileInput size={14}/><span>{tr('Importă un playlist M3U…')}</span></button>
-      <button role="menuitem" onClick={()=>go('import')}><Import size={14}/><span>{tr('Importă din alt program…')}</span></button>
-      {!list && <button role="menuitem" disabled={!tracks.length} onClick={()=>go('rekordbox')}>
+      {exchange && <button role="menuitem" onClick={()=>go('import')}><Import size={14}/><span>{tr('Importă din alt program…')}</span></button>}
+      {exchange && !list && <button role="menuitem" disabled={!tracks.length} onClick={()=>go('rekordbox')}>
           <Share size={14}/><span>{tr('Exportă pentru Rekordbox…')}</span></button>}
       {smart}
     </>

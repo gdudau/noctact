@@ -118,6 +118,11 @@ function client({guest,source,name,fetch=globalThis.fetch,device=randomUUID(),op
     const place = session?.known.get(id)?.cover
     return place && session.pictures(place)
   }
+  // For Android, where the native side reads the sound and the pictures by itself. Never for the interface.
+  function locate(id,cover) {
+    const track = session?.known.get(id), place = cover ? track?.cover : track
+    return place && wire.place(session,place)
+  }
   // Closes local streams. The token stays valid on the server for the next start.
   function detach() {
     pending?.controller.abort()
@@ -142,7 +147,7 @@ function client({guest,source,name,fetch=globalThis.fetch,device=randomUUID(),op
     const task = scan = new AbortController()
     return lists(state,await run(state,'playlists',{account:state.marks,id:id.split('/')[1]},task.signal))
   }
-  return {login,resume,detach,list,recall,audio,cover,logout,step:step.view,answer:step.answer,
+  return {login,resume,detach,list,recall,audio,cover,locate,logout,step:step.view,answer:step.answer,
     cancel:()=>pending?.controller.abort(),
     // For the main process only. The renderer never receives the tokens.
     credentials:()=>session?.account,

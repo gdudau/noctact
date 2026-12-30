@@ -23,8 +23,8 @@ export function useHistory(engine:Engine,loaded:(Track|undefined)[],warn:(text:s
   useEffect(()=>{
     void desktop?.history().then(set).catch(failed)
     const listen = createEar((track,at)=>{
-      const {name,source,artist=null,album=null,duration=null} = track
-      const play = {key:memberId(track),source:source??null,name,artist,album,duration}
+      const {name,source,artist=null,album=null,duration=null,chosen} = track
+      const play = {key:memberId(track),source:source??null,name,artist,album,duration,chosen:chosen ? JSON.stringify(chosen) : null}
       if (desktop) desktop.played({...play,at}).then(set).catch(failed)
       // Without the desktop the history lasts as long as the page.
       else set(({plays,current})=>{

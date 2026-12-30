@@ -80,13 +80,14 @@ test('o piesă neanalizată de pe server se decodează la prima atingere, o sing
 
 test('se păstrează doar formele de undă folosite recent',async t=>{
   const {folder,file,waves} = setup(t)
-  const wave = {peaks:new Uint8Array(2),bands:new Uint8Array(6)}
+  const wave = {peaks:new Uint8Array(2),bands:new Uint8Array(6),tones:new Uint8Array(24).fill(7)}
   await waves.write(file,1,wave)
   const [old] = readdirSync(join(folder,'waves'))
   utimesSync(join(folder,'waves',old),1,1)
   await waves.write(file,2,wave)
   await waves.prune()
   assert.ok(!existsSync(join(folder,'waves',old)))
-  assert.deepEqual((await waves.read(file,2)).bands,wave.bands)
+  const {bands,tones} = await waves.read(file,2)
+  assert.deepEqual([bands,tones],[wave.bands,wave.tones])
   assert.ok(statSync(file).size)
 })

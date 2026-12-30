@@ -2,14 +2,13 @@ const {execFile} = require('node:child_process')
 const {promisify} = require('node:util')
 const run = promisify(execFile)
 const options = {encoding:'buffer',windowsHide:true,timeout:12000,maxBuffer:512*1024}
-const flags = ['-v','error','-protocol_whitelist','file','-format_whitelist',
-  'flac,wav,mp3,ogg,mov,mp4,m4a,3gp,3g2,mj2,aac,matroska,webm']
-
-const {ffmpeg,ffprobe} = require('./ffmpeg.cjs')
-const {musicTags,estimate} = require('./tempo.cjs')
-const fields = 'title,artist,album,bpm,tbpm,tempo,initialkey,initial_key,initial key,key,tkey'
+const {ffmpeg,ffprobe,guarded:flags} = require('./ffmpeg.cjs')
+const {hear} = require('./tempo.cjs')
+const {musicTags,fields:music} = require('./musicTags.cjs')
+const fields = ['title','artist','album',...music].join()
 async function probe(path,signal) {
-  const {stdout} = await run(ffprobe,[...flags,'-show_entries',
+  // Without export_all, FFprobe leaves out the tempo that iTunes writes in M4A.
+  const {stdout} = await run(ffprobe,[...flags,'-export_all','1','-show_entries',
     `format=duration:format_tags=${fields}:stream_tags=${fields}:stream_disposition=attached_pic`,
     '-of','json','-i',path],options)
   const {format={},streams=[]} = JSON.parse(stdout.toString())
@@ -31,9 +30,12 @@ async function probe(path,signal) {
   music.tagBpm = music.bpm
   music.measuredKey = null
   if ((!music.bpm || !music.musicalKey) && Number(format.duration)>=6) {
-    const heard = await estimate(path,flags,Number(format.duration),signal)
-    music.bpm ??= heard.bpm
-    if (!music.musicalKey) music.measuredKey = heard.key
+    // Without an answer the names are still useful, and the background analysis tries again.
+    const heard = await hear(path,Number(format.duration),signal).catch(()=>undefined)
+    music.bpm ??= heard?.bpm??null
+    if (!music.musicalKey) music.measuredKey = heard?.key??null
+    music.energy = heard?.energy??null
+    music.heard = !!heard
   }
   return {...music,title:tags.title||null,artist:tags.artist||null,album:tags.album||null,
     duration:Number(format.duration)||null,cover}

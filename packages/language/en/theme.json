@@ -11,7 +11,6 @@
   "Culorile mele pentru NOCTACT.": "My colours for NOCTACT.",
   "Alege unde se salvează fișierele temei": "Choose where to save the theme files",
   "Teme": "Themes",
-  "O temă conține doar culori. Ca să vezi o modificare, instalează din nou directorul ei: versiunea veche este înlocuită.": "A theme contains only colours. To see a change, install its folder again: the old version is replaced.",
   "Culori proprii: {changed} din {total}. Restul vin din tema {base}.": "Own colours: {changed} of {total}. The rest come from the {base} theme.",
   "Greu de citit: {text} pe {back}, contrast {ratio}. Minimum 4,5.": "Hard to read: {text} on {back}, contrast {ratio}. The minimum is 4.5.",
   "Alte perechi greu de citit: {count}": "Other pairs that are hard to read: {count}",

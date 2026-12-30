@@ -33,7 +33,6 @@
   "DECK {id}": "DECK {id}",
   "Playlist": "Playlist",
   "Playlist nou": "New playlist",
-  "Limbă": "Language",
   "Limba interfeței": "Interface language",
   "Se schimbă imediat, fără să oprească muzica. Alte limbi se instalează din Extensii.": "Changes at once, without stopping the music. Install other languages from Extensions.",
   "Mixaj": "Mixing",
@@ -68,6 +67,7 @@
   "{name} indisponibil sau format incompatibil. Verifică sesiunea.": "{name} is unavailable or the format is not supported. Check the session.",
   "Format incompatibil sau fișier inaccesibil": "Unsupported format or inaccessible file",
   "Nu am putut salva reperul în SQLite.": "Could not save the cue point in SQLite.",
+  "Analizez piesele · {count}": "Analyzing tracks · {count}",
   "Metadate în așteptare · {count}": "Waiting for metadata · {count}",
   "Metadate indisponibile pentru {count} de piese. Verifică FFprobe și fișierele.": {
     "one": "Metadata unavailable for {count} track. Check FFprobe and the file.",

@@ -4,6 +4,7 @@ import { chime } from '../audio/cue'
 import type { Device } from './outputs'
 import type { Outputs } from './useOutputs'
 import { tr } from '../language/translate.mjs'
+import { OutputProbe } from './OutputProbe'
 import './audio.css'
 
 function Output({title,hint,value,empty,devices,taken,choose}:{
@@ -32,9 +33,12 @@ function Output({title,hint,value,empty,devices,taken,choose}:{
   </div>
 }
 
-export function AudioSettings({outputs:o}:{outputs:Outputs}) {
+export function AudioSettings({outputs:o,open}:{outputs:Outputs,open:boolean}) {
   const {setup,devices,refresh} = o
   useEffect(()=>{void refresh()},[refresh])
+  const trial = window.deckforge?.outputs
+  // The notes stop when the window is closed.
+  if (trial) return open && <OutputProbe trial={trial}/>
   if (!devices) return <p>{tr('Caut ieșirile audio…')}</p>
   if (!devices.length) return <p>{tr('Alegerea ieșirilor este disponibilă în aplicația desktop Electron, cu cel puțin un dispozitiv audio.')}</p>
   return <div className="outputs">

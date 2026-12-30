@@ -18,7 +18,8 @@ Apasă un antet de coloană pentru ordine crescătoare, încă o dată pentru de
 - **Comenzi:** + creează un playlist. Meniul ⋯ de lângă listă și clicul dreapta pe un playlist din Explorer conțin redenumirea, ștergerea, importul și exportul M3U.
 - **Ordine:** deschide playlistul și trage rândurile. Din tastatură, Alt + săgeți mută selecția. Reordonarea cere ordinea playlistului: fără căutare, fără filtru de tonalitate și fără sortare. Butonul # revine la ea.
 - **Creare din selecție:** „Playlist și eliminare”, apoi „Playlist nou…”. Pentru o singură piesă, aceleași comenzi sunt în meniul ⋯.
-- **Import M3U sau M3U8:** creează un playlist cu numele fișierului și adaugă în bibliotecă piesele găsite pe disc. Dacă o cale nu mai există, se caută o piesă cu același nume de fișier în bibliotecă. Adresele web sunt ignorate, iar cele de rețea sunt acceptate doar pentru piese aflate deja în bibliotecă.
+- **Import M3U sau M3U8:** creează un playlist cu numele fișierului și adaugă în bibliotecă piesele găsite pe disc. Dacă o cale nu mai există, se caută o piesă cu același nume de fișier în bibliotecă. Dacă sunt mai multe, se alege cea cu directoarele cele mai asemănătoare, iar la egalitate niciuna. Adresele web sunt ignorate, iar cele de rețea sunt acceptate doar pentru piese aflate deja în bibliotecă.
+- **Între calculator și Android:** copiază piesele, apoi importă playlistul. Căile nu trebuie să fie aceleași, dar numele fișierelor da.
 - **Export M3U8:** piesele din directorul ales sau din subdirectoarele lui se scriu cu cale relativă, deci directorul se poate muta întreg. Celelalte primesc calea completă.
 - Fiecare piesă apare o singură dată într-un playlist.
 - **Adaugă în Sidelist**, din meniul playlistului, pune toate piesele la sfârșitul listei, în ordinea lor. Cele aflate deja acolo nu se repetă.

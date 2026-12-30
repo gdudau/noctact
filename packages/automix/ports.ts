@@ -27,4 +27,7 @@ export type Ports = {
   now:()=>number
 }
 export type Phase = 'off'|'paused'|'both'|'repeat'|'empty'|'loading'|'ready'|'mixing'
-export type Status = {phase:Phase,side:number,next?:string,left?:number,synced?:boolean,bars?:boolean,muted?:boolean}
+// One transition chosen in advance: the tracks by id, where the first one is when the second one starts, and from where.
+export type Plan = {to:number,id:string,from:string,start:number,entry:number,beats:number}
+// Once means that AutoMix stops after this transition.
+export type Status = {once?:boolean,phase:Phase,side:number,next?:string,left?:number,synced?:boolean,bars?:boolean,muted?:boolean}

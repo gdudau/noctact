@@ -1,0 +1,10 @@
+.sidePanel .advisor .after { margin:0 0 2px }
+.sidePanel .within { display:flex; align-items:center; gap:7px; padding:4px 0; cursor:pointer }
+.sidePanel .within input { width:auto; margin:0; accent-color:var(--mint) }
+.sidePanel .why { display:flex; flex-wrap:wrap; gap:0 9px; margin-top:2px; white-space:normal }
+.sidePanel .why span { flex:none; min-width:0 }
+.sidePanel .why [data-fits=true] { color:var(--mint) }
+.sidePanel .direction { display:flex; gap:4px; margin:4px 0 }
+.sidePanel .direction button { flex:1; min-width:0; padding:4px 5px; gap:4px; font-size:11px }
+.sidePanel .direction [aria-pressed=true] { color:var(--mint); border-color:var(--chosen-line); background:var(--chosen) }
+.sidePanel .link { display:inline; height:auto; padding:0; color:var(--mint); background:none; border:0; font:inherit; text-decoration:underline; white-space:normal }

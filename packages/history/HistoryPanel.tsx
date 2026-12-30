@@ -3,7 +3,8 @@ import { ListPlus, Plus, Trash2 } from 'lucide-react'
 import { plural, tr } from '../language/translate.mjs'
 import type { Track } from '../sources/local'
 import type { Lists } from '../ui/Playlists'
-import { asList, day, hour, sets, type Play } from './plays'
+import { Why } from '../advisor/Why'
+import { asList, day, hour, reason, sets, type Play } from './plays'
 import { Played } from './useHistory'
 import './history.css'
 
@@ -11,11 +12,13 @@ const shown = 30
 
 function Entries({items,tracks,add}:{items:Play[],tracks:Track[],add:(track:Track)=>void}) {
   return items.map(play=>{
+    const why = reason(play)
     const track = play.source ? undefined : tracks.find(item=>item.id===play.key)
     return <div className="sideItem" key={play.id}>
       <time>{hour(play.played)}</time>
       <span title={[play.name,play.artist].filter(Boolean).join(' · ')}><strong>{play.name}</strong>
-        {play.artist && <small>{play.artist}</small>}</span>
+        {play.artist && <small>{play.artist}</small>}
+        {why && <><small>{tr('Aleasă de AutoMix')}</small><Why choice={why}/></>}</span>
       {track && <button title={tr('Adaugă în Sidelist')} aria-label={tr('Adaugă {name} în Sidelist',{name:play.name})}
         onClick={()=>add(track)}><Plus size={13}/></button>}
     </div>

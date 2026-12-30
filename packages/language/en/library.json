@@ -111,5 +111,12 @@
   "Mută {name} mai jos": "Move {name} down",
   "Scoate {name} din Sidelist": "Remove {name} from the Sidelist",
   "încărcată pe {side}": "loaded on {side}",
-  "Scoate {name} din playlist": "Remove {name} from the playlist"
+  "Scoate {name} din playlist": "Remove {name} from the playlist",
+  "Adaugă muzica": "Add music",
+  "NOCTACT adaugă muzica pe care o găsește Android pe acest dispozitiv. Fișierele rămân la locul lor.": "NOCTACT adds the music that Android finds on this device. The files stay where they are.",
+  "Caut muzica de pe dispozitiv…": "Looking for music on this device…",
+  "Permite accesul la muzică din setările Android, la Aplicații -> NOCTACT -> Permisiuni.": "Allow access to music in the Android settings, under Apps -> NOCTACT -> Permissions.",
+  "Piese noi: {count} · Găsite pe dispozitiv: {total}": "New tracks: {count} · Found on this device: {total}",
+  "Android nu a găsit muzică pe acest dispozitiv.": "Android found no music on this device.",
+  "Apasă A sau B lângă o piesă": "Tap A or B next to a track"
 }

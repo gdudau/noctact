@@ -1,5 +1,7 @@
-# Manual NOCTACT · 0.40.0
+# Manual NOCTACT · 0.45.15
 
+NOCTACT este noul nume al aplicației DeckForge, din versiunea 0.36. Biblioteca, setările și conturile rămân în directorul de date `dga-deckforge`,
+deci se păstrează la actualizare. Înregistrările noi ajung în **Muzică/NOCTACT**. Cele vechi rămân în **Muzică/DeckForge**.
 Fonturile Montserrat și Source Code Pro sunt incluse, sub licența OFL ([packages/brand/fonts](../packages/brand/fonts)).
 
 Pentru biblioteca persistentă, pornește aplicația desktop cu **npm start** din DeckForge.
@@ -40,9 +42,11 @@ pentru comenzile panoului, notele de playlist și limitele sortării pe Jellyfin
 
 ## Jellyfin și Plex
 
-În Electron, conexiunile sunt extensii. Jellyfin este activ. Plex se activează din **Setări → Extensii**.
+Pe calculator, conexiunile sunt extensii. Pentru tablete, vezi [aplicația Android](#aplicația-pentru-tablete-android). Jellyfin este activ. Plex se activează din **Setări → Extensii**.
 Fiecare serviciu are pagina lui în Setări, unde **Adaugă alt server** permite mai multe conturi conectate deodată.
 Conturile rămân conectate și după repornire, iar fiecare server apare separat în **Explorer**.
+Un MP3 de pe server se descarcă întreg înainte de redare, ca să rămână pe ritm în SYNC și AutoMix. Pe o conexiune lentă, așteaptă câteva secunde până apare durata.
+Se păstrează temporar ultimele 12 piese ale fiecărui cont. Ele se șterg la deconectare și la închiderea aplicației. MP3-urile peste 64 MiB și celelalte formate vin direct de la server.
 Ghiduri: [Jellyfin](jellyfin.md), [Plex](plex.md) și [cum scrii o conexiune](../packages/extension-sdk/conexiuni.md).
 
 ## Limbi
@@ -77,13 +81,15 @@ Dacă o temă este dezinstalată, interfața revine la cea întunecată. Pașii 
 
 ## Setări
 
+Versiunea aplicației este scrisă lângă titlul ferestrei.
+
 - **Generale** salvează automat pasul crossfaderului, egalizarea volumului, protecția la încărcare din tastatură și densitatea listei.
 - **Audio** alege ieșirile pentru boxe și căști, în Electron. Trebuie să fie dispozitive diferite. **Probă** redă două note pe ieșirea aleasă.
   Dacă o ieșire se deconectează, redarea continuă: mixul trece pe ieșirea implicită, iar preascultarea așteaptă reconectarea.
   Pe Linux, fluxurile NOCTACT refuză mutarea de către alte programe, ca JamesDSP sau EasyEffects. Mixul nu mai trece deci prin efectele lor.
   Dacă le vrei pe boxe, alege la **Boxe** ieșirea acelui program, de exemplu „JamesDSP Sink”.
   Ieșirile 3–4 ale unei singure plăci audio nu pot fi alese separat.
-- **Extensii** grupează instrumentele și conexiunile, cu instalarea, permisiunile și setările lor, în Electron.
+- **Extensii** grupează instrumentele și conexiunile, cu instalarea, permisiunile și setările lor, în Electron. Fiecare pachet ocupă un rând, cu numele, versiunea și starea. Apasă rândul pentru descriere, permisiuni, setări și butoane.
 - **Tutoriale** arată cum încarci piese, faci o tranziție și atribui efecte folosind profilul activ.
 - **Controlere** permite configurarea tastaturii și a profilurilor. Selectează o tastă, alege comanda și salvează.
   Fila **Controler MIDI** leagă butoanele unui controler fizic.
@@ -103,6 +109,7 @@ Dacă o temă este dezinstalată, interfața revine la cea întunecată. Pașii 
 
 În Controlere → Mixer poți atribui și trecerea directă la fiecare capăt.
 Protecția implicită blochează încărcarea din listă, din tastatură și prin glisare peste un deck în redare.
+Cât timp deck-ul este blocat, butoanele lui de încărcare sunt estompate, cu chenar întrerupt. Dacă apeși unul, motivul apare pe deck.
 Profilurile salvate anterior primesc noile taste de transport doar unde tasta și comanda sunt libere.
 Tastele folosesc pozițiile fizice QWERTY. Tastele rezervate sunt gri.
 Mapările existente au prioritate față de noile valori implicite.
@@ -136,7 +143,7 @@ Mapările existente au prioritate față de noile valori implicite.
   automat, păstrând playlisturile și reperele. Semnul „—” indică date indisponibile.
   Key vine din etichetă. Fără ea, tonalitatea este estimată la import și refăcută din toată piesa pe deck.
   O corectezi din **⋯ → Corectează tonalitatea** sau din fila Metadate.
-  Butoanele **A** și **B** din bara bibliotecii arată doar piesele compatibile cu deck-ul. În HTML, BPM apare după analiza piesei pe deck.
+  Butoanele **A** și **B** din bara bibliotecii arată doar piesele compatibile cu deck-ul. Pe un server caută în toate piesele analizate din catalog, nu doar în cele încărcate. În HTML, BPM apare după analiza piesei pe deck.
 - Mixerul are cinci benzi pe canal, la 100 Hz, 320 Hz, 1 kHz, 3,2 kHz și 10 kHz, plus FILTER.
 - Cele patru efecte pot funcționa simultan, independent pe A și B.
 
@@ -161,10 +168,49 @@ independente de profil. Copierea bazei SQLite nu include profilurile de tastatur
 - **Mix** păstrează platanele compacte, pad-urile și mixerul complet la vedere.
 - Trage bara dintre console și listă pentru a vedea mai multe piese sau platane mai mari. Dublu clic revine la automat.
   Din tastatură, ajungi la ea cu Tab și o muți cu săgețile. **Rânduri compacte** din Setări adaugă loc în listă.
+- **Coperte:** în listă și, mai mari, în fila **Metadate**. Vin din fișier sau de pe serverul Jellyfin ori Plex.
+  Pentru piesele rămase fără copertă, pornește **Setări → Generale → Caută pe internet copertele lipsă**. Este oprită implicit.
+  NOCTACT trimite atunci către Deezer artistul, albumul și titlul pieselor fără copertă de pe ecran. Copertele găsite se păstrează pe calculator, iar o căutare fără rezultat se repetă după 30 de zile.
+- **Se descarcă…** pe deck înseamnă că piesa vine de pe server și încă nu poate fi redată.
 - Mesajele despre rezultate dispar singure după 8 secunde. Problemele rămân până le închizi cu ×.
 - **Bibliotecă** extinde lista. Poți regla tempo, schimba piesele, controla redarea și folosi crossfaderul.
 - A este turcoaz, iar B este coral. În listă, AB indică aceeași piesă încărcată pe ambele deck-uri.
 - Inelul de pe platan arată progresul piesei. Formele de undă pornesc pe rânduri separate.
+
+## Ce urmează
+
+Fila **Ce urmează**, din dreapta bibliotecii, propune cel mult zece piese pentru după cea care se aude.
+
+- Contează tempoul, la cel mult 8% distanță, inclusiv la jumătate sau dublu; apoi tonalitatea, ratingul și ce ai mai pus după aceeași piesă în seturile trecute.
+- Fiecare rând arată de ce: BPM-ul piesei și cât se schimbă, tonalitatea (✓ potrivită, ✕ diferită, ? necunoscută), stelele și alegerile trecute.
+- **Constant**, **Urcă** și **Coboară** aleg cum să se schimbe energia. Este un criteriu mai slab decât tempoul și tonalitatea.
+- Lista urmează deck-ul auzit. La mijlocul unei tranziții rămâne la piesa dinainte.
+- Nu apar piesele redate în setul curent, cele de pe deck-uri, cele din Sidelist, cele lipsă și alte versiuni ale aceleiași piese.
+- **A** și **B** încarcă piesa, iar **+** o trimite în Sidelist.
+- Cu un playlist deschis, **Doar din „…”** caută numai în el, inclusiv piesele de pe servere. Altfel se caută în piesele locale și în cele analizate de pe serverele conectate.
+- Piesele de pe servere au numele serverului lângă artist. Apar doar cele cu BPM cunoscut: ascultate pe deck sau de analiza catalogului. Lista arată câte sunt și, pe calculator, oferă butonul **Analizează catalogul în fundal**.
+- În timpul analizei, piesele noi intră în listă cel mult o dată la 15 secunde.
+- Piesele fără BPM nu pot fi comparate. Dacă nu există o potrivire bună, lista spune asta.
+
+## Sfatul de tranziție
+
+Când o piesă cântă și alta așteaptă pe celălalt deck, sub deck-uri apare un rând: peste câte măsuri să pornești piesa nouă, cât să dureze tranziția și cât se schimbă tempoul ei.
+
+- Tranziția începe odată cu ieșirea piesei care cântă. Dacă nu are o ieșire clară, se termină odată cu ea.
+- Lungimea ține cont de introul piesei noi, ca ea să intre complet la sfârșitul tranziției. Dintr-un intro mai lung se sar cel mult 32 de bătăi. O piesă pusă de tine în alt loc pornește de acolo.
+- **Fă-o** lasă AutoMix să facă doar această tranziție. Apoi deck-urile rămân ale tale, iar piesa nouă păstrează tempoul la care a intrat. Sidelist nu este folosit.
+- **Renunță** oprește oricând. Crossfaderul atins în timpul tranziției îți redă controlul. Dacă schimbi o piesă sau sari peste locul ales, tranziția se anulează.
+- Rândul apare doar când ambele piese au BPM și început de măsură, iar tempourile diferă cu cel mult 8%. Începutul de măsură se poate pune din **Grid**.
+- Nu apare când AutoMix este pornit, când piesa se repetă sau când cealaltă a trecut de jumătate.
+
+## Energia și analiza în fundal
+
+- Coloana **En.** arată cât de energică este piesa, de la 1 la 10. Este o estimare: contează cât de repede se schimbă sunetul și cât este de luminos, nu volumul. La piesele lente sau acustice poate ieși prea mare.
+- O corectezi din fila **Metadate**, la **Corectează energia**. Valoarea ta rămâne; **Automat** revine la estimare.
+- Energia se poate folosi la sortare și în playlisturile inteligente.
+- Pe calculator, bifează **Setări → Generale → Analizează muzica în fundal** ca să fie ascultată toată biblioteca. Se caută BPM-ul, tonalitatea și energia. Durează cam o oră și jumătate la 20.000 de piese când nu redai nimic și de câteva ori mai mult în timpul redării. Debifează ca să oprești; continuă de unde a rămas.
+- Fără această opțiune, energia se află doar la piesele adăugate care nu au BPM sau tonalitate în etichete. Pe Android analiza merge mereu.
+- Muzica fără ritm rămâne fără BPM. O valoare inventată de o versiune mai veche dispare la analiză sau la încărcarea pe deck. BPM-ul scris în etichetă rămâne.
 
 ## AutoMix
 
@@ -182,8 +228,35 @@ independente de profil. Copierea bazei SQLite nu include profilurile de tastatur
 - După tranziție, piesa nouă revine în 16 secunde la tempoul ei.
 - Atinge crossfaderul în timpul tranziției ca să preiei controlul. AutoMix se oprește, iar ambele piese continuă.
 - O piesă pusă de tine pe deck-ul liber are prioritate și pornește din poziția aleasă.
-- Piesele care nu pot fi redate sunt sărite. Când Sidelist se termină, AutoMix se oprește după ultima piesă.
+- Piesele care nu pot fi redate sunt sărite. Când Sidelist se termină, AutoMix se oprește după ultima piesă, dacă nu îl lași să aleagă singur.
 - AutoMix este oprit la fiecare pornire a aplicației.
+
+### AutoMix alege singur piesele
+
+Bifează **Alege singur piesele** în fila **Automatisme**. Când Sidelist se golește, AutoMix pune acolo piesa care se potrivește cel mai bine, după aceleași criterii ca „Ce urmează”.
+
+- **Alege din**: toată muzica, inclusiv piesele cu BPM cunoscut de pe serverele conectate, sau un playlist.
+- **Energia setului**: **Constant**, **Urcă** sau **Val** (urcă, apoi coboară, în grupuri de câteva piese).
+- Piesele adăugate de tine în Sidelist au prioritate. Dacă scoți piesa aleasă, AutoMix alege alta, iar cea scoasă nu mai revine până nu îl oprești și îl pornești din nou.
+- O piesă redată în setul curent nu se repetă, nici în altă versiune. Același artist nu vine de două ori la rând cât timp există altul potrivit.
+- Dacă nicio piesă nu are tempoul apropiat, o ia pe cea mai apropiată, cu o tranziție scurtă.
+- Motivul alegerii se vede sub piesă, în Sidelist și în **Istoric**, cu mențiunea „Aleasă de AutoMix”.
+- Când nu mai sunt piese neredate, apare un mesaj, iar AutoMix se oprește după piesa curentă. **Începe un set nou**, din Istoric, le face din nou disponibile.
+
+## Verificarea colecției
+
+Fila **Verificare** din dreapta bibliotecii caută probleme în fișierele de pe calculator. Apasă **Verifică biblioteca**.
+
+- Fiecare fișier este ascultat o dată, în întregime: câteva secunde pe piesă, deci ore întregi la mii de piese. Cât cântă muzica, lucrează mai rar.
+- O poți opri oricând, iar rezultatele rămân. După o repornire a aplicației, apasă **Continuă verificarea**. Piesele noi sau schimbate așteaptă o verificare nouă.
+- **Duplicate**: aceeași înregistrare, cu titlu asemănător, durată la cel mult 3 secunde și același sunet, inclusiv între MP3 și FLAC. Copiile cu titluri complet diferite nu sunt găsite.
+- **Nu pot fi citite**: fișiere goale sau deteriorate.
+- **Distorsionate**: vârfuri de sunet retezate des, de cel puțin 20 de ori pe minut.
+- **Liniște lungă**: cel puțin 5 secunde, la început, la mijloc sau la sfârșit.
+- **Posibil MP3 salvat ca FLAC sau WAV**: înaltele se opresc brusc. Este un indiciu, nu o dovadă, iar unele copii pot scăpa.
+- **A** și **B** încarcă piesa, ca să o asculți. Din **⋯** o poți elimina din bibliotecă.
+
+Este doar un raport: aplicația nu modifică și nu șterge fișiere. Piesele de pe servere nu sunt verificate, iar pe Android fila lipsește.
 
 ## Înregistrarea mixului
 
@@ -210,14 +283,14 @@ Directorul se deschide din **Setări → Audio**.
 
 ## Extensii desktop
 
-1. Deschide **Setări → Extensii**. Verifică permisiunile pentru Set Check,
+1. Deschide **Setări → Extensii**. Apasă rândul Set Check, verifică permisiunile,
    apoi apasă **Permite și activează**.
 2. Deschide fila **Extensii** din panoul din dreapta bibliotecii. Rulează **Rezumat bibliotecă** sau **Compară tempo** după detectarea BPM pe ambele deck-uri.
    Comenzile folosesc datele din momentul apăsării și lasă redarea neschimbată.
 3. Pentru a testa instalarea, alege **Instalează din director** și selectează examples/beat-clock.
    Activează Beat Clock și apasă **Calculează duratele** în fila Extensii.
 4. **Jurnal de set** notează piesele redate cel puțin 30 de secunde și le salvează ca text sau CSV. Rulează în fundal cât este activată.
-5. **Potriviri** propune piese locale în ±6% tempo și cu tonalitate compatibilă. Cele fără tonalitate apar la final.
+5. **Potriviri** caută, la cerere, piese locale în ±6% tempo și cu tonalitate compatibilă. Cele fără tonalitate apar la final. Pentru propuneri continue, cu motive, folosește fila **Ce urmează**.
    Butoanele A, B și + încarcă piesa sau o adaugă în Sidelist. Intervalul și pragul de timp se schimbă din Setări → Extensii.
 6. **Auto-Crossfader** mută crossfaderul lin spre A sau B: rapid, lent sau într-un număr de bătăi. Duratele se schimbă din
    Setări → Extensii. Orice atingere a crossfaderului oprește mișcarea. Tasta fiecărei comenzi se alege în
@@ -230,7 +303,7 @@ extensions.sqlite în directorul userData. Activează doar cod de încredere. Fi
 rulează într-un proces separat, cu datele din permisiunile ei. Butoanele din rezultate aparțin aplicației și acționează doar când le apeși.
 Mixerul se poate mișca doar ca răspuns la o comandă a ta. Cel mult trei extensii pot rula în fundal.
 Dacă una se blochează, este oprită, iar panoul oferă **Repornește**. Documentația pentru dezvoltare
-este în packages/extension-sdk/README.md. Analiza pentru categorii, limbi și conexiuni este în docs/extensii.md.
+este în packages/extension-sdk/README.md.
 
 ## Biblioteca desktop
 
@@ -284,6 +357,8 @@ butonul de alimentare. Efectele pornite sunt subliniate. Numărul din bara FX ar
 
 ## Pad-uri și filtre
 
+- **Propune Hot Cue**, butonul din dreapta modurilor, pune propuneri pe pad-urile goale: prima bătaie, intrarea completă, începutul pauzei, revenirea și începutul ieșirii. Apasă un pad ca să păstrezi propunerea, Shift + clic ca să o respingi, ✓ ca să le păstrezi pe toate. Nimic nu se salvează înainte.
+- Pe forma de undă a deck-ului, o linie arată secțiunile fără bas plin: intrarea și ieșirea în gri, pauzele în culoarea CUE. Se bazează pe bas, deci nu deosebesc strofa de refren.
 - HOT CUE oferă opt repere per piesă, comune ambelor deck-uri în sesiunea curentă.
   Prima apăsare salvează poziția, următoarea pornește redarea de acolo. Shift + clic șterge.
   Scurtăturile implicite pentru A sunt 1–8 pe rândul de sus, iar pentru B sunt Q W E R T Y U I.
@@ -321,7 +396,7 @@ Butonul **Q**, de lângă **Grilă**, este pornit implicit și este valabil pent
 Trage un director sau mai multe pe bibliotecă ori folosește butonul „Director”.
 Aplicația citește subdirectoarele în loturi și afișează progresul. La plasarea pe un deck
 se încarcă și prima piesă găsită. Folosește zona bibliotecii pentru a păstra piesele în curs.
-Lista se afișează câte 100 de piese. Căutarea include toate rezultatele.
+Lista se derulează continuu, oricât de multe piese are. Căutarea include toate rezultatele.
 Filtrarea verifică extensiile MP3, WAV, FLAC, OGG, M4A, AAC, Opus, OGA și WebM.
 Compatibilitatea codecului se confirmă la redare. În Electron, reimportul aceleiași căi actualizează intrarea existentă.
 Versiunea HTML identifică duplicatele după nume, dimensiune și data modificării.
@@ -330,6 +405,7 @@ Versiunea HTML identifică duplicatele după nume, dimensiune și data modifică
 
 - Pentru piese cu puls regulat, tempoul se estimează din atacurile formei de undă, iar grila de beat se potrivește pe toată piesa.
   Intervalul urmărit este aproximativ 60–180 BPM. Piesele cu tempo variabil primesc o singură valoare medie.
+- Grila se așază pe kick, chiar dacă între bătăi se aude un bas sau un clap mai puternic.
 - Dacă BPM-ul apare la jumătate sau dublu, apasă ×2 sau ÷2 lângă SYNC. În Electron, alegerea se salvează cu piesa locală.
   Pentru Jellyfin și versiunea HTML rămâne valabilă până la închidere.
 - Liniile albe de pe formele de undă arată grila de beat. Dacă nu cad pe bătăi, apasă **Grilă** și alege deck-ul:
@@ -339,7 +415,7 @@ Versiunea HTML identifică duplicatele după nume, dimensiune și data modifică
   - **Măsură aici:** bătaia cea mai apropiată de poziția de redare devine prima din măsură.
   - **Automat** renunță la corecții, inclusiv la ÷2 și ×2. Cu SYNC pornit, piesele se realiniază singure după o corecție.
   Corecțiile se salvează pentru piesele locale în Electron. Grila are tempo constant și măsuri de patru bătăi.
-- Linia mai lată arată prima bătaie a măsurii. Se deduce din locurile unde piesa își schimbă structura, de exemplu la break sau la drop.
+- Linia mai lată arată prima bătaie a măsurii. Se deduce din locurile unde piesa își schimbă structura, de exemplu la break sau la drop, și din locurile unde se schimbă basul și acordurile.
   Dacă indiciile nu se potrivesc, măsura rămâne nemarcată și o poți alege cu **Măsură aici**. SYNC pornit manual potrivește doar bătăile.
 - Lista afișează același BPM ca deck-ul. După analiza pe deck, valoarea măsurată o înlocuiește pe cea din etichetă.
   Dacă diferă, eticheta rămâne vizibilă în panoul Metadate. O piesă neîncărcată încă arată eticheta sau estimarea de la import.
@@ -395,7 +471,8 @@ Dependențele web sunt instalate în workspace. Pentru o copie curată rulează 
 - packages/sources gestionează importul local. packages/ui conține consola React.
 - tools conține auditul și generatorul HTML. dist este regenerat la fiecare build.
 - packages/extension-host gestionează procesele, manifestele și permisiunile. packages/extension-client descrie starea deck-urilor, trimite evenimentele și afișează setările și rezultatele. packages/extension-sdk descrie API-ul.
-- packages/recording preia mixul din motor și conține butonul REC. apps/desktop/tape.cjs conduce scrierea, iar wavFile.cjs și mp3File.cjs codează fișierul.
+- packages/recording preia mixul din motor și conține butonul REC. apps/desktop/tape.cjs creează fișierul, packages/recording/session.cjs conduce scrierea, iar wavFile.cjs și mp3File.cjs codează.
+- apps/android conține partea Java a aplicației pentru tabletă, iar packages/android leagă interfața de ea. Biblioteca este cea din apps/desktop, rulată peste SQLite din Android.
 - packages/session salvează și restaurează sesiunea. Reține doar referințe la piese, în localStorage.
 - packages/connections rulează extensiile de tip conexiune: conturi, rețea, secrete, flux audio și interfață. extensions/jellyfin și extensions/plex descriu serviciile.
 - apps/desktop/connections.cjs înregistrează sursele incluse și păstrează fiecare cont în fișierul lui.
@@ -420,6 +497,30 @@ Fără Git, acest fișier local este singura evidență a excepțiilor. Include-
 - **Wine:** instalatorul caută direct aplicația pornită, pentru că PowerShell din Wine răspunde mereu că rulează ([installer.nsh](../tools/package/installer.nsh)). Peste o versiune până la 0.34.0, pornește-l cu `WINEDLLOVERRIDES="powershell.exe=d"`. Pe Linux este preferabil pachetul nativ.
 - Instalatoarele nu sunt semnate, deci Windows afișează un avertisment SmartScreen.
 - Biblioteca și setările rămân în același director ca la pornirea din surse și nu se șterg la dezinstalare.
+
+## Aplicația pentru tablete Android
+
+- **Cerințe:** Android 11 sau mai nou, o tabletă de la circa 10 inch, ținută orizontal. Actualizează **Android System WebView** din magazin: înainte de versiunea 152, piesele MP3 se pot auzi cu până la 26 ms în afara ritmului.
+- **Instalare:** copiază APK-ul pe tabletă, deschide-l și permite instalarea din surse necunoscute.
+- **Muzica:** apasă **Adaugă muzica** și permite accesul. NOCTACT ia piesele pe care le cunoaște deja Android. Apasă din nou după ce copiezi piese noi.
+- **BPM și tonalitate:** se caută în fundal, după ce adaugi muzica, din cel mult 90 s ale fiecărei piese. În listă vezi câte au rămas. Cât timp cântă un deck, analiza merge mai încet, ca să nu încurce sunetul. Dacă închizi aplicația, continuă la pornirea următoare.
+- **Pe deck** piesa este ascultată întreagă, iar valoarea se corectează. Piesele peste 10 minute sau 64 MiB nu primesc această a doua analiză, deci nici formă de undă.
+- **Etichetele** BPM și Key scrise în fișiere se citesc ca pe calculator, din MP3, WAV, FLAC, OGG, Opus și M4A. Au prioritate față de estimare.
+  Piesele adăugate înainte de 0.45.3 le primesc singure, la prima pornire.
+- **Selecția textului** este oprită, ca o apăsare lungă să nu deschidă meniul de copiere. În câmpurile de scris rămâne pornită.
+- **Atingere:** pe ecrane tactile butoanele de pe deck-uri și din mixer sunt mai mari, iar consola este mai înaltă. Butoanele rotative răspund și în spațiul liber de lângă ele.
+- **Mai multe degete:** poți mișca două fadere deodată sau apăsa un buton cât ții platanul ori crossfaderul.
+- **Tempo** se mută doar prin tragere, ca o atingere din greșeală să nu îl schimbe. Dublu tap revine la 0%.
+- **Jellyfin și Plex** sunt în **Setări**, fiecare cu pagina lui. Pentru Plex, autentificarea se deschide în browser; după ea, revino în NOCTACT.
+- **Piesele de pe servere** se descarcă întregi, o singură dată, și sunt analizate mereu. Ultimele 12 se păstrează temporar și se șterg la deconectare. HTTP este permis doar pentru adrese din rețeaua de acasă.
+- **Certificate proprii:** un server HTTPS trebuie să aibă un certificat recunoscut de Android. Certificatele instalate de utilizator nu sunt acceptate.
+- **Controlere MIDI:** conectează-le prin USB, la nevoie cu un adaptor OTG, și leagă-le din **Setări → Controlere → Controler MIDI**, ca pe calculator. Un controler care consumă mult cere un hub cu alimentare proprie. Bluetooth MIDI nu este inclus.
+- **Playlisturi M3U:** se importă și se exportă din meniul **⋯**, ca pe calculator. Android îți arată fereastra lui de fișiere. Salvează playlistul în directorul cu muzica, ca să îl poți muta împreună cu piesele.
+- **REC** salvează în `Music/NOCTACT`, ca WAV sau MP3. Tipul se alege din **Setări → Audio**. MP3 are modurile constant și variabil, nu cere FFmpeg și folosește mereu Joint stereo. După o închidere forțată, fișierul se deschide, dar ultimele secunde se pot pierde.
+- **Probă pentru căști:** din **Setări → Audio** afli dacă dispozitivul poate reda în două locuri deodată. Fiecare ieșire redă alt număr de note. Alege ce auzi și apasă **Copiază rezultatul**. Preascultarea separată nu există încă.
+- **Lipsesc deocamdată:** ieșirea separată de căști, extensiile și schimbul cu Rekordbox, Traktor și Serato.
+
+`npm run pack:android` face APK-ul, fără Gradle. Cere `ANDROID_HOME` și Java 17 sau mai nou. La prima rulare creează cheia de semnare `~/.config/noctact/android.p12` și fișierul ei `.password`. Păstrează o copie a amândurora: fără ele nu se mai pot face actualizări. Altă cheie se alege cu `NOCTACT_KEYSTORE`.
 
 ## Copia pentru GitHub
 

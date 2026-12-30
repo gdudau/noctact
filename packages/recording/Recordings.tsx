@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FolderOpen } from 'lucide-react'
+import { onDevice } from '../sources/device'
 import { tr } from '../language/translate.mjs'
 import type { Taping } from './format'
 import { Mp3Fields } from './Mp3Fields'
@@ -15,7 +16,7 @@ export function Recordings({taping,change,mix}:{taping:Taping,change:(taping:Tap
     <h3>{tr('Înregistrări')}</h3>
     <div className="recordings">
       <span>{tr('Fișiere salvate')}<small>{tr('Butonul REC din antet salvează mixul final în Muzică/NOCTACT. Reglajele de mai jos se aplică de la următoarea înregistrare.')}</small></span>
-      <button onClick={()=>desktop.open().then(done=>warn(!done),()=>warn(true))}><FolderOpen size={15}/>{tr('Deschide directorul')}</button>
+      {!onDevice() && <button onClick={()=>desktop.open().then(done=>warn(!done),()=>warn(true))}><FolderOpen size={15}/>{tr('Deschide directorul')}</button>}
     </div>
     {failed && <p role="alert">{tr('Directorul nu a putut fi deschis.')}</p>}
     <label>

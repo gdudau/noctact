@@ -12,10 +12,14 @@ export type Track = {
   heard?:boolean|number,
   // musicalKey is the choice of the user or, without one, the automatic key.
   userKey?:string|null, autoKey?:string|null,
+  // From 1 to 10. The choice of the user or, without one, the estimate.
+  energy?:number|null, userEnergy?:number|null, autoEnergy?:number|null,
   // From 1 to 5 stars.
   rating?:number|null,
   // One bit for each label.
   tags?:number|null,
+  // Set only when AutoMix chose the track.
+  chosen?:import('../advisor/pick').Choice,
   resume?:import('../session/session').Place,
   artist?:string|null, album?:string|null, duration?:number|null, cover?:number,
   // The address of the picture that a connection offers.

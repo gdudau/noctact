@@ -5,10 +5,12 @@ import type { Upkeep } from './useUpkeep'
 import type { Press } from '../library/useMulti'
 import { Art } from '../library/Art'
 import { dragged } from '../library/dragged'
+import { LoadButtons } from '../library/LoadButtons'
 import { RowMenu } from '../library/RowMenu'
 import { memberId } from '../library/members'
 import { absence } from '../library/absence'
 import { keyTitle } from '../library/keys'
+import { energyTitle, shownEnergy } from '../library/Energy'
 import { RateCell } from '../library/Stars'
 import { Dots } from '../library/Labels'
 import { Mark } from '../history/Mark'
@@ -48,6 +50,7 @@ export function TrackRow({upkeep,enqueue,selected,picked,pick,drag,track:t,lists
     <RateCell track={t} rate={upkeep.rate}/>
     <div role="gridcell" className="tempoCell">{t.bpm?.toFixed(1)??'—'}</div>
     <div role="gridcell" className="keyCell" title={keyTitle(t)}>{t.musicalKey||'—'}</div>
+    <div role="gridcell" className="energyCell" title={energyTitle(t)}>{shownEnergy(t.energy)??'—'}</div>
     <div role="gridcell" className="length">{duration}</div>
     <div role="gridcell" className="size">{t.file.size?(t.file.size/1048576).toFixed(1)+' MB':'—'}</div>
     <div role="gridcell" className="assign">
@@ -56,9 +59,7 @@ export function TrackRow({upkeep,enqueue,selected,picked,pick,drag,track:t,lists
         onClick={()=>void change({action:'remove',id:active,tracks:[memberId(t)]})}><Minus size={14}/></button>}
       <button tabIndex={tab} title={tr('Adaugă în Sidelist')} aria-label={tr('Adaugă {name} în Sidelist',{name:t.name})} disabled={!!t.away}
         onClick={()=>{pick(t.id);enqueue(t)}}><Plus size={14}/></button>
-      {['A','B'].map((side,i)=><button key={side} tabIndex={tab} className={side.toLowerCase()}
-        data-current={sides.includes(side)} disabled={!!t.away} aria-label={tr('Încarcă {name} pe {side}',{name:t.name,side})}
-        title={tr('Încarcă pe deck {side}',{side})} onClick={()=>load(i,t)}>{side}</button>)}
+      <LoadButtons track={t} load={load} loaded={sides} tab={tab}/>
     </div>
   </div>
 }

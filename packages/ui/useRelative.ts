@@ -12,7 +12,8 @@ export function useRelative(ref:RefObject<HTMLElement|null>,options:Options) {
   latest.current = options
   const raw = useRef(options.value)
   const sent = useRef(options.value)
-  const last = useRef<{x:number,y:number}>(undefined)
+  // Each control follows its own finger, so two of them can move at the same time.
+  const last = useRef<{x:number,y:number,pointer:number}>(undefined)
   function adopt() {
     raw.current = sent.current = latest.current.value
   }
@@ -37,18 +38,18 @@ export function useRelative(ref:RefObject<HTMLElement|null>,options:Options) {
     element.addEventListener('wheel',wheel,{passive:false})
     return ()=>element.removeEventListener('wheel',wheel)
   },[ref,options.notch])
-  const release = ()=>{last.current = undefined}
+  const release = (e:PointerEvent<HTMLElement>)=>{if (last.current?.pointer===e.pointerId) last.current = undefined}
   return {
     onPointerDown(e:PointerEvent<HTMLElement>) {
-      if (e.button || !e.isPrimary) return
+      if (e.button || last.current) return
       e.currentTarget.setPointerCapture(e.pointerId)
-      last.current = {x:e.clientX,y:e.clientY}
+      last.current = {x:e.clientX,y:e.clientY,pointer:e.pointerId}
       adopt()
     },
     onPointerMove(e:PointerEvent<HTMLElement>) {
-      if (!last.current) return
+      if (last.current?.pointer!==e.pointerId) return
       const {x,y} = last.current
-      last.current = {x:e.clientX,y:e.clientY}
+      last.current = {x:e.clientX,y:e.clientY,pointer:e.pointerId}
       move(latest.current.travel(e.clientX-x,e.clientY-y),e.shiftKey)
     },
     onPointerUp:release,onPointerCancel:release,onLostPointerCapture:release

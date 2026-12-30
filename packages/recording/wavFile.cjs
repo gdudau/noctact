@@ -1,5 +1,5 @@
-const {channels,encode,header} = require('../../packages/recording/wav.cjs')
-const {resampler} = require('../../packages/recording/resample.cjs')
+const {channels,encode,header} = require('./wav.cjs')
+const {resampler} = require('./resample.cjs')
 const {fault} = require('./fault.cjs')
 
 // Sizes in a WAV header have 32 bits. The margin holds the header itself.
@@ -45,4 +45,4 @@ async function wavFile({file},mix,settings,{limit=largest}) {
     seconds:()=>sealed/frame/kind.rate
   }
 }
-module.exports = {wavFile}
+module.exports = {wavFile,put}

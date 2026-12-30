@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { bus, expose, onHold, onTurn, setLight } from './bus'
 
-export const requestMidi = ()=>typeof navigator!=='undefined' && navigator.requestMIDIAccess
-  ? ()=>navigator.requestMIDIAccess() : undefined
+export const requestMidi = ()=>globalThis.window?.deckforge?.midi ?? (typeof navigator!=='undefined' && navigator.requestMIDIAccess
+  ? ()=>navigator.requestMIDIAccess() : undefined)
 
 // Offers a value from the interface to the controllers, under the id from targets.ts.
 export function useControl(id:string,{value,min,max,step,change,touch}:{

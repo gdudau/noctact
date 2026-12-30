@@ -2,8 +2,8 @@
   "apiVersion": 2,
   "id": "dga.match",
   "name": "Potriviri",
-  "version": "1.1.0",
-  "description": "Propune piese locale apropiate ca tempo și compatibile ca tonalitate cu piesa de pe deck.",
+  "version": "1.1.1",
+  "description": "La cerere, caută în biblioteca locală piese cu tempo apropiat și tonalitate compatibilă cu piesa de pe un deck. O pornești din fila Extensii, pentru A sau B. Pentru propuneri continue, cu motive, folosește fila „Ce urmează”.",
   "main": "index.js",
   "permissions": ["decks:read", "decks:track", "library:read", "tracks:offer"],
   "settings": [
@@ -18,7 +18,7 @@
   "translations": {
     "en": {
       "Potriviri": "Matches",
-      "Propune piese locale apropiate ca tempo și compatibile ca tonalitate cu piesa de pe deck.": "Suggests local tracks with a similar tempo and a compatible key for the track on the deck.",
+      "La cerere, caută în biblioteca locală piese cu tempo apropiat și tonalitate compatibilă cu piesa de pe un deck. O pornești din fila Extensii, pentru A sau B. Pentru propuneri continue, cu motive, folosește fila „Ce urmează”.": "On request, searches the local library for tracks with a similar tempo and a compatible key to the one on a deck. Run it from the Extensions tab, for A or B. For continuous suggestions with reasons, use the Up next tab.",
       "Interval de tempo (±%)": "Tempo range (±%)",
       "Număr maxim de piese": "Maximum number of tracks",
       "Arată și piesele fără tonalitate cunoscută": "Also show tracks with no known key",

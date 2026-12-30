@@ -59,14 +59,14 @@ async function json(response,name) {
     throw Error(tr('{name} a răspuns cu HTTP {status}. Verifică adresa.',{name,status:response.status}))
   }
   try {
-    let length = 0
-    const chunks = []
+    let length = 0, text = ''
+    const decoder = new TextDecoder()
     for await (const chunk of response.body??[]) {
       length += chunk.length
       if (length>largest) throw Error()
-      chunks.push(chunk)
+      text += decoder.decode(chunk,{stream:true})
     }
-    return length ? JSON.parse(Buffer.concat(chunks).toString()) : null
+    return length ? JSON.parse(text+decoder.decode()) : null
   } catch {throw Error(tr('Răspuns {name} invalid. Verifică adresa serverului.',{name}))}
 }
 module.exports = {rule,address,approved,destination,outgoing,json}

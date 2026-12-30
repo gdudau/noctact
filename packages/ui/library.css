@@ -131,6 +131,8 @@
 .assign { justify-content:flex-end; gap:5px }
 .assign>button { width:36px; height:26px; padding:0 }
 .assign>button[data-current=true] { background:var(--accent); color:var(--on-accent); border-color:var(--accent) }
+/* The deck plays and is protected: the press only explains why nothing is loaded. */
+:is(.assign,.sideItem)>button[data-held=true]:not([data-current=true]) { opacity:.5; border-style:dashed; cursor:not-allowed }
 @media(max-width:1260px) {
   .playlists>svg { display:none }
   .bar>small { margin:0 }

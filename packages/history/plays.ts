@@ -1,8 +1,11 @@
 import { current as language, tr } from '../language/translate.mjs'
+import type { Choice } from '../advisor/pick'
 import type { Guest } from '../sources/desktop'
 
 export type Play = {id:number,part:number,played:number,key:string,source:string|null,
-  name:string,artist:string|null,album:string|null,duration:number|null}
+  name:string,artist:string|null,album:string|null,duration:number|null,
+  // Why AutoMix chose it, as JSON. Null when the person did.
+  chosen?:string|null}
 // The newest play is first. current is the set that is still going on.
 export type Log = {plays:Play[],current:number|null}
 export const silent:Log = {plays:[],current:null}
@@ -23,6 +26,14 @@ export function asList(items:Play[],known:(id:string)=>boolean) {
   const guests = kept.flatMap(({key,source,name,artist,album,duration}):Guest|[]=>
     source ? {key,source,name,artist,album,duration,bpm:null,musicalKey:null,userKey:null,rating:null,tags:null} : [])
   return {tracks:kept.map(play=>play.key),guests}
+}
+
+// A damaged reason only hides the explanation.
+export function reason({chosen}:Play):Choice|undefined {
+  try {
+    const value = chosen ? JSON.parse(chosen) : undefined
+    return value && typeof value==='object' ? value : undefined
+  } catch {return}
 }
 
 const format = (options:Intl.DateTimeFormatOptions)=>(time:number)=>new Intl.DateTimeFormat(language(),options).format(time)

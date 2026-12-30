@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import { SkipForward, Square, WandSparkles } from 'lucide-react'
 import { tr } from '../language/translate.mjs'
+import type { Playlist } from '../sources/desktop'
+import { Picker } from './Picker'
 import { lengths } from './plan'
 import type { Status } from './ports'
 import type { AutoMix } from './useAutoMix'
@@ -23,7 +25,7 @@ export function line({phase,side,left=0,synced,bars}:Status) {
   }
 }
 
-export function AutoMixPanel({driver,on,toggle,skip,beats,resize,swap,setSwap,extensions}:AutoMix&{extensions:()=>void}) {
+export function AutoMixPanel({driver,on,toggle,skip,beats,resize,swap,setSwap,picking,setPicking,lists,extensions}:AutoMix&{lists:Playlist[],extensions:()=>void}) {
   const status = useSyncExternalStore(driver.watch,driver.read)
   return <div className="automix">
     <h4>AutoMix</h4>
@@ -36,7 +38,7 @@ export function AutoMixPanel({driver,on,toggle,skip,beats,resize,swap,setSwap,ex
       </button>
     </div>
     {status.next && <strong>{status.phase==='mixing' ? tr('Intră: {name}',{name:status.next}) : tr('Urmează: {name}',{name:status.next})}</strong>}
-    <p>{line(status)}</p>
+    <p>{picking.on && status.phase==='empty' ? tr('Aleg piesa următoare…') : line(status)}</p>
     {status.muted && <p role="alert">{tr('Volumul deck-ului {id} este închis. Piesa următoare nu se va auzi.',{id:'AB'[status.side]})}</p>}
     <label>{tr('Lungimea tranziției')}
       <select value={beats} onChange={e=>resize(+e.target.value)}>
@@ -47,6 +49,7 @@ export function AutoMixPanel({driver,on,toggle,skip,beats,resize,swap,setSwap,ex
       {tr('Schimbă basul între piese')}
       <input type="checkbox" checked={swap} onChange={e=>setSwap(e.target.checked)}/>
     </label>
+    <Picker {...{picking,setPicking,lists}}/>
     <small>{tr('Ordinea vine din Sidelist. O piesă pusă de tine pe deck-ul liber are prioritate.')}</small>
     <h4>Auto-Crossfader</h4>
     <p>{tr('Auto-Crossfader este disponibil ca extensie.')}{' '}<button onClick={extensions}>{tr('Deschide Extensii')}</button></p>

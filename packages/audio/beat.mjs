@@ -1,6 +1,7 @@
 import { coarseTempo } from './tempo.mjs'
 import { fitGrid } from './grid.mjs'
 import { beats } from './bar.mjs'
+import { onKick } from './kick.mjs'
 
 function attacks(peaks) {
   const onset = new Float32Array(peaks.length)
@@ -22,7 +23,9 @@ export function fitNear(peaks, seconds, bpm) {
   return fitGrid(onset,hz,fitGrid(onset,hz,bpm,.03).bpm)
 }
 
-export function detectBeat(peaks, seconds) {
+// Bands are optional. With them the beat is the one that carries the kick.
+/** @param {ArrayLike<number>} peaks @param {number} seconds @param {ArrayLike<number>} [bands] */
+export function detectBeat(peaks, seconds, bands) {
   const hz = peaks.length/seconds
   if (!readable(hz,seconds)) return
   const onset = attacks(peaks)
@@ -31,7 +34,9 @@ export function detectBeat(peaks, seconds) {
   const smooth = onset.map((value,i)=>(3*value+2*(near(i-1)+near(i+1))+near(i-2)+near(i+2))/9)
   const bpm = coarseTempo(smooth,hz)
   // Fast tracks have few samples per beat, so the first pass may stop at the edge of its range.
-  if (bpm) return fitGrid(onset,hz,fitGrid(onset,hz,bpm).bpm)
+  if (!bpm) return
+  const beat = fitGrid(onset,hz,fitGrid(onset,hz,bpm).bpm)
+  return bands ? onKick(peaks,bands,hz,beat) : beat
 }
 
 // The stored tempo picks the octave. A value unrelated to the rhythm, such as a wrong tag, is ignored.

@@ -1,6 +1,7 @@
 import { Check, Download, Play, Plus } from 'lucide-react'
 import type { SavedFile, Shown } from '../extension-sdk'
 import type { Track } from '../sources/local'
+import { LoadButtons } from '../library/LoadButtons'
 import { tr } from '../language/translate.mjs'
 
 export type Offer = {tracks:Track[],queue:Track[],load:(side:number,track:Track)=>void,enqueue:(track:Track)=>void}
@@ -9,8 +10,7 @@ function Offered({track,queue,load,enqueue}:Omit<Offer,'tracks'>&{track?:Track})
   if (!track) return <small>{tr('Nu mai este în bibliotecă')}</small>
   const ready = queue.some(item=>item.id===track.id)
   return <>
-    {['A','B'].map((side,i)=><button key={side} className={side.toLowerCase()} title={tr('Încarcă pe {side}',{side})}
-      aria-label={tr('Încarcă „{name}” pe {side}',{name:track.name,side})} onClick={()=>load(i,track)}>{side}</button>)}
+    <LoadButtons track={track} load={load}/>
     <button disabled={ready} title={ready?tr('Este în Sidelist'):tr('Adaugă în Sidelist')}
       aria-label={ready?tr('Este în Sidelist'):tr('Adaugă „{name}” în Sidelist',{name:track.name})} onClick={()=>enqueue(track)}>
       {ready ? <Check size={13}/> : <Plus size={13}/>}</button>

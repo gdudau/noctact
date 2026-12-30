@@ -1,0 +1,71 @@
+/* Decks and mixer for fingers. The height follows --unit, so the rows grow together with the console. */
+@media(pointer:coarse) and (min-width:941px) {
+  :root { --unit:clamp(220px,32vh,296px); --tap:clamp(36px,calc(var(--unit)*.17),44px) }
+  main { min-height:780px }
+  .console { grid-template-columns:minmax(0,1fr) clamp(240px,20vw,290px) minmax(0,1fr) }
+  .deck { padding:10px; gap:8px }
+  .deckTitle { min-height:40px }
+  .deckTitle button { min-width:44px; height:40px }
+  .back button { min-width:40px; min-height:40px }
+  .deck>[role=alert] button { min-width:40px; min-height:36px }
+
+  .work { grid-template-columns:minmax(0,1fr) minmax(0,59%); grid-template-rows:var(--tap) var(--tap) minmax(0,1fr); gap:8px }
+  .performance { gap:5px }
+  .performance .octave { flex:0 0 42px }
+  .work .fxStrip button { height:100%; min-width:42px; padding:0 8px }
+  .work .fxStrip { padding:2px }
+  .work .fxStrip label { align-self:stretch; gap:6px }
+  .fxPanel button,.fxTypes button { height:34px }
+  .fxHeading button { min-width:42px }
+
+  .bank { --modes:var(--tap) }
+  .bankModes button { flex:1; height:var(--modes); padding:0 3px }
+  .bankModes .offers button { min-width:40px }
+  .pads { max-height:none }
+  .pads button { min-height:36px }
+
+  .transport { grid-template-columns:minmax(200px,1.1fr) 1fr; gap:10px }
+  fieldset button { height:46px }
+  .tempo button { width:44px; height:44px }
+  .tempo .slide { height:46px }
+
+  /* The track stays thin, but the finger finds it over the whole height of the row. */
+  :is(.fxStrip,.fxSlider,.master,.phones) input[type=range] {
+    height:36px;
+    background:linear-gradient(var(--seam),var(--seam)) center / 100% 6px no-repeat;
+    box-shadow:none;
+  }
+  /* The header is as dark as the usual track. */
+  :is(.master,.phones) input[type=range] { background-image:linear-gradient(var(--edge),var(--edge)) }
+  :is(.fxStrip,.fxSlider,.master,.phones,.tempo) input[type=range]::-webkit-slider-thumb { width:22px; height:22px }
+
+  .mixer { padding:10px; --dial:clamp(29px,calc(var(--unit)/7.3),44px) }
+  .dialRow { grid-template-columns:1fr 54px 1fr }
+  .dialRow>.a { justify-self:end }
+  .dialRow>.b { justify-self:start }
+  /* A dial answers from the free space beside it and up to the middle of its label. */
+  .dialRow:not(.gain) .knob:before { content:''; position:absolute; inset:-1px -24px -1px -44px }
+  .dialRow:not(.gain)>.b .knob:before { inset:-1px -44px -1px -24px }
+  .gain { height:42px }
+  .gain>div { display:flex; align-items:center; gap:4px }
+  .gain>.b { flex-direction:row-reverse }
+  .gain .listen { position:static; width:40px; height:40px }
+  .channel { width:60px }
+  .channel .fader::-webkit-slider-thumb { width:46px }
+  .cross { height:48px; padding-inline:0 }
+  .cross input::-webkit-slider-thumb { width:44px; height:30px }
+
+  .splitter { flex-basis:14px }
+  .splitter:before { inset:-8px 0 }
+}
+/* The line under the pads gives its place to the pads. SLIP moves beside them and only warnings are shown. */
+@media(pointer:coarse) and (min-width:941px) {
+  @container bank (max-height:190px) {
+    .underPads { position:absolute; inset:calc(var(--modes) + 6px) 0 0 auto; margin:0 }
+    .underPads button { align-self:stretch; width:44px }
+    .pads:has(+.underPads button) { margin-right:50px }
+    .hint[data-urgent=false] { display:none }
+    .hint[data-urgent=true] { position:absolute; right:0; top:0; max-width:300px; padding:6px 8px; background:var(--popup); border-radius:5px; pointer-events:none }
+    .hint[data-urgent=true]:has(+button) { right:50px }
+  }
+}

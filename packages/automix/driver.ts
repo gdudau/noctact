@@ -1,7 +1,8 @@
 import { tr } from '../language/translate.mjs'
 import { createEase } from './ease.ts'
-import { barline, barred, blend, edges, entry, middle } from './plan.ts'
-import type { Ports, Status } from './ports'
+import { barline, barred, blend, describe, edges, entry, middle } from './plan.ts'
+import { standBy } from './once.ts'
+import type { Plan, Ports, Status } from './ports'
 import { createShelf } from './shelf.ts'
 
 type Trip = {to:number,from?:number,moving:boolean,since:number}
@@ -20,9 +21,11 @@ export function createDriver(ports:Ports) {
   let current:number|undefined
   let started = false
   let hurry = false
+  let plan:Plan|undefined
 
-  function show(next:Status) {
-    const keys = ['phase','side','next','left','synced','bars','muted'] as const
+  function show(news:Status) {
+    const next = plan ? {...news,once:true} : news
+    const keys = ['once','phase','side','next','left','synced','bars','muted'] as const
     if (keys.every(key=>status[key]===next[key])) return
     status = next
     watchers.forEach(run=>run())
@@ -34,7 +37,7 @@ export function createDriver(ports:Ports) {
   function stop(reason='') {
     if (status.phase==='off') return
     const cut = trip
-    trip = undefined
+    trip = plan = undefined
     ease.stop()
     if (cut) bass.restore()
     if (cut?.moving) glide.stop()
@@ -57,22 +60,31 @@ export function createDriver(ports:Ports) {
     show({phase:'loading',side:current??0})
     tick()
   }
-  function part(index:number) {
-    const {media,beat,track} = side(index)
-    const duration = Number.isFinite(media.duration) ? media.duration : track?.duration??0
-    return {beat,rate:media.defaultPlaybackRate,duration}
+  // One transition, prepared by the person. After it the decks are theirs again.
+  function perform(next:Plan) {
+    const from = 1-next.to
+    if (status.phase!=='off' || !playing(from) || playing(next.to)) return
+    trip = undefined
+    hurry = false
+    plan = next
+    current = from
+    if (glide.read().position!==goal(from)) glide.start(goal(from),1)
+    show({phase:'loading',side:next.to})
+    tick()
   }
+  const part = (index:number)=>describe(side(index))
   function launch(to:number,from?:number) {
     const {media,track,beat,peaks} = side(to)
     if (!track) return
     const mine:Trip = trip = {to,from,moving:false,since:now()}
-    const mix = from===undefined ? undefined : blend(part(from),part(to),ports.beats())
+    const mix = from===undefined ? undefined : blend(part(from),part(to),plan?.beats??ports.beats())
     const bars = !!mix && barred(part(from!),part(to),mix.synced)
     hurry = false
     ease.stop()
     desk(to)?.reset()
     // A track placed by hand keeps the position chosen for it.
-    if (shelf.own(track) || media.currentTime<.05) media.currentTime = entry(edges(peaks,part(to).duration).start,mix?.synced ? beat : undefined)
+    if (plan) media.currentTime = plan.entry
+    else if (shelf.own(track) || media.currentTime<.05) media.currentTime = entry(edges(peaks,part(to).duration).start,mix?.synced ? beat : undefined)
     if (mix?.synced) desk(to)?.sync(bars)
     // The next track comes in without its bass, so the two never pile up.
     const swap = !!mix?.synced && ports.swaps()
@@ -101,6 +113,7 @@ export function createDriver(ports:Ports) {
     bass.restore()
     side(to).media.pause()
     if (from!==undefined && playing(from)) glide.start(goal(from),.5)
+    if (plan) stop()
   }
   function finish({to,from}:Trip) {
     trip = undefined
@@ -114,7 +127,8 @@ export function createDriver(ports:Ports) {
     shelf.spend(to)
     // SYNC held the two together during the transition. Alone, the track returns to its own tempo.
     desk(to)?.free()
-    ease.start(to)
+    if (plan) stop()
+    else ease.start(to)
   }
   function follow(mine:Trip) {
     const {media} = side(mine.to)
@@ -142,6 +156,7 @@ export function createDriver(ports:Ports) {
   function tick() {
     if (status.phase==='off') return
     if (trip) return follow(trip)
+    if (plan) return standBy(plan,{side,playing,launch,stop,show,hurry:()=>hurry,muted:index=>ports.volume(index)===0})
     const active = [0,1].filter(playing)
     const position = glide.read().position
     // What the audience heard is spent. A track tried only in the headphones is not.
@@ -167,7 +182,7 @@ export function createDriver(ports:Ports) {
       left:media.loop?undefined:Math.max(0,Math.ceil(left)),muted:ports.volume(to)===0})
   }
   return {
-    start,stop,tick,
+    start,stop,tick,perform,tempo:ease.goal,
     skip() {
       if (status.phase!=='ready' && status.phase!=='repeat') return
       hurry = true

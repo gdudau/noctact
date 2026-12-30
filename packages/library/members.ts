@@ -19,7 +19,7 @@ export type Answer = Track|'gone'|'offline'
 // A track that cannot be played now keeps its row, with what was known when it was added.
 export function visitor({key,source,musicalKey,userKey,...about}:Guest,answer:Answer|undefined):Track {
   const keys = {autoKey:musicalKey,userKey,heard:!!musicalKey}
-  if (typeof answer==='object') return withKeys({...answer,rating:about.rating,tags:about.tags,bpm:answer.bpm??about.bpm},keys)
+  if (typeof answer==='object') return withKeys({...answer,rating:about.rating,tags:about.tags,bpm:answer.bpm??about.bpm,energy:about.energy},keys)
   return withKeys({...about,id:key,noteKey:key,source,missing:true,away:answer??'busy',
     file:{size:0,arrayBuffer:()=>Promise.reject(Error('away'))}},keys)
 }

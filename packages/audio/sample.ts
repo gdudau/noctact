@@ -38,7 +38,7 @@ export function createSample(output:AudioNode,track:Track,first:Take,finish:(fai
     source?.disconnect()
     media.removeAttribute('src')
     media.load()
-    if (!track.url && url) URL.revokeObjectURL(url)
+    if (url.startsWith('blob:')) URL.revokeObjectURL(url)
     url = ''
     media = undefined
     ready = false
@@ -68,8 +68,8 @@ export function createSample(output:AudioNode,track:Track,first:Take,finish:(fai
     }
     player.preload = 'auto'
     const load = (address:string)=>{player.src = url = address}
-    if (track.url) load(track.url)
-    else forget = openFile(track.file as File,load)
+    if (track.url && !track.url.startsWith('https:')) load(track.url)
+    else forget = openFile(track.url ?? track.file as File,load)
   }
   function go() {
     if (take.start>=media!.duration) return fail()

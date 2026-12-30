@@ -13,10 +13,10 @@ import './smart.css'
 type Field = keyof typeof fields
 type Draft = {id:number,field:Field,op:string,value:string}
 const codes = Array.from({length:12},(_,i)=>[i+1+'A',i+1+'B']).flat()
-const usual:Record<Field,string> = {rating:'4',tag:'0',bpm:'120',key:'8A',duration:'5',plays:'1',played:'30',title:'',artist:'',album:'',folder:''}
+const usual:Record<Field,string> = {rating:'4',tag:'0',bpm:'120',key:'8A',duration:'5',energy:'7',plays:'1',played:'30',title:'',artist:'',album:'',folder:''}
 const worded = (field:Field)=>'has' in fields[field]
 
-const titles = ():Record<Field,string>=>({rating:tr('Rating'),tag:tr('Etichetă'),bpm:'BPM',key:tr('Tonalitate'),duration:tr('Durată (minute)'),
+const titles = ():Record<Field,string>=>({rating:tr('Rating'),tag:tr('Etichetă'),bpm:'BPM',key:tr('Tonalitate'),duration:tr('Durată (minute)'),energy:tr('Energie (1–10)'),
   plays:tr('Număr de redări'),played:tr('Ultima redare (zile)'),title:tr('Titlu'),artist:tr('Artist'),album:tr('Album'),folder:tr('Director')})
 const relations = ():Record<string,string>=>({with:tr('are'),without:tr('nu are'),min:tr('cel puțin'),max:tr('cel mult'),fits:tr('compatibilă cu'),
   within:tr('în ultimele'),before:tr('nu în ultimele'),has:tr('conține'),not:tr('nu conține')})

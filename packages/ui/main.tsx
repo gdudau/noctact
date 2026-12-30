@@ -23,6 +23,7 @@ import { savedTheme, useOptions } from './options'
 import { System } from './System'
 import { Master } from './Master'
 import { Record } from '../recording/Record'
+import { Transition } from '../advisor/Transition'
 import { Switch } from '../automix/Switch'
 import { useAutoMix } from '../automix/useAutoMix'
 import { Played, useHistory } from '../history/useHistory'
@@ -30,6 +31,11 @@ import { Tags } from '../library/useTags'
 import { usePanel } from '../library/Panel'
 import { connections, useConnections } from '../connections/connections'
 import { usePointerFocus } from '../keyboard/usePointerFocus'
+import { useAwake } from './useAwake'
+import { useListening } from './useListening'
+import { useSecondFinger } from './useSecondFinger'
+import { useHeld } from './useHeld'
+import { Held } from '../library/LoadButtons'
 import { useUnloadGuard } from './useUnloadGuard'
 import { assignSelection } from './useSelection'
 import { useWave } from './useWave'
@@ -46,6 +52,7 @@ import { memory } from '../session/memory'
 import { useDecks } from '../session/useDecks'
 import { useFinder } from '../session/useFinder'
 import { css } from './split'
+import { coarse } from './coarse'
 import { Splitter } from './Splitter'
 import { Logo } from '../brand/Logo'
 import { UndoCue } from './UndoCue'
@@ -59,12 +66,14 @@ import './deck.css'
 import './platter.css'
 import './mixer.css'
 import './visual.css'
+import './touch.css'
+import './touchDeck.css'
 
 const engine = createEngine(pitch,loop)
 const midi = createMidi(bus,requestMidi(),localStorage)
 
 function App() {
-  const {ready,say,warn,files,dismiss,upkeep,choices,ratings,tagging,tracks,add,status,busy,lists,change,remember,keepGrid} = useLibrary((index,track)=>assignSelection(index,track,blocked,load))
+  const {ready,say,warn,files,dismiss,upkeep,choices,ratings,tagging,tracks,add,status,busy,lists,change,remember,keepGrid,gather} = useLibrary((index,track)=>assignSelection(index,track,blocked,load))
   const keys = useProfiles()
   const preferences = useOptions()
   const {options} = preferences
@@ -77,6 +86,7 @@ function App() {
   connections.guard(releaseRemote)
   useEffect(()=>{void connections.start()},[])
   usePointerFocus()
+  useSecondFinger()
   useScroll()
   useEffect(()=>{
     midi.resume()
@@ -84,6 +94,8 @@ function App() {
     return ()=>window.removeEventListener('pagehide',midi.dark)
   },[])
   useUnloadGuard(engine)
+  useAwake(engine)
+  useListening(options.listen,options.survey,online)
   const [loaded, setLoaded] = useState<(Track | undefined)[]>([undefined, undefined])
 
   const desks = useRef<(Desk|undefined)[]>([]).current
@@ -109,6 +121,7 @@ function App() {
   function blocked(index:number) {
     return options.protect && !engine.channels[index].media.paused
   }
+  const held = useHeld(engine,blocked,options.protect)
   function load(index: number, track: Track) {
     engine.release(index)
     const media = engine.channels[index].media
@@ -140,14 +153,14 @@ function App() {
   const history = useHistory(engine,loaded,warn)
   const smart = useSmart(lists,tracks,history.plays)
   const panel = usePanel(online,find)
-  const automix = useAutoMix({engine,desks,loaded,waves,load,say,beats:options.mixBeats,resize:mixBeats=>preferences.change({mixBeats}),swap:options.swapBass,setSwap:swapBass=>preferences.change({swapBass})},panel.queue,panel.set)
+  const automix = useAutoMix({engine,desks,loaded,waves,load,say,beats:options.mixBeats,resize:mixBeats=>preferences.change({mixBeats}),swap:options.swapBass,setSwap:swapBass=>preferences.change({swapBass}),picking:options.picking,setPicking:picking=>preferences.change({picking})},panel.queue,panel.set)
   const each = <T,>(list:T[],i:number,value:T)=>list.map((old,n)=>n===i ? value : old)
   const tuning = (i:number)=>({scratch:options.scratch[i],setScratch:(scratch:boolean)=>preferences.change({scratch:each(options.scratch,i,scratch)}),slip:options.slip[i],setSlip:(slip:boolean)=>preferences.change({slip:each(options.slip,i,slip)}),lock:options.keyLock[i],range:options.tempoRange[i],
     setLock:(lock:boolean)=>preferences.change({keyLock:each(options.keyLock,i,lock)}),
     setRange:(range:number)=>preferences.change({tempoRange:each(options.tempoRange,i,range)})})
   const deck = (i: number) => <Deck quantize={options.quantize} coloured={options.coloured} tuning={tuning(i)} reference={waves[1-i]} wave={waves[i]} scale={factor=>scale(i,factor)} listen={()=>listen(i)} unload={()=>unload(i)} desks={desks} index={i} engine={engine}
     track={loaded[i]} add={files => drop(files,i)} />
-  const height = options.split===null ? undefined : {'--unit':css(options.split)} as CSSProperties
+  const height = options.split===null ? undefined : {'--unit':css(options.split,coarse())} as CSSProperties
   return <Keymap.Provider value={resolve(keys.profiles,active)}><Played.Provider value={history}><Tags.Provider value={tagging}><main style={height} data-compact={options.compact} className={browse?"browse":"mix"} onDragOver={e => e.preventDefault()} onDrop={e => {
     e.preventDefault()
     drop(e.dataTransfer)
@@ -173,9 +186,10 @@ function App() {
       {deck(1)}
     </div>
     <Splitter value={options.split} change={split=>preferences.change({split})}/>
-    <Library {...{automix,panel,choices,ratings}} pool={smart.source} say={say} files={files} dismiss={dismiss} upkeep={upkeep} master={engine.mix} configure={open} snapshot={snapshot} glide={engine.glide} analyze={options.analyze} covers={options.covers && !!window.deckforge} found={found} sounding={sounding}
+    <Transition {...{engine,loaded,waves,automix}}/>
+    <Held.Provider value={held}><Library {...{automix,panel,choices,ratings}} survey={options.survey ? undefined : ()=>preferences.change({survey:true})} pool={smart.source} say={say} files={files} dismiss={dismiss} upkeep={upkeep} master={engine.mix} configure={open} snapshot={snapshot} glide={engine.glide} analyze={options.analyze} covers={options.covers && !!window.deckforge} found={found} sounding={sounding}
       blocked={blocked}
-      active={active} select={select} loaded={loaded} busy={busy} status={status} lists={smart.lists} change={change} tracks={tracks} load={load} add={add}/>
+      active={active} select={select} loaded={loaded} busy={busy} status={status} lists={smart.lists} change={change} tracks={tracks} load={load} add={add} gather={gather}/></Held.Provider>
     <UndoCue/>
     {picking!==undefined && <PhonePicker outputs={outputs} index={picking} configure={()=>open('Audio')} close={()=>pick(undefined)}/>}
   </main></Tags.Provider></Played.Provider></Keymap.Provider>

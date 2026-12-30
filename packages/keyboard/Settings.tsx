@@ -13,6 +13,7 @@ import { Controllers, type Controls } from './Controllers'
 import { MidiSettings } from '../midi/MidiSettings'
 import type { Midi } from '../midi/service'
 import { tr, word } from '../language/translate.mjs'
+import { version } from '../../package.json'
 import './settings.css'
 
 type Props = Omit<Controls,'close'> & {preferences:ReturnType<typeof useOptions>,
@@ -48,7 +49,7 @@ export function Settings({profiles,save,playlist,preferences,sessions,outputs,mi
       open()
     }} aria-label={tr('Setări')}>
       <div className="settingsBar">
-        <h2>{tr('Setări')}</h2>
+        <h2>{tr('Setări')}</h2><small>NOCTACT {version}</small>
         <button aria-label={tr('Închide setările')} onClick={()=>dialog.current?.close()}><X size={18}/></button>
       </div>
       <div className="settingsBody">
@@ -58,12 +59,11 @@ export function Settings({profiles,save,playlist,preferences,sessions,outputs,mi
             <Icon size={17}/>{tr(name)}
           </button>)}
         </nav>
-        <div className="settingsPane">
-          {page!=='Extensii' && <h3>{page==='Generale'?tr('Opțiuni generale'):tr(page)}</h3>}
+        <div className="settingsPane" role="region" aria-label={tr(page)}>
           {page==='Generale' && <Preferences {...preferences}/>}
-          {page==='Audio' && <><AudioSettings outputs={outputs}/><Recordings mix={mix} taping={preferences.options.taping} change={taping=>preferences.change({taping})}/></>}
+          {page==='Audio' && <><AudioSettings outputs={outputs} open={!!section}/><Recordings mix={mix} taping={preferences.options.taping} change={taping=>preferences.change({taping})}/></>}
           {!!accounts.length && <ConnectionSettings key={page} accounts={accounts} analyze={preferences.options.analyze}
-            setAnalyze={analyze=>preferences.change({analyze})}/>}
+            setAnalyze={analyze=>preferences.change({analyze})} survey={preferences.options.survey} setSurvey={survey=>preferences.change({survey})}/>}
           {section && <div hidden={page!=='Extensii'}><Extensions visible={page==='Extensii'} sessions={sessions} open={open}
             language={preferences.options.language} choose={preferences.choose}
             theme={preferences.options.theme} wear={theme=>preferences.change({theme})}/></div>}

@@ -1,8 +1,8 @@
-import { useState, type RefObject } from 'react'
+import { useRef, useState, type RefObject } from 'react'
 import { restore, type Change, type Playlist, type Program, type Request } from '../sources/desktop'
 import type { Track } from '../sources/local'
 import type { Finding } from './useFindings'
-import { memberId } from '../library/members'
+import { memberId, members } from '../library/members'
 import { adoptCollection, handCollection } from './adoptCollection'
 import { askCheck } from './useUpkeep'
 import { plural, tr } from '../language/translate.mjs'
@@ -13,6 +13,7 @@ const amount = (n:number)=>plural(n,'o piesă','{count} piese','{count} de piese
 export function usePlaylists(catalog:RefObject<Map<string,Track>>,publish:()=>void,{say,warn}:Say) {
   const [lists,setLists] = useState<Playlist[]>([])
   const desktop = window.deckforge
+  const taught = useRef(new Map<string,string>())
   function report({action,id,name}:Change,next:Playlist[]) {
     if (action!=='add' && action!=='create') return
     const list = next.find(item=>action==='add' ? item.id===id : item.name===name?.trim())
@@ -68,12 +69,12 @@ export function usePlaylists(catalog:RefObject<Map<string,Track>>,publish:()=>vo
       else say(text)
     } catch {warn(tr('Nu am putut scrie fișierul. Verifică directorul ales.'))}
   }
-  // Connections rarely tell the tempo or the key. What the deck measures stays with the playlist.
+  // Connections rarely tell the tempo or the key. What the deck measures is kept, also for tracks outside the playlists.
   function learn(track:Track,{bpm,autoKey}:Finding) {
-    const key = memberId(track)
-    const guest = lists.flatMap(list=>list.guests).find(item=>item.key===key)
-    if (!guest || (!bpm || Math.abs((guest.bpm??0)-bpm)<.005) && (!autoKey || guest.musicalKey===autoKey)) return
-    desktop?.measure(key,{bpm,musicalKey:autoKey}).then(setLists).catch(()=>warn(tr('Nu am putut salva analiza în playlist.')))
+    const key = memberId(track), facts = [bpm?.toFixed(2),autoKey].join(' ')
+    if (!bpm && !autoKey || taught.current.get(key)===facts) return
+    taught.current.set(key,facts)
+    desktop?.measure(key,{bpm,musicalKey:autoKey},members([track]).guests[0]).then(setLists).catch(()=>warn(tr('Nu am putut salva analiza în playlist.')))
   }
   return {lists,setLists,learn,change,files:{load,save,adopt,hand:(request:Request)=>handCollection(request,{say,warn})}}
 }

@@ -13,7 +13,8 @@ import { brokenLinks, copy, gather, inside, privacy } from './github/files.mjs'
 const wanted = ['apps','docs','examples','extensions','packages','tests','tools',
   'index.html','package.json','package-lock.json','tsconfig.json','README.md','LICENSE','.gitignore']
 // Notițe de lucru. Șterge un rând ca să publici și fișierul respectiv.
-const kept = ['docs/analiza-0.12.0.md','docs/android.md','docs/audit-0.37.0.md','docs/context-deckforge.md','docs/decisions.md','docs/plan.md','docs/rezumat.md']
+const kept = ['docs/analiza-0.12.0.md','docs/android.md','docs/audit-0.37.0.md','docs/console.md','docs/context-deckforge.md',
+  'docs/decisions.md','docs/discutie_next.md','docs/extensii.md','docs/plan.md','docs/rezumat.md','docs/smart-dj.md']
 
 const root = fileURLToPath(new URL('../',import.meta.url))
 

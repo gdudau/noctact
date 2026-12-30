@@ -7,6 +7,7 @@ import { folders, type Branch } from '../sources/folders'
 import { dragged } from '../library/dragged'
 import { members } from '../library/members'
 import { below, pointed, type Opening } from '../library/ListMenu'
+import { onDevice } from '../sources/device'
 import { tr } from '../language/translate.mjs'
 import './explorer.css'
 
@@ -78,6 +79,6 @@ export function Explorer({menu,connect,change,sessions,source,tracks,lists,activ
         onClick={e=>menu({at:below(e),list})}><Ellipsis size={14}/></button>
     </div>)}
     <h2>{tr('Directoare')}</h2>
-    {nodes.size ? <Tree {...{nodes,folder,choose}}/> : <small>{tr('Importă un director')}</small>}
+    {nodes.size ? <Tree {...{nodes,folder,choose}}/> : <small>{onDevice() ? tr('Adaugă muzica') : tr('Importă un director')}</small>}
   </nav>
 }

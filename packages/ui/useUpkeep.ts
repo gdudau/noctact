@@ -5,7 +5,8 @@ import type { Track } from '../sources/local'
 import { plural, tr } from '../language/translate.mjs'
 
 export type Upkeep = {remove:(tracks:Track[])=>Promise<void>,locate:(track:Track)=>Promise<void>,
-  chooseKey:(track:Track,key:string|null)=>Promise<void>,rate:(tracks:Track[],rating:number|null)=>Promise<void>}
+  chooseKey:(track:Track,key:string|null)=>Promise<void>,rate:(tracks:Track[],rating:number|null)=>Promise<void>,
+  chooseEnergy:(track:Track,energy:number|null)=>Promise<void>}
 const pause = 10000
 
 // Asks for a new check of the files, for example after a track fails to load.

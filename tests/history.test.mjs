@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
+import { DatabaseSync } from 'node:sqlite'
 import { catalog } from '../apps/desktop/catalog.cjs'
 import { createEar, need } from '../packages/history/ear.ts'
 import { asList, marks, sets } from '../packages/history/plays.ts'
@@ -19,7 +20,7 @@ function setup(t) {
     rmSync(folder,{recursive:true,force:true})
   })
   const rows = db.insert(['a','b'].map(name=>({path:join(folder,name+'.mp3'),size:1,modified:1}))).map(row=>row.id)
-  return {db,rows,open}
+  return {db,rows,open,folder}
 }
 function listener() {
   const heard = [], tick = createEar((track,at)=>heard.push([track.id,at]))
@@ -89,6 +90,19 @@ test('istoricul rămâne după eliminarea piesei și devine playlist cu ce mai e
   assert.deepEqual(list.tracks,[a,key(1)])
   const [saved] = db.change({action:'create',name:'Set',...list})
   assert.deepEqual([saved.tracks,saved.guests[0].name],[[a,key(1)],'De pe server'])
+})
+
+test('explicația unei alegeri rămâne în istoric, iar o bibliotecă veche primește coloana',t=>{
+  const {db,rows:[a,b],open,folder} = setup(t)
+  db.played({key:a,name:'a',chosen:'{"bpm":126}'})
+  db.played({key:b,name:'b',chosen:{bpm:1}})
+  assert.deepEqual(db.history().plays.map(({chosen})=>chosen),[null,'{"bpm":126}'])
+  const raw = new DatabaseSync(join(folder,'library.sqlite'))
+  raw.exec('ALTER TABLE plays DROP COLUMN chosen')
+  raw.close()
+  const again = open()
+  t.after(()=>again.close())
+  assert.deepEqual(again.history().plays.map(({name,chosen})=>[name,chosen]),[['b',null],['a',null]])
 })
 
 test('datele greșite nu intră în istoric',t=>{

@@ -3,6 +3,7 @@ import { Check, Ellipsis, FolderSearch, ListPlus, Music4, Plus, Trash2 } from 'l
 import type { Track } from '../sources/local'
 import type { Lists } from '../ui/Playlists'
 import type { Upkeep } from '../ui/useUpkeep'
+import { onDevice } from '../sources/device'
 import { memberId, members } from './members'
 import { TagPicker } from './Labels'
 import { Stars } from './Stars'
@@ -48,7 +49,7 @@ function Items({tracks,lists,change,upkeep,loaded,anchor,close}:Props & {anchor:
       <hr/>
       {tracks.length===1 && <button role="menuitem" onClick={()=>go('key')}><Music4 size={14}/><span>{tr('Corectează tonalitatea…')}</span></button>}
       {local && <>
-      {tracks.length===1 && tracks[0].missing && <button role="menuitem" onClick={run(hide,()=>upkeep.locate(tracks[0]))}>
+      {tracks.length===1 && tracks[0].missing && !onDevice() && <button role="menuitem" onClick={run(hide,()=>upkeep.locate(tracks[0]))}>
         <FolderSearch size={14}/><span>{tr('Localizează fișierul…')}</span></button>}
       <button role="menuitem" disabled={loaded} title={loaded?tr('O piesă este încărcată pe un deck'):undefined} onClick={()=>go('remove')}>
         <Trash2 size={14}/><span>{tr('Elimină din bibliotecă…')}</span></button></>}

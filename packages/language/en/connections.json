@@ -27,6 +27,7 @@
   "Parolă": "Password",
   "Rămâi conectat pe acest dispozitiv": "Stay signed in on this device",
   "Parola nu se salvează.": "The password is not saved.",
+  "Sesiunea se păstrează criptat, cu o cheie ținută de Android.": "The session is stored encrypted, with a key kept by Android.",
   "Sesiunea se păstrează criptat, cu portofelul de parole al sistemului.": "The session is stored encrypted, with the system password wallet.",
   "Renunță": "Cancel",
   "Conectează-te": "Connect",
@@ -45,6 +46,9 @@
   "Se încarcă…": "Loading…",
   "Încearcă din nou": "Try again",
   "Încarcă mai multe piese": "Load more tracks",
-  "Filtrul de tonalitate vede doar piesele analizate dintre cele încărcate": "The key filter sees only the analysed tracks among those loaded",
-  "Sortare doar între piesele încărcate": "Sorted only among the loaded tracks"
+  "Sortare doar între piesele încărcate": "Sorted only among the loaded tracks",
+  "Potriviri din {known} piese analizate. Pe server sunt {total}.": "Matches among {known} analysed tracks. The server has {total}.",
+  "Analizează catalogul în fundal": "Analyze the catalog in the background",
+  "Ascultă pe rând piesele serverelor conectate, ca filtrul de tonalitate să caute în tot catalogul. Citește o mare parte din fiecare fișier prin rețea, deci un catalog mare cere multe ore. Se poate opri oricând și continuă de unde a rămas.": "Listens to the tracks of the connected servers one by one, so the key filter can search the whole catalog. It reads a large part of each file over the network, so a large catalog takes many hours. You can stop it at any time and it continues where it left off.",
+  "Analiza continuă în fundal.": "The analysis continues in the background."
 }

@@ -118,7 +118,7 @@ test('antetul descrie fiecare codare, iar eșantioanele au numărul cerut de bi�
   const samples = new Float32Array([1,-1,.5,-1.5])
   for (const [format,bits,tag,length] of [['pcm',16,1,44],['pcm',24,1,44],['pcm',32,1,44],['float',32,3,58],['extensible',24,0xfffe,68]]) {
     const kind = {format,bits,rate:44100}
-    const data = encode(kind,samples), head = header(kind,data.length)
+    const data = Buffer.from(encode(kind,samples)), head = Buffer.from(header(kind,data.length))
     assert.equal(head.length,length)
     assert.equal(data.length,4*bits/8)
     assert.deepEqual([head.readUInt16LE(20),head.readUInt32LE(24),head.readUInt32LE(28),head.readUInt16LE(34)],[tag,44100,44100*bits/4,bits])

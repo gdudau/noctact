@@ -13,39 +13,39 @@
 }
 .settings::backdrop { background:color-mix(in srgb,var(--screen) 85%,transparent) }
 .settingsBar {
-  height:56px;
+  height:44px;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
+  gap:10px;
+  padding:0 8px 0 16px;
   border-bottom:1px solid var(--line);
 }
-.settings h2 { font-size:19px }
+.settings h2 { font-size:16px }
+.settingsBar small { margin-right:auto; font:12px var(--digits); color:var(--dim) }
 .settingsBar button { background:transparent; border-color:transparent }
-.settingsBody { display:grid; grid-template-columns:175px minmax(0,1fr); height:calc(100% - 56px) }
-.settings nav { background:var(--side); padding:16px 10px; border-right:1px solid var(--line) }
+.settingsBody { display:grid; grid-template-columns:160px minmax(0,1fr); height:calc(100% - 44px) }
+.settings nav { background:var(--side); padding:8px; overflow:auto; border-right:1px solid var(--line) }
 .settings nav button {
   justify-content:flex-start;
-  gap:10px;
+  gap:8px;
   width:100%;
-  height:40px;
-  margin-bottom:5px;
-  font-size:14px;
+  height:32px;
+  margin-bottom:2px;
+  font-size:13px;
   background:transparent;
   border-color:transparent;
   color:var(--dim);
 }
 .settings nav svg { flex:none }
 .settings nav [aria-current=page] { background:var(--chosen); color:var(--mint) }
-.settingsPane { padding:18px 22px; overflow:auto }
-.settingsPane>h3 { margin:0 0 16px; font-size:18px }
+.settingsPane { padding:12px 18px; overflow:auto }
 .settings select {
   max-width:32vw;
   color:var(--ink);
   background:var(--field);
   border:1px solid var(--edge);
   border-radius:4px;
-  padding:7px;
+  padding:4px 6px;
 }
 .settings p { color:var(--dim); font-size:13px }
 .settings p button { display:inline-flex }
@@ -58,22 +58,23 @@
   border-radius:5px;
   padding:3px 8px;
 }
-.preferences h3 { margin:24px 0 4px; font-size:14px; color:var(--mint) }
+.preferences h3 { margin:14px 0 2px; font-size:13px; color:var(--mint) }
 .preferences label {
   justify-content:space-between;
-  padding:18px 0;
+  padding:7px 0;
   border-bottom:1px solid var(--line);
   font-weight:600;
 }
-.preferences small { display:block; font-size:13px; font-weight:400; margin-top:5px; max-width:64ch }
-.preferences input { width:20px; height:20px; accent-color:var(--mint) }
-.tutorials details,.extensions>details { border-bottom:1px solid var(--line); padding-block:14px }
+.preferences small { display:block; font-size:12px; font-weight:400; margin-top:1px; color:var(--dim); max-width:80ch }
+.preferences h3:first-child { margin-top:0 }
+.preferences input { flex:none; width:18px; height:18px; accent-color:var(--mint) }
+.tutorials details,.extensions>details { border-bottom:1px solid var(--line); padding-block:8px }
 .tutorials summary,.extensions summary { cursor:pointer; font-weight:600 }
 .tutorials summary::marker,.extensions summary::marker { color:var(--mint) }
-.tutorials li,.extensions>details li { max-width:68ch; line-height:1.9; margin-bottom:7px }
+.tutorials li,.extensions>details li { max-width:68ch; line-height:1.6; margin-bottom:3px }
 @media(max-width:1100px) {
-  .settingsBody { grid-template-columns:148px minmax(0,1fr) }
-  .settingsPane { padding:14px }
+  .settingsBody { grid-template-columns:140px minmax(0,1fr) }
+  .settingsPane { padding:10px 12px }
 }
 @media(max-width:900px) {
   .settingsBody { display:flex; flex-direction:column }

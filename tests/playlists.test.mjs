@@ -5,7 +5,9 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { catalog } from '../apps/desktop/catalog.cjs'
-import { decode, find, format, load, parse, save } from '../apps/desktop/m3u.cjs'
+import { load, save } from '../apps/desktop/m3u.cjs'
+import { decode, find, format, parse } from '../apps/desktop/m3uText.cjs'
+import { info } from '../apps/desktop/locate.cjs'
 import { arrange, span } from '../packages/library/collection.ts'
 
 function setup(t) {
@@ -85,7 +87,7 @@ test('importul acceptă variante vechi și nu contactează adrese din rețea',as
   assert.deepEqual(parse('\uFEFF#EXTM3U\r\n a.mp3 \r\n\r\nb.mp3'),['a.mp3','b.mp3'])
   const gone = {path:join(folder,'disc','offline.mp3'),size:7,modified:8}
   const {found,lost} = await find(['muzică\\a.mp3',pathToFileURL(paths[1]).href,'D:\\Muzica\\#c.mp3',gone.path,
-    'https://example.test/x.mp3','//server/share/y.mp3','lipsă.mp3'],folder,[{path:paths[2]},gone])
+    'https://example.test/x.mp3','//server/share/y.mp3','lipsă.mp3'],folder,[{path:paths[2]},gone],info)
   assert.deepEqual(found.map(item=>item.path),[paths[0],paths[1],paths[2],gone.path])
   assert.equal(lost,3)
 })

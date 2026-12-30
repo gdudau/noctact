@@ -3,6 +3,7 @@ import { connections } from '../connections/connections'
 import { Import } from './Import'
 import { Ticker } from './Ticker'
 import type { Ending } from './ending'
+import { onDevice } from '../sources/device'
 import { tr } from '../language/translate.mjs'
 
 // The sign that players use for taking the disc out.
@@ -19,7 +20,7 @@ export function DeckTitle({id,track,playing,ready,bpm,ending,add,eject,hint}:{
     <b>{id}</b>
     <div className="trackInfo">
       <Ticker strong text={track?.name ?? tr('Deck {id} liber',{id})}/>
-      <Ticker text={track ? state+(track.source?' · '+connections.name(track.source):'')+(track.artist?' · '+track.artist:'') : tr('Trage o piesă aici')}/>
+      <Ticker text={track ? state+(track.source?' · '+connections.name(track.source):'')+(track.artist?' · '+track.artist:'') : onDevice() ? tr('Apasă A sau B lângă o piesă') : tr('Trage o piesă aici')}/>
     </div>
     <div className="bpm" title={tr('Tempo estimat')}>
       {bpm ? bpm.toFixed(1) : '—'}<small>{tr('BPM')}</small>

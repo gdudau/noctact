@@ -1,0 +1,10 @@
+/* It takes its height from the list below, so the decks never move. */
+.transition { flex:none; display:flex; align-items:center; gap:10px; min-height:32px; padding:3px 4px 3px 12px; font-size:12px;
+  background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--deck-a); border-radius:6px }
+.transition[data-side=B] { border-left-color:var(--deck-b) }
+.transition>span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.transition span>*+*:before { content:'·'; margin:0 7px; color:var(--dim) }
+.transition b { color:var(--note) }
+.transition b:before { display:none }
+.transition>button { flex:none; padding:4px 12px }
+@media(pointer:coarse) { .transition { min-height:44px } .transition>button { min-height:38px } }

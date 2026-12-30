@@ -2,6 +2,7 @@ const { spawn } = require('node:child_process')
 const { tr } = require('../../packages/language/translate.mjs')
 const { createKeyFinder } = require('../../packages/audio/key.mjs')
 const { createBands } = require('../../packages/audio/bands.mjs')
+const { createTones } = require('../../packages/audio/tones.mjs')
 const { ffmpeg } = require('./ffmpeg.cjs')
 const { output } = require('./sounds.cjs')
 const { reader } = require('./samples.cjs')
@@ -26,6 +27,7 @@ function analyze(file, duration, signal, sound) {
   const local = typeof file==='string'
   const finder = createKeyFinder()
   const bands = createBands(count,12000)
+  const tones = createTones()
   let offset = 0
   let log = ''
   return new Promise((resolve, reject) => {
@@ -48,12 +50,13 @@ function analyze(file, duration, signal, sound) {
         bands.feed(sample,bin)
       }
       finder.feed(samples)
+      tones.feed(samples)
     }))
     child.on('error', reject)
     child.on('close', code => {
       if (!local) file.destroy()
       if (code || signal.aborted || !offset) reject(new Error(tr('Analiză indisponibilă')))
-      else resolve({peaks,bands:bands.result(),level:level(log),key:finder.result()})
+      else resolve({peaks,bands:bands.result(),tones:tones.result(),level:level(log),key:finder.result()})
     })
   })
 }

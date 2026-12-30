@@ -1,11 +1,13 @@
 import { useCallback, useRef, useState } from 'react'
+import { shapes, type Picking } from '../advisor/pick.ts'
 import { lengths } from '../automix/plan.ts'
 import { readTaping, usualTaping } from '../recording/format.ts'
 import { ranges, usualRange } from '../audio/range.ts'
+import { onDevice } from '../sources/device.ts'
 import { apply } from '../language/apply.mjs'
 
 export const storage = 'deckforge.options.v1'
-export const standard = {language:'en',theme:'dark',step:5,compact:false,protect:true,analyze:false,autoGain:true,restore:true,quantize:true,coloured:true,covers:false,slip:[false,false],scratch:[true,true],mixBeats:16,swapBass:true,keyLock:[true,true],tempoRange:[usualRange,usualRange],taping:usualTaping,split:null as number|null}
+export const standard = {language:'en',theme:'dark',step:5,compact:false,protect:true,analyze:false,autoGain:true,restore:true,quantize:true,coloured:true,covers:false,listen:false,survey:false,slip:[false,false],scratch:[true,true],mixBeats:16,picking:{on:false,from:0,shape:'keep'} as Picking,swapBass:true,keyLock:[true,true],tempoRange:[usualRange,usualRange],taping:usualTaping,split:null as number|null}
 export type Options = typeof standard
 export function readOptions(raw:string|null):Options {
   try {
@@ -18,15 +20,20 @@ export function readOptions(raw:string|null):Options {
       step:[1,2,5,10,20].includes(data.step)?data.step:standard.step,
       compact:data.compact===true,
       protect:data.protect!==false,
-      analyze:data.analyze===true,
+      // A tablet downloads a track once, whole, so its analysis costs nothing more.
+      analyze:onDevice() || data.analyze===true,
       autoGain:data.autoGain!==false,
       restore:data.restore!==false,
       quantize:data.quantize!==false,
       coloured:data.coloured!==false,
       covers:data.covers===true,
+      listen:data.listen===true,
+      survey:data.survey===true,
       scratch:[0,1].map(i=>data.scratch?.[i]!==false),
       slip:[0,1].map(i=>data.slip?.[i]===true),
       mixBeats:lengths.includes(data.mixBeats)?data.mixBeats:standard.mixBeats,
+      picking:{on:data.picking?.on===true,from:Number.isSafeInteger(data.picking?.from) && data.picking.from>0 ? data.picking.from : 0,
+        shape:shapes.includes(data.picking?.shape) ? data.picking.shape : 'keep'},
       swapBass:data.swapBass!==false,
       keyLock:[0,1].map(i=>data.keyLock?.[i]!==false),
       tempoRange:[0,1].map(i=>ranges.includes(data.tempoRange?.[i])?data.tempoRange[i]:usualRange),
@@ -34,7 +41,7 @@ export function readOptions(raw:string|null):Options {
       taping:readTaping(data.taping??{wav:data.wav}),
       split:Number.isFinite(data.split)?data.split:null
     }
-  } catch { return standard }
+  } catch { return {...standard,analyze:onDevice()} }
 }
 // Read before the first render, so the window does not open in another theme.
 export function savedTheme() {

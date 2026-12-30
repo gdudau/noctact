@@ -1,4 +1,4 @@
-.bank { grid-area:pads; position:relative; min-width:0; display:flex; flex-direction:column }
+.bank { container:bank/size; grid-area:pads; position:relative; min-width:0; display:flex; flex-direction:column }
 .bankModes { display:flex; gap:6px; margin-bottom:6px }
 .bankModes button { white-space:nowrap }
 .bankModes button {
@@ -29,6 +29,10 @@
   box-shadow:inset 0 2px 3px #ffffff50,0 2px 4px color-mix(in srgb,var(--shadow) var(--depth),transparent);
 }
 .pads button:hover:enabled { border-color:var(--focus) }
+.pads button[data-offer] { border:1px dashed var(--pad); background:var(--well) }
+.pads button[data-offer] small { min-width:0; overflow:hidden; text-overflow:ellipsis; font-family:var(--text) }
+.offers { display:flex; gap:4px; margin-left:auto }
+.bankModes .offers button { flex:none; min-width:26px; padding:3px 5px; justify-content:center }
 .underPads { display:flex; align-items:center; gap:6px; margin-top:5px }
 .hint { flex:1; min-width:0 }
 .underPads button { flex:none; padding:2px 6px; font:bold 11px var(--digits); color:var(--dim) }
@@ -42,6 +46,10 @@
   border-inline:1px solid var(--cue);
   pointer-events:none;
 }
+/* The rests, the beginning and the end. The full parts stay clear. */
+.overview .part { position:absolute; bottom:0; height:4px; background:var(--dim); border-left:1px solid var(--ink); pointer-events:none }
+.overview .part[data-kind=full] { background:none }
+.overview .part[data-kind=pause] { background:var(--cue) }
 .overview .pin {
   position:absolute;
   top:0;
@@ -67,6 +75,15 @@
   .pads { gap:4px }
   .pads button { font-size:12px }
   .pads button :is(small,kbd) { font-size:10px }
+}
+/* On a short deck the line under the pads would cover the transport. SLIP moves beside them and only warnings are shown. */
+@container bank (max-height:105px) {
+  .underPads { position:absolute; inset:31px 0 0 auto; margin:0 }
+  .underPads button { align-self:stretch; width:40px }
+  .pads:has(+.underPads button) { margin-right:46px }
+  .hint[data-urgent=false] { display:none }
+  .hint[data-urgent=true] { position:absolute; right:0; top:0; max-width:300px; padding:6px 8px; background:var(--popup); border-radius:5px; pointer-events:none }
+  .hint[data-urgent=true]:has(+button) { right:46px }
 }
 .undoCue {
   position:fixed; z-index:5; bottom:60px; left:50%; transform:translateX(-50%);

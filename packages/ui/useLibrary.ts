@@ -9,6 +9,7 @@ import { useNotice } from './useNotice'
 import { useKeyChoice } from './useKeyChoice'
 import { useTags } from '../library/useTags'
 import { useRating } from './useRating'
+import { useEnergy } from './useEnergy'
 import { withKeys } from '../library/keys'
 import { useUpkeep } from './useUpkeep'
 import { markers } from '../sources/markers.mjs'
@@ -30,16 +31,18 @@ export function useLibrary(load:(index:number,track:Track)=>string) {
   const {check,...upkeep} = useUpkeep(catalog,publish,setLists,{say,warn})
   const {choices,chooseKey} = useKeyChoice(catalog,publish,{lists,setLists,warn})
   const {tagging,setNames} = useTags(catalog,publish,{lists,setLists,warn})
+  const chooseEnergy = useEnergy(catalog,publish,warn)
   const {ratings,rate} = useRating(catalog,publish,{lists,setLists,warn})
   useEffect(()=>{
     if (!desktop) return
     const cueError = ()=>warn(tr('Nu am putut salva reperul în SQLite.'))
     window.addEventListener('cue-error',cueError)
-    const remove = desktop.onUpdates(({rows,remaining,failures})=>{
+    const remove = desktop.onUpdates(({rows,remaining,failures,listening})=>{
       for (const row of rows) catalog.current.set(row.id,{...restore(row),missing:catalog.current.get(row.id)?.missing})
       publish()
       settleNotice(!remaining)
-      report(remaining ? tr('Metadate în așteptare · {count}',{count:remaining}) :
+      report(remaining ? listening ? tr('Analizez piesele · {count}',{count:remaining}) :
+        tr('Metadate în așteptare · {count}',{count:remaining}) :
         failures ? plural(failures,'Metadate indisponibile pentru o piesă. Verifică FFprobe și fișierul.',
           'Metadate indisponibile pentru {count} piese. Verifică FFprobe și fișierele.',
           'Metadate indisponibile pentru {count} de piese. Verifică FFprobe și fișierele.') : '')
@@ -93,14 +96,33 @@ export function useLibrary(load:(index:number,track:Track)=>string) {
       warn(tr('Import eșuat. Verifică accesul la director.'))
     }).finally(()=>setBusy(false))
   }
-  function remember(track:Track|undefined,{bpm,autoKey}:Finding) {
+  // On a tablet Android already knows where the music is.
+  const gather = desktop?.scan && (()=>{
+    queue.current = queue.current.then(async()=>{
+      setBusy(true)
+      warn(tr('Caut muzica de pe dispozitiv…'))
+      const rows = await desktop.scan!()
+      if (!rows) return warn(tr('Permite accesul la muzică din setările Android, la Aplicații -> NOCTACT -> Permisiuni.'))
+      const before = catalog.current.size
+      for (const row of rows) catalog.current.set(row.id,restore(row))
+      publish()
+      say(rows.length ? tr('Piese noi: {count} · Găsite pe dispozitiv: {total}',{count:catalog.current.size-before,total:rows.length}) :
+        tr('Android nu a găsit muzică pe acest dispozitiv.'))
+    }).catch(()=>warn(tr('Import eșuat. Verifică accesul la director.'))).finally(()=>setBusy(false))
+  })
+  function remember(track:Track|undefined,{bpm,autoKey,beatless}:Finding) {
     if (!track) return
     if (track.source) return learn(track,{bpm,autoKey})
     keepKey(track,autoKey)
-    if (!bpm) return
     const item = catalog.current.get(track.id)
+    // An older estimate may have invented a tempo for music without a beat.
+    if (beatless && item?.bpm && !item.userBpm && !item.tagBpm) return saveTempo(item,null)
+    if (!bpm) return
     if (!item || Math.abs((item.bpm??0)-bpm)<.005) return
     if (item.userBpm) return keepGrid(track,{bpm,offset:item.userOffset??undefined,bar:item.userBar??undefined})
+    saveTempo(item,bpm)
+  }
+  function saveTempo(item:Track,bpm:number|null) {
     catalog.current.set(item.id,{...item,bpm})
     publish()
     desktop?.tempo(item.id,bpm).catch(()=>warn(tr('Nu am putut salva BPM-ul în SQLite.')))
@@ -130,5 +152,5 @@ export function useLibrary(load:(index:number,track:Track)=>string) {
     clear()
     if (settled) report('')
   }
-  return {ready,say,warn,files,dismiss,choices,ratings,tagging,upkeep:{...upkeep,chooseKey,rate},tracks,add,remember,keepGrid,status:[text,indexing].filter(Boolean).join(' · '),busy,lists,change}
+  return {gather,ready,say,warn,files,dismiss,choices,ratings,tagging,upkeep:{...upkeep,chooseKey,rate,chooseEnergy},tracks,add,remember,keepGrid,status:[text,indexing].filter(Boolean).join(' · '),busy,lists,change}
 }

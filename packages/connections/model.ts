@@ -1,5 +1,6 @@
 import type { Order } from '../library/order'
 import type { Track } from '../sources/local'
+import { remoteAddress } from '../sources/device.ts'
 import { tr } from '../language/translate.mjs'
 
 export type LoginForm = {server:'required'|'optional'|'none',user:boolean,password:boolean}
@@ -30,8 +31,8 @@ export function catalog(api:Bridge,id:string) {
 }
 
 export function asTrack(source:string,{id,size,art,...fields}:Item,analyze:boolean):Track {
-  return {...fields,id:source+':'+id,url:'deckmedia://'+source+'/'+id,source,analyze,
-    ...(art && {art:'deckmedia://'+source+'/cover/'+id}),
+  return {...fields,id:source+':'+id,url:remoteAddress(source,id),source,analyze,
+    ...(art && {art:remoteAddress(source,'cover/'+id)}),
     file:{size,async arrayBuffer(){throw Error(tr('Disponibil doar pentru fișiere locale.'))}}}
 }
 

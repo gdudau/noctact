@@ -3,10 +3,12 @@ import { Headings, SortMenu } from '../library/Headings'
 import { Panel, type PanelState } from '../library/Panel'
 import { ListMenu, type Opening } from '../library/ListMenu'
 import { serverOrder, type Order } from '../library/order'
+import { usePicker } from '../advisor/usePicker'
 import type { AutoMix } from '../automix/useAutoMix'
 import { More, Navigation } from '../connections/Connection'
 import { useConnections } from '../connections/connections'
 import { useCatalog } from '../connections/useCatalog'
+import { coverage, useDistant, useFitting } from '../connections/useDistant'
 import type { Glide } from '../audio/glide'
 import type { State } from '../extension-sdk'
 import { useSelection } from './useSelection'
@@ -40,15 +42,15 @@ import type { Choices } from './useKeyChoice'
 import { tr } from '../language/translate.mjs'
 import './library.css'
 
-export function Library({automix,panel,choices,ratings,pool,say,files,dismiss,upkeep,master,configure,snapshot,glide,analyze,covers,found,sounding,blocked,tracks, active, select, load, add, lists, change, loaded, busy, status}: ImportProps & Lists & {
-  automix:AutoMix,panel:PanelState,choices:Choices,ratings:Ratings,pool:Pool,say:(text:string)=>void,files:ListFiles,dismiss?:()=>void,upkeep:Upkeep,master:GainNode,configure:(page:string)=>void,snapshot:()=>State,glide:Glide,analyze:boolean,covers:boolean,found:Finding[],sounding:(string|null|undefined)[],
+export function Library({survey,automix,panel,choices,ratings,pool,say,files,dismiss,upkeep,master,configure,snapshot,glide,analyze,covers,found,sounding,blocked,tracks, active, select, load, add, lists, change, loaded, busy, status, gather}: ImportProps & Lists & {
+  gather?:()=>void, survey?:()=>void, automix:AutoMix,panel:PanelState,choices:Choices,ratings:Ratings,pool:Pool,say:(text:string)=>void,files:ListFiles,dismiss?:()=>void,upkeep:Upkeep,master:GainNode,configure:(page:string)=>void,snapshot:()=>State,glide:Glide,analyze:boolean,covers:boolean,found:Finding[],sounding:(string|null|undefined)[],
   blocked:(index:number)=>boolean,
   active:number,select:(id:number)=>void,
   loaded:(Track|undefined)[],busy:boolean,status:string,
   tracks: Track[], load: (index: number, track: Track) => void
 }) {
   const [filter, setFilter] = useState('')
-  const pickFolder = ()=>folderPicker.current?.click()
+  const pickFolder = gather ?? (()=>folderPicker.current?.click())
   const folderPicker = useRef<HTMLInputElement>(null)
   const [folder,setFolder] = useState('')
   const [expanded,expand] = useState(true)
@@ -63,6 +65,7 @@ export function Library({automix,panel,choices,ratings,pool,say,files,dismiss,up
   const server = serverOrder(order,fields)
   const source = useCatalog(session,analyze,remote,filter,server)
   const [menu,open] = useState<Opening>()
+  usePicker({automix,panel,tracks,lists,sessions,guests:pool.guests,analyze,choices,ratings,loaded,found,sounding,say})
   const lineup = useLineup({tracks,sessions,analyze,panel,automix,say})
   const [side,pair] = useState<number|null>(null)
   const match = side===null ? undefined : sounding[side]
@@ -95,8 +98,10 @@ export function Library({automix,panel,choices,ratings,pool,say,files,dismiss,up
   // The members of a smart playlist come from its rules, so they cannot be moved or taken out.
   const own = selected?.rules ? undefined : selected
   const [composed,compose] = useState<{list?:Playlist}>()
-  const {whole,visible} = useShown({tracks,remote:remote?source.tracks:undefined,list:selected,folder,lost,filter,match,
-    order:remote && server ? null : order,sessions,analyze,choices,ratings})
+  const distant = useDistant(remote ? session?.scope : '',side)
+  const fitting = useFitting(distant,remote ? match : undefined,choices)
+  const {whole,visible} = useShown({tracks,distant,remote:remote && !fitting ? source.tracks : undefined,list:fitting??selected,folder,lost,filter,match,
+    order:remote && server && !fitting ? null : order,sessions,analyze,choices,ratings})
   const selection = useSelection(visible,load,blocked)
   const {listRef,notice} = selection
   const multi = useMulti(visible,selection.id,selection.select)
@@ -105,9 +110,10 @@ export function Library({automix,panel,choices,ratings,pool,say,files,dismiss,up
   const reorder = useReorder({list:own,free:!order && !filter && !match,moving:chosen,change,say})
   const drag = (track:Track)=>dragged.start(multi.ids.has(track.id) ? multi.many : [track])
   // A filter or an order made here would ask for page after page without filling the screen.
-  const partial = remote && (!!match || !!order && !server)
+  const partial = !!fitting || remote && !!order && !server
+  // What the app has to say, such as why AutoMix stops, is shown over a server too.
   const info = notice || (remote ?
-    source.busy && !source.tracks.length?tr('Caut în {name}…',{name:session?.name}):source.error || (match?tr('Filtrul de tonalitate vede doar piesele analizate dintre cele încărcate'):order && !server?tr('Sortare doar între piesele încărcate'):'') : status)
+    source.busy && !source.tracks.length?tr('Caut în {name}…',{name:session?.name}):source.error || status || (fitting?coverage(distant,source.total):order && !server?tr('Sortare doar între piesele încărcate'):'') : status)
   return <Online.Provider value={covers}><section className="library">
     <div className="bar">
       <button aria-pressed={expanded} onClick={()=>expand(!expanded)}><LibraryBig size={16}/> Explorer</button>
@@ -135,7 +141,7 @@ export function Library({automix,panel,choices,ratings,pool,say,files,dismiss,up
           if (e.target.files?.length) add(e.target.files)
           e.target.value = ''
         }}/>
-      <button className="folder" onClick={pickFolder}>{tr('Director')}</button>
+      <button className="folder" onClick={pickFolder}>{gather ? tr('Adaugă muzica') : tr('Director')}</button>
       <Import add={add}/>
       </>}
       <Harmony side={side} choose={next=>{selection.select('');pair(next)}} keys={sounding}/>
@@ -144,6 +150,7 @@ export function Library({automix,panel,choices,ratings,pool,say,files,dismiss,up
         onClick={()=>panel.expand(!panel.open)}><PanelRight size={16}/></button>
     </div>
     {info && <div className="importStatus" role="status">{(remote?source.busy && !source.tracks.length:busy) && <progress/>}<span>{info}</span>
+      {fitting && survey && window.deckforge?.survey && <button onClick={survey}>{tr('Analizează catalogul în fundal')}</button>}
       {info===status && dismiss && <button title={tr('Închide mesajul')} aria-label={tr('Închide mesajul')} onClick={dismiss}><X size={13}/></button>}
     </div>}
     <div className="catalog">
@@ -154,7 +161,7 @@ export function Library({automix,panel,choices,ratings,pool,say,files,dismiss,up
       }} {...{tracks,lists,active,folder}} select={navigate} choose={path=>navigate(0,path)}/>}
       {!visible.length && <Empty source={remote?source:undefined} filter={filter} playlist={!!selected} smart={!!selected?.rules} deck={match ? 'AB'[side!] : undefined}
         start={tracks.length ? undefined : {folder:pickFolder,add,guide:()=>configure('Tutoriale')}}/>}
-      <div ref={listRef} className="list" tabIndex={0} role="grid" aria-label={tr('Piese')} aria-multiselectable aria-rowcount={remote && !source.done ? -1 : visible.length+1}
+      <div ref={listRef} className="list" tabIndex={0} role="grid" aria-label={tr('Piese')} aria-multiselectable aria-rowcount={remote && !fitting && !source.done ? -1 : visible.length+1}
         aria-activedescendant={current && rowId(current.id)} {...reorder.handlers}
         onKeyDown={e=>{
           if (e.target!==e.currentTarget) return
@@ -164,9 +171,9 @@ export function Library({automix,panel,choices,ratings,pool,say,files,dismiss,up
         {!!visible.length && <Headings order={order} change={changeOrder} hint={selection.hint} remote={remote?fields:undefined}/>}
         <Rows list={listRef} tracks={visible} near={remote && !partial && !source.error ? source.more : undefined} draw={(track,i)=><TrackRow key={track.id} index={i+2} number={i+1} selected={track.id===selection.id} picked={multi.ids.has(track.id)} pick={multi.pick} drag={drag}
           enqueue={panel.add} lists={lists} active={own?.id??0} {...{track,change,loaded,upkeep}} load={selection.place}/>}/>
-        {remote && !!visible.length && !source.done && <div role="row"><div role="gridcell" className="further"><More source={source}/></div></div>}
+        {remote && !fitting && !!visible.length && !source.done && <div role="row"><div role="gridcell" className="further"><More source={source}/></div></div>}
       </div>
-      <Panel {...{change,upkeep,automix,panel,master,lists,tracks,snapshot,configure,glide,say}} load={selection.place} playlist={selected} track={current} visit={navigate}/>
+      <Panel {...{change,upkeep,automix,panel,master,lists,tracks,snapshot,configure,glide,say}} stage={{loaded,found,sounding,members:whole,sessions,guests:pool.guests,analyze,choices,ratings,survey}} load={selection.place} playlist={selected} track={current} visit={navigate}/>
     </div>
     {menu && <ListMenu key={menu.at.left+' '+menu.at.top+menu.step} {...{...menu,lists,tracks,change,files,active,lineup}} compose={list=>compose({list})} select={navigate}
       close={()=>open(old=>old===menu ? undefined : old)}/>}

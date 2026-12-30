@@ -24,7 +24,7 @@ export function useScratch(index:number,track:Track|undefined,duration:number,ou
     let decoded:Promise<Piece>|undefined
     return createPlatterSound(async from=>{
       if (!track) return
-      if (!desktop) return decoded ??= whole(track.file,duration)
+      if (!desktop?.sound) return decoded ??= whole(track.file,duration)
       const bytes = await desktop.sound(index,track.id,from)
       return bytes ? {from,rate:desktopRate,data:new Int16Array(bytes.slice().buffer)} : undefined
     })

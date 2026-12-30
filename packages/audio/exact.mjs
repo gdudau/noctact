@@ -64,10 +64,28 @@ export async function exactBlob(file) {
   return found && new Blob([found.head,file.slice(found.start,found.end)],{type:'audio/mp4'})
 }
 
+// On Android the player cannot jump inside a file that the application serves, so the file is read whole first.
+async function fetched(address,signal) {
+  const response = await fetch(address,{signal})
+  if (!response.ok) throw Error(response.status)
+  const file = await response.blob()
+  // The type of a track from a server is not known before it was read.
+  return (/mpeg|octet-stream/.test(file.type) && await exactBlob(file)) || file
+}
+
 // Gives the player an address for a chosen file. Only an MP3 file has to be read first, for a few milliseconds.
 export function openFile(file,use) {
   let wanted = true
   const give = blob=>{if (wanted) use(URL.createObjectURL(blob))}
+  if (typeof file==='string') {
+    const job = new AbortController()
+    // The player reports a missing file by itself.
+    fetched(file,job.signal).then(give,()=>{if (wanted) use(file)})
+    return ()=>{
+      wanted = false
+      job.abort()
+    }
+  }
   if (/\.mp3$/i.test(file.name??'')) void exactBlob(file).then(blob=>give(blob??file))
   else give(file)
   return ()=>{wanted = false}

@@ -5,10 +5,14 @@ const methods = ['GET','POST','DELETE']
 
 // Performs the requests that a connection describes. Only this module sees both the address and the secrets.
 function transport({fetch,name,hosts,expired}) {
+  // The real address and headers of a request.
+  function place(state,request) {
+    return {url:destination(request,state.base,hosts),
+      headers:state.secrets.reveal(outgoing(request.headers),request.path!==undefined)}
+  }
   async function send(state,request,signal,extra={}) {
     const home = request.path!==undefined
-    const url = destination(request,state.base,hosts)
-    const headers = state.secrets.reveal(outgoing(request.headers),home)
+    const {url,headers} = place(state,request)
     const {method='GET',json:body} = request
     if (!methods.includes(method)) throw rule(tr('Conexiunea a cerut o metodă nepermisă.'))
     if (body!==undefined) headers['Content-Type'] = 'application/json'
@@ -45,6 +49,6 @@ function transport({fetch,name,hosts,expired}) {
       return {ok:false,status,data:null}
     }
   }
-  return {send,perform}
+  return {send,perform,place}
 }
 module.exports = {transport}

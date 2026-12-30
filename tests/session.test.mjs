@@ -73,6 +73,10 @@ test('separatorul respectă limitele ferestrei și comenzile din tastatură',()=
   assert.equal(press('Enter',240,768),null)
   assert.equal(press('a',240,768),undefined)
   assert.match(css(220),/^clamp\(174px,220px,/)
+  // On a touch screen the rows are taller, so an old, lower choice is raised.
+  assert.equal(fit(174,529,true),220)
+  assert.equal(usual(800,true),256)
+  assert.match(css(174,true),/^clamp\(220px,174px,/)
 })
 
 test('Jellyfin regăsește doar piesele contului curent, în pachete de 100',async()=>{

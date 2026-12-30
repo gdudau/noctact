@@ -1,7 +1,11 @@
 import { alignment } from '../audio/beat.mjs'
+import type { Side } from './ports'
 
 export type Beat = {bpm:number,offset:number,bar?:number}
 export type Part = {beat?:Beat,rate:number,duration:number}
+export function describe({media,beat,track}:Side):Part {
+  return {beat,rate:media.defaultPlaybackRate,duration:Number.isFinite(media.duration) ? media.duration : track?.duration??0}
+}
 export const lengths = [8,16,32,64]
 // Two rhythms that cannot be matched should not be heard together for long.
 const apart = 6

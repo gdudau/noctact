@@ -1,4 +1,5 @@
 {
+  "Pentru Plex, deschide Setări -> Plex.": "For Plex, open Settings -> Plex.",
   "Neatribuită": "Not assigned",
   "Aceste ghiduri folosesc tastele profilului activ. Închide Setările ca să le încerci.": "These guides use the keys of the active profile. Close Settings to try them.",
   "Încarcă o piesă din bibliotecă": "Load a track from the library",
@@ -47,7 +48,6 @@
   "În aplicația desktop, deschide Setări -> Extensii. Verifică permisiunile pentru Jurnal de set și apasă Permite și activează.": "In the desktop application, open Settings -> Extensions. Check the permissions of Set log and press Allow and turn on.",
   "Mixează normal. Piesele redate cel puțin 30 de secunde apar cu ora de pornire în panoul din dreapta bibliotecii, fila Extensii.": "Mix as usual. Tracks that play for at least 30 seconds appear with their start time in the panel to the right of the library, in the Extensions tab.",
   "Apasă Salvează ca text sau Salvează CSV înainte de a închide aplicația, pentru că lista se golește.": "Press Save as text or Save CSV before you close the application, because the list is cleared.",
-  "Pentru idei de piesă următoare, activează Potriviri și alege deck-ul care redă. Încarci o propunere cu A sau B ori o pui în Sidelist cu +.": "For ideas about the next track, turn on Matches and choose the deck that is playing. Load a suggestion with A or B, or put it in the Sidelist with +.",
   "Continuă de unde ai rămas": "Continue where you left off",
   "Închide aplicația când vrei. Deck-urile, Sidelist, samplerele și volumele se salvează singure.": "Close the application whenever you want. The decks, the Sidelist, the samplers and the volumes are saved by themselves.",
   "La pornire, piesele revin în pauză la poziția lor. Cele din Jellyfin apar după conectare.": "At startup, the tracks come back paused at their position. Those from Jellyfin appear after connecting.",
@@ -62,5 +62,6 @@
   "Completează texts.json, cu english.json alături ca ghid. În manifest.json schimbă limba, numele și identificatorul.": "Fill in texts.json, with english.json next to it as a guide. In manifest.json change the language, the name and the id.",
   "Apasă Instalează din director și alege directorul cu fișierele completate.": "Press Install from a folder and choose the folder with the finished files.",
   "Apasă Folosește limba. Textele necompletate apar în română.": "Press Use this language. Texts that are not filled in appear in Romanian.",
-  "Cu SYNC pornit, piesele se realiniază singure după corecție. Automat revine la grila detectată.": "With SYNC on, the tracks line up again by themselves after the correction. Automatic returns to the detected grid."
+  "Cu SYNC pornit, piesele se realiniază singure după corecție. Automat revine la grila detectată.": "With SYNC on, the tracks line up again by themselves after the correction. Automatic returns to the detected grid.",
+  "Pentru idei de piesă următoare, deschide fila „Ce urmează”. Încarci o propunere cu A sau B ori o pui în Sidelist cu +.": "For ideas about the next track, open the Up next tab. Load a suggestion with A or B, or send it to the Sidelist with +."
 }
